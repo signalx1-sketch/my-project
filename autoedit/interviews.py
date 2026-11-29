@@ -55,6 +55,25 @@ def _out_time(src_t: float, clips: list[dict]) -> float | None:
     return min(nxt, key=lambda c: c["src_start"])["out_start"] if nxt else None
 
 
+def _quiet_cut(video: Path, t: float, before: float = 0.4, after: float = 0.1, quiet_db: float = 50.0) -> float:
+    """문장 시작 t 근처(앞 before, 뒤 after초)에서 쉼(quiet_db 아래)이 있으면 그 가운데를, 없으면 t(낱말 경계)를 돌려준다.
+    앞 문장 끝과 다음 문장 첫소리 사이에 쉼이 거의 없으면 고정 LEAD로 자를 때 앞말 끝('보실까요'의 '요')이 잘린다 (2026-11-29)."""
+    import numpy as np
+    a0 = max(0.0, t - before)
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{a0:.3f}", "-t", f"{t - a0 + after:.3f}", "-i", str(video),
+                          "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(float)
+    n = 320
+    if len(x) < n * 3:
+        return t
+    db = [20 * np.log10(float(np.sqrt((x[i:i + n] ** 2).mean())) + 1) for i in range(0, len(x) - n, n // 2)]
+    quiet = [i for i, v in enumerate(db) if v < quiet_db]
+    if not quiet:   # 쉼 없이 이어 말한 곳: 앞말 끝을 먹지 않게 낱말 경계에서 바로 자른다
+        return round(t, 3)
+    k = min(quiet, key=lambda i: abs(a0 + i * n / 2 / 16000 - t))
+    return round(a0 + (k * n / 2 + n / 2) / 16000, 3)
+
+
 def _sentence_starts(work: Path) -> dict[int, float]:
     out = {}
     for line in (work / "sentences.txt").read_text(encoding="utf-8").splitlines():
@@ -169,7 +188,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         t = _out_time(starts[it["at"]], clips_tl)
         if t is None:
             continue
-        t = round(max(0.0, t - LEAD), 3)
+        t = _quiet_cut(video, t)   # 문장 시작 앞 쉼에서 자르고, 쉼이 없으면 낱말 경계에서 (LEAD로 당기면 앞말 끝이 잘렸다, 2026-11-29)
         if cuts_at and abs(cuts_at[-1][0] - t) < 0.01:   # 같은 자리에 적은 항목은 하나의 몽타주로 잇는다
             cuts_at[-1][1].extend(group)
         else:
