@@ -44,17 +44,18 @@
  },
  {
   "at": 39,
-  "offset": 1.1,
+  "offset": 0.3,
   "asset": "영상_홍조_볼_여성_얼굴_클로즈업.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 41,
-  "offset": 1.8,
+  "offset": 0.0,
   "asset": "영상_피부과_레이저_시술_받는_여성.mp4",
   "mode": "full",
-  "keep": true
+  "keep": true,
+  "len": 3.2
  },
  {
   "at": 40,
