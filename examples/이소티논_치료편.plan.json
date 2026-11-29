@@ -305,7 +305,11 @@
   104,
   105
  ],
- "slide_hide": [],
+ "slide_hide": [
+  39,
+  65,
+  75
+ ],
  "interviews": [
   {
    "at": 4,
