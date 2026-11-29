@@ -80,7 +80,7 @@ BROLL = [
     (12, 0.0, "영상_식탁_휴대폰_메모앱_입력하는_여성.mp4"),  # 날짜순으로 적어서 체크 → 진단 전에
     (16, 2.0, "자료-ai클립/영상_화장대_여러제품_겹겹이_바르는_여성.mp4"),  # 새 제품을 한꺼번에 바꾸다가 더 붉어지는
     (20, 0.0, "자료-ai클립/영상_욕실_세안후_붉고_당기는볼_여성.mp4"),  # 피지가 줄어 건조해지고 장벽이 약해진 (카드 39 대신)
-    (36, 2.8, "자료-ai클립/영상_실험실_세균배양_페트리접시_한약디스크.mp4"),  # 황색포도알균이 늘어난다 → 세포 실험 (카드 65 대신)
+    (36, 2.8, "자료-ai클립/영상_실험실_세균배양_페트리접시_한약디스크.mp4", {"len": 3.0}),  # 논문 카드 사이 3초 자리  # 황색포도알균이 늘어난다 → 세포 실험 (카드 65 대신)
     (40, 0.8, "자료-ai클립/영상_거실_손등으로_달아오른볼_식히는_여성.mp4"),  # 뜨거운 세안·사우나·알코올 같은 열 자극 (카드 75 대신)
     (53, 1.1, "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4"),  # 병원을 하도 바꿔 돈만 날릴까
 ]
@@ -125,7 +125,7 @@ def main(pptx):
         "slide_skip": sorted(set(range(1, n + 1)) - set(CARDS)), "slide_hide": HIDE,
         "interviews": INTERVIEWS,
     }
-    broll = [{"at": a, "offset": o, "asset": f, "mode": "full", "keep": True} for a, o, f in BROLL]
+    broll = [{"at": b[0], "offset": b[1], "asset": b[2], "mode": "full", "keep": True, **(b[3] if len(b) > 3 else {})} for b in BROLL]
     for name, obj in (("cards", cards), ("plan", plan), ("broll", broll)):
         with open(f"examples/이소티논_치료편.{name}.json", "w", encoding="utf-8") as fp:
             json.dump(obj, fp, ensure_ascii=False, indent=1)

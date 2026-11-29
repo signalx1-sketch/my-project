@@ -25,7 +25,8 @@
   "offset": 2.8,
   "asset": "자료-ai클립/영상_실험실_세균배양_페트리접시_한약디스크.mp4",
   "mode": "full",
-  "keep": true
+  "keep": true,
+  "len": 3.0
  },
  {
   "at": 40,
