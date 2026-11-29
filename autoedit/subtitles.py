@@ -348,6 +348,9 @@ def build_ass(words: list[dict], tl: Timeline, plan: dict, channel: str,
         end = line[-1].e + 0.3
         if i + 1 < len(lines):
             end = min(end, lines[i + 1][0].s)
+        if line[-1].section == "hook":   # 하이라이트 자막이 범퍼(제목 화면) 위로 넘어가지 않게 (2026-11-29)
+            hook_end = max(c.out_start + c.dur for c in tl.clips if c.kind == "hook")
+            end = min(end, max(line[-1].e, hook_end))
         parts, hit = [], False
         for w in line:
             t = esc(_clean(w.text) if w is line[-1] else w.text)
