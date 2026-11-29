@@ -39,7 +39,8 @@
   "offset": 0.0,
   "asset": "영상_피부_위_세균_미생물_3D_클로즈업.mp4",
   "mode": "full",
-  "keep": true
+  "keep": true,
+  "len": 3.3
  },
  {
   "at": 39,
