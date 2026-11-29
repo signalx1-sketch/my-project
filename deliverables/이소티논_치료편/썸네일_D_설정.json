@@ -1,0 +1,64 @@
+{
+ "bg": {
+  "src": "deliverables/이소티논_치료편/썸네일_비포애프터_배경.png",
+  "scale": 1.0,
+  "anchor": [
+   640,
+   360
+  ],
+  "at": [
+   640,
+   360
+  ],
+  "blur": 0,
+  "dark": 1.0,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.5,
+  245
+ ],
+ "frame": {
+  "color": "#3DB54A",
+  "width": 16,
+  "radius": 30
+ },
+ "x": 40,
+ "y": 450,
+ "align": "center",
+ "cx": 640,
+ "gap": 1.05,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "size": 120,
+ "doc": {
+  "src": "deliverables/이소티논_치료편/썸네일_원장님4_크롭.png",
+  "mask": "deliverables/이소티논_치료편/썸네일_원장님4_누끼.png",
+  "beauty": true,
+  "h": 450,
+  "x": 955,
+  "y": 92
+ },
+ "lines": [
+  [
+   [
+    "여드름약",
+    "box:#E8262B:white"
+   ],
+   [
+    " 부작용",
+    "white"
+   ]
+  ],
+  [
+   [
+    "이것만",
+    "#FFE600"
+   ],
+   [
+    " 알면 됩니다",
+    "white"
+   ]
+  ]
+ ]
+}
