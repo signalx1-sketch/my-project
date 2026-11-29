@@ -122,7 +122,7 @@ def main(pptx):
         "progress": {"labels": ["확인", "장벽", "염증", "혈관"], "chapters": [1, 2, 3, 4]},
         "hook_text": "이소티논 먹고 붉어졌다면\n**치료 순서**는?",
         "fix": FIX, "slide_at": slide_at,
-        "slide_skip": sorted(set(range(1, n + 1)) - set(CARDS)), "slide_hide": HIDE,
+        "slide_skip": sorted(set(range(1, n + 1)) - set(CARDS)), "slide_hide": HIDE, "slide_max": {"64": 5.7},  # 64 논문 카드가 늘어나 세균 실험 클립 자리를 덮지 않게
         "interviews": INTERVIEWS,
     }
     broll = [{"at": b[0], "offset": b[1], "asset": b[2], "mode": "full", "keep": True, **(b[3] if len(b) > 3 else {})} for b in BROLL]
