@@ -74,6 +74,28 @@ def _quiet_cut(video: Path, t: float, before: float = 0.4, after: float = 0.1, q
     return round(a0 + (k * n / 2 + n / 2) / 16000, 3)
 
 
+def _seam_cut(video: Path, t: float, tmp: Path) -> float:
+    """끼울 자리 t 앞뒤 2초를 다시 받아 적어, t에 가장 가까운 낱말 사이 틈의 가장 조용한 곳을 돌려준다.
+    문장 시작 시각은 원본 인식을 배속·컷으로 옮긴 추정치라 0.1초쯤 어긋나 앞말 끝('보실까요'의 '까요')을 먹었다 (2026-11-29)."""
+    from . import transcribe
+    a0 = max(0.0, t - 2.0)
+    seg = tmp / f"seam_{t:.2f}.wav"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a0:.3f}", "-t", "4", "-i", str(video),
+                    "-vn", "-ac", "1", "-ar", "16000", str(seg)], check=True)
+    try:
+        words = transcribe.transcribe(seg, seg.with_suffix(".json"))
+    except Exception:
+        return _quiet_cut(video, t)
+    gaps = [(a0 + words[i]["e"], a0 + words[i + 1]["s"]) for i in range(len(words) - 1)]
+    if not gaps:
+        return _quiet_cut(video, t)
+    g0, g1 = min(gaps, key=lambda g: abs((g[0] + g[1]) / 2 - t))
+    if abs((g0 + g1) / 2 - t) > 0.6:
+        return _quiet_cut(video, t)
+    mid = (g0 + g1) / 2
+    return _quiet_cut(video, mid, before=max(0.0, mid - g0), after=max(0.0, g1 - mid), quiet_db=200) if g1 - g0 > 0.04 else round(mid, 3)
+
+
 def _sentence_starts(work: Path) -> dict[int, float]:
     out = {}
     for line in (work / "sentences.txt").read_text(encoding="utf-8").splitlines():
@@ -182,13 +204,18 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
     cuts_at = []
     for it in items:
         group = _item_clips(it, cat)
+        if group and it["at"] == "hook":   # 콜드 오픈 바로 뒤(범퍼 앞)에 넣는다: 하이라이트 말 → 환자 증언 → 본편 (2026-11-29)
+            nxt = [c for c in clips_tl if c["kind"] != "hook"]
+            if any(c["kind"] == "hook" for c in clips_tl) and nxt:
+                cuts_at.append((round(nxt[0]["out_start"], 3), group))
+            continue
         if not group or it["at"] not in starts:
             print(f"  [인터뷰] 건너뜀: {it}")
             continue
         t = _out_time(starts[it["at"]], clips_tl)
         if t is None:
             continue
-        t = _quiet_cut(video, t)   # 문장 시작 앞 쉼에서 자르고, 쉼이 없으면 낱말 경계에서 (LEAD로 당기면 앞말 끝이 잘렸다, 2026-11-29)
+        t = _seam_cut(video, t, Path(tempfile.mkdtemp()))   # 실제 낱말 사이 틈에서 자른다 (2026-11-29)
         if cuts_at and abs(cuts_at[-1][0] - t) < 0.01:   # 같은 자리에 적은 항목은 하나의 몽타주로 잇는다
             cuts_at[-1][1].extend(group)
         else:
@@ -237,7 +264,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
 def _item_clips(it: dict, cat: dict) -> list[dict]:
     """계획 항목의 클립 목록. {"clip": id} 하나, 또는 몽타주 {"clips": [id 또는 즉석 클립, ...]}.
     즉석 클립은 대본(data/interviews/*.sentences.txt)에서 찾은 구간을 목록에 없어도 바로 쓴다:
-    {"video", "start", "end", "label"[, "keep_h", "fix", "id"]}. "bg"는 audio 모드 클립 배경 (2026-11-21)."""
+    {"video", "start", "end", "label"[, "keep_h", "fix", "id"]}. "at": "hook"이면 콜드 오픈 바로 뒤에 넣는다. "bg"는 audio 모드 클립 배경 (2026-11-21)."""
     refs = it.get("clips") or [it["clip"]]
     out = []
     for k, r in enumerate(refs):

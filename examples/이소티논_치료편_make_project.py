@@ -90,6 +90,7 @@ BROLL = [
 
 # 환자 인터뷰 (코메닥 'yt_5Gm4FiJUlL8', 21세, 이소티논 뒤 홍조. 2026-11-28 사용자 지정)
 INTERVIEWS = [
+    {"at": "hook", "clips": ["iv203"]},  # 하이라이트 바로 뒤 환자 증언: "지금은 딱지가 거의 없고 많이 괜찮아진 것 같아요" (2026-11-29 훅)
     {"at": 4, "clips": ["iv264", "iv265", "iv266", "iv267"]},  # 앞: 이소티논 처방 → 주기적으로 먹음 → 먹으면 괜찮고 끊으면 또 남 → 홍조가 안 빠짐 (2026-11-29: '2주만' 오해 없게)
     {"at": 50, "clips": ["iv202", "iv203"]},  # 뒤: 초반 딱지로 힘들었는데 → 지금은 거의 없고 많이 괜찮아짐 (40% 대목은 2026-11-29 뺌: 일찍 찍어 개선 정도가 낮게 들림)
 ]
@@ -117,13 +118,14 @@ def main(pptx):
             spec["bg"] = bg
     slide_at = {str(k): ([v[0], v[1]] if v[1] else v[0]) for k, v in CARDS.items()}
     plan = {
-        "title": "이소티논 부작용 치료", "hooks": [], "keywords": [], "skip": [], "cut": [],
+        "title": "이소티논 부작용 치료", "hooks": [{"from": 48, "to": 48}],  # 하이라이트: "자극을 줄이면서 맞는 치료를 하면 얼마든지 낫는 증상" (2026-11-29)
+        "keywords": [], "skip": [], "cut": [],
         "speed": [{"from": 0, "to": 63, "rate": 1.25}],  # 대본: 세 부분 모두 1.25배속
         "chapters": [{"from": 0, "label": "이소티논 부작용 치료"}, {"from": 10, "label": "확인과 조정"},
                      {"from": 14, "label": "장벽"}, {"from": 25, "label": "염증"}, {"from": 38, "label": "혈관"},
                      {"from": 47, "label": "정리"}],
         "progress": {"labels": ["확인", "장벽", "염증", "혈관"], "chapters": [1, 2, 3, 4]},
-        "hook_text": "이소티논 먹고 붉어졌다면\n**치료 순서**는?",
+        "hook_text": "이소티논 부작용\n**나을 수 있을까?**",
         "fix": FIX, "slide_at": slide_at,
         "slide_skip": sorted(set(range(1, n + 1)) - set(CARDS)), "slide_hide": HIDE, "slide_max": {"72": 4.0},  # 경고 카드가 붉은 볼 클로즈업 자리를 덮지 않게
         "interviews": INTERVIEWS,
