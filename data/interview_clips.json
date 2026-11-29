@@ -4197,11 +4197,86 @@
   }
  },
  {
+  "id": "iv264",
+  "video": "yt_5Gm4FiJUlL8.mp4",
+  "start": 60.25,
+  "end": 64.0,
+  "text": "이소트레티노인 피지조절제 처방받고",
+  "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
+  "tags": [
+   "이소티논",
+   "여드름",
+   "약"
+  ],
+  "topic": "이소티논 복용",
+  "mode": "video",
+  "keep_h": 770,
+  "group": "이소티논 21세",
+  "fix": {
+   "피지조려제": "피지조절제"
+  },
+  "screen": {
+   "keep_h": 770,
+   "too_low": false,
+   "center_text": 1.0,
+   "top_text": 1.0,
+   "checked": true
+  }
+ },
+ {
+  "id": "iv265",
+  "video": "yt_5Gm4FiJUlL8.mp4",
+  "start": 78.55,
+  "end": 82.85,
+  "text": "그때부터 약을 주기적으로 먹었던 것 같다",
+  "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
+  "tags": [
+   "이소티논",
+   "여드름",
+   "약"
+  ],
+  "topic": "이소티논 복용",
+  "mode": "video",
+  "keep_h": 770,
+  "group": "이소티논 21세",
+  "screen": {
+   "keep_h": 770,
+   "too_low": false,
+   "center_text": 1.0,
+   "top_text": 1.0,
+   "checked": true
+  }
+ },
+ {
   "id": "iv200",
   "video": "yt_5Gm4FiJUlL8.mp4",
   "start": 84.25,
   "end": 94.92,
   "text": "먹으면 괜찮고 끊으면 다시, 평생 먹어야 하나",
+  "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
+  "tags": [
+   "이소티논",
+   "의존",
+   "재발"
+  ],
+  "topic": "이소티논 의존",
+  "mode": "video",
+  "keep_h": 770,
+  "group": "이소티논 21세",
+  "screen": {
+   "keep_h": 770,
+   "too_low": false,
+   "center_text": 1.0,
+   "top_text": 1.0,
+   "checked": true
+  }
+ },
+ {
+  "id": "iv266",
+  "video": "yt_5Gm4FiJUlL8.mp4",
+  "start": 84.3,
+  "end": 87.92,
+  "text": "먹으면 괜찮아지고 안 먹으면 또 나고",
   "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
   "tags": [
    "이소티논",
@@ -4251,6 +4326,31 @@
   "start": 121.5,
   "end": 129.72,
   "text": "그때부터 홍조가 안 빠지고 볼이 엄청 빨개졌다 (iv201 짧게)",
+  "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
+  "tags": [
+   "이소티논",
+   "홍조",
+   "증상",
+   "레이저"
+  ],
+  "topic": "이소티논·시술 뒤 홍조",
+  "mode": "video",
+  "keep_h": 770,
+  "group": "이소티논 21세",
+  "screen": {
+   "keep_h": 770,
+   "too_low": false,
+   "center_text": 1.0,
+   "top_text": 1.0,
+   "checked": true
+  }
+ },
+ {
+  "id": "iv267",
+  "video": "yt_5Gm4FiJUlL8.mp4",
+  "start": 122.7,
+  "end": 129.72,
+  "text": "뭔가 얼굴에 홍조가 안 빠지고 볼이 엄청 빨개졌다",
   "label": "21세 · 이소티논·브이빔·AMTS 뒤 홍조 · 치료 5개월",
   "tags": [
    "이소티논",
