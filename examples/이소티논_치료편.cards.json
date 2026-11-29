@@ -16,7 +16,10 @@
  "4": {
   "kind": "image",
   "title": "실제 댓글",
-  "src": "deliverables/이소티논_원인편/댓글/lmswts_m.png"
+  "src": "deliverables/이소티논_원인편/댓글/lmswts_m.png",
+  "bg": "deliverables/이소티논_치료편/card_bg/comment_desk.png",
+  "bg_blur": 9,
+  "bg_bright": 0.85
  },
  "5": {
   "kind": "iconlist",
