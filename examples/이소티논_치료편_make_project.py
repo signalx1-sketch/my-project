@@ -116,9 +116,6 @@ def main(pptx):
         bg = f"deliverables/이소티논_치료편/card_bg/card{k}.jpg"
         if os.path.exists(bg):
             spec["bg"] = bg
-        # 댓글 캡처는 진료실 실제 촬영 화면을 흐리게 깔고 그 위에 띄운다 (2026-11-29 사용자 레퍼런스 ggjL6gT8ZVE: 실사가 더 임팩트)
-        if spec.get("kind") == "image" and "댓글" in spec.get("title", ""):
-            spec.update(bg="deliverables/이소티논_치료편/card_bg/comment_desk.png", bg_blur=9, bg_bright=0.85)
     slide_at = {str(k): ([v[0], v[1]] if v[1] else v[0]) for k, v in CARDS.items()}
     plan = {
         "title": "이소티논 부작용 치료", "hooks": [{"from": 48, "to": 48}],  # 하이라이트: "자극을 줄이면서 맞는 치료를 하면 얼마든지 낫는 증상" (2026-11-29)

@@ -270,6 +270,11 @@ def _image(spec, paras, cid, tl):
     if spec.get("caption"):
         body += _lines([spec["caption"]], "icap", cid, "c")
         _rise(tl, f"#{cid} .icap .li", 0.7)
+    if spec.get("full"):   # 실제 댓글 캡처를 화면 가득 크게 (2026-11-30 사용자 레퍼런스: 제목 없이 흰 사각 캡처가 화면 대부분을 채움)
+        body = f'<div class="imgf" id="{cid}im"><img src="data:{mime};base64,{data}"></div>'
+        tl.add(f"#{cid}im", {"opacity": 0, "scale": 0.97}, {"opacity": 1, "scale": 1, "ease": "expo.out"}, 0.0, 0.35)
+        tl.add(f"#{cid}im", {"scale": 1}, {"scale": 1.03, "ease": "none"}, 0.35, 6.0)
+        return "card tpl imgfull", body
     tl.add(f"#{cid}im", {"y": 60, "opacity": 0, "scale": 0.96}, {"y": 0, "opacity": 1, "scale": 1, "ease": "expo.out"}, 0.05, 0.6)
     tl.add(f"#{cid}im img", {"scale": 1}, {"scale": 1.04, "ease": "none"}, 0.6, 5.0)
     return "card tpl", body
@@ -546,6 +551,10 @@ CSS = """
 .hlm{position:absolute;left:-.14em;right:-.14em;bottom:.02em;height:.5em;background:#36b37e;border-radius:.1em;transform:skewX(-10deg) rotate(-1deg);transform-origin:left center;z-index:-1}
 .imgp{background:#fff;border-radius:28px;padding:36px 44px;margin-top:40px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;max-width:1640px}
 .imgp img{display:block;width:100%;transform-origin:30% 50%}
+.imgfull .stage{left:50px;right:50px;top:50px;height:790px;justify-content:center}
+.imgfull .fit{display:flex;justify-content:center;transform-origin:center center}
+.imgf{display:inline-block;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.45);line-height:0}
+.imgf img{display:block;width:1800px;max-height:790px;object-fit:contain}
 .cmt{display:flex;gap:40px;align-items:flex-start;background:#f4f4f4;color:#111;border-radius:36px;padding:52px 64px;max-width:1560px;margin-top:40px}
 .cav{flex:none;width:120px;height:120px;border-radius:50%;background:#d9d9d9;display:flex;align-items:center;justify-content:center}
 .cav .ic{width:72px;height:72px;stroke:#777}
