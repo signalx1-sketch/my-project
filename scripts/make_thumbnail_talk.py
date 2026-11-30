@@ -76,6 +76,12 @@ def main():
     s = d["h"] / doc.height
     doc = doc.resize((round(doc.width * s), d["h"]), Image.LANCZOS)
     mask = mask.resize(doc.size, Image.LANCZOS)
+    if d.get("fade_bottom"):  # 아래가 잘린 경계선이 안 보이게 아래쪽을 서서히 지운다 (2026-11-30)
+        fh = int(doc.height * d["fade_bottom"])
+        g = Image.linear_gradient("L").rotate(180).resize((doc.width, fh))
+        fade = Image.new("L", doc.size, 255); fade.paste(g, (0, doc.height - fh))
+        from PIL import ImageChops
+        mask = ImageChops.multiply(mask, fade)
     # 원장님 뒤 은은한 그림자로 배경과 떼어 놓는다
     sh = Image.new("L", img.size, 0)
     sh.paste(mask, (d["x"] + 10, d["y"] + 10))

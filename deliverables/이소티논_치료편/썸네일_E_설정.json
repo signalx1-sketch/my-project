@@ -1,0 +1,76 @@
+{
+ "bg": {
+  "src": "deliverables/이소티논_치료편/썸네일_생성_세안.png",
+  "scale": 1.03,
+  "anchor": [
+   627,
+   300
+  ],
+  "at": [
+   625,
+   290
+  ],
+  "blur": 0,
+  "dark": 1.05,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.55,
+  235
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 448,
+ "align": "center",
+ "cx": 640,
+ "gap": 1.03,
+ "stroke": 11,
+ "stroke_color": "#111111",
+ "lines": [
+  [
+   [
+    "여드름약",
+    "box:#E8262B:white"
+   ],
+   [
+    " 먹고",
+    "white"
+   ]
+  ],
+  [
+   [
+    "얼굴 ",
+    "white"
+   ],
+   [
+    "빨개졌다면",
+    "#FFE600"
+   ]
+  ]
+ ],
+ "doc": {
+  "src": "deliverables/이소티논_치료편/썸네일_원장님4_크롭.png",
+  "mask": "deliverables/이소티논_치료편/썸네일_원장님4_누끼.png",
+  "beauty": true,
+  "h": 470,
+  "x": 930,
+  "y": 95,
+  "fade_bottom": 0.3
+ },
+ "hand": {
+  "lines": [
+   "피부과에서 포기한",
+   "환자만 보는 원장"
+  ],
+  "x": 900,
+  "y": 22,
+  "size": 54,
+  "color": "#3BE37A",
+  "angle": 4
+ },
+ "size": 128
+}
