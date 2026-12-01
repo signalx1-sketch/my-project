@@ -43,12 +43,54 @@ def load_plans(plan: dict, analysis: dict) -> list[ShortPlan]:
     return plans
 
 
+DEFAULT_FIXES = Path(__file__).with_name("fixes_ko.json")
+
+
+def load_fixes(plan_fixes: dict) -> dict:
+    """공통 오타 사전(fixes_ko.json) + 계획 파일의 fixes (계획 파일이 우선)."""
+    base = json.loads(DEFAULT_FIXES.read_text(encoding="utf-8")) if DEFAULT_FIXES.exists() else {}
+    return {k: v for k, v in {**base, **plan_fixes}.items() if not k.startswith("_")}
+
+
+_PARTICLES = {"를": "을", "는": "은", "가": "이", "와": "과", "을": "를", "은": "는", "이": "가", "과": "와"}
+
+
+def _fix_particle(word: str, stem: str) -> str:
+    """교정한 단어 뒤 조사를 받침에 맞춤 (엘리데를 → 엘리델을, 이소티노는 → 이소티논은)."""
+    i = word.find(stem)
+    rest = word[i + len(stem):] if i >= 0 else ""
+    if not rest or not stem or not ("가" <= stem[-1] <= "힣"):
+        return word
+    has_final = (ord(stem[-1]) - 0xAC00) % 28 != 0
+    p = rest[0]
+    want = {True: "을은이과", False: "를는가와"}[has_final]
+    if p in _PARTICLES and p not in want and _PARTICLES[p] in want:
+        return word[:i + len(stem)] + _PARTICLES[p] + rest[1:]
+    return word
+
+
 def apply_fixes(analysis: dict, fixes: dict) -> None:
-    """단어 교정. 빈 문자열로 바꾸면 그 단어는 자막에서 빠짐 (예: "반년"→"반년쯤", "뜸"→"")."""
+    """단어 교정. 빈 문자열로 바꾸면 그 단어는 자막에서 빠짐 (예: "반년"→"반년쯤", "뜸"→"").
+    단어 전체가 같으면 바꾸고, 아니면 3글자 이상 키는 단어 안에서도 바꿈 (이소티놈을 → 이소티논을).
+    띄어쓰기가 들어간 키("앞면 홍반")는 단어 앞부분이 맞으면 첫 단어만 바꿈."""
+    long_keys = sorted((k for k in fixes if len(k) >= 3 and " " not in k), key=len, reverse=True)
+    phrases = {k.split()[0]: (k.split()[1], v.split()[0]) for k, v in fixes.items() if " " in k}
     for seg in analysis["transcript"]:
-        for w in seg["words"]:
-            w["text"] = fixes.get(w["text"], w["text"])
-        seg["words"] = [w for w in seg["words"] if w["text"]]
+        ws = seg["words"]
+        for i, w in enumerate(ws):
+            t = w["text"]
+            if t in fixes:
+                w["text"] = fixes[t]
+                continue
+            if t in phrases and i + 1 < len(ws) and ws[i + 1]["text"].startswith(phrases[t][0]):
+                w["text"] = phrases[t][1]
+                continue
+            for k in long_keys:
+                if k in t:
+                    t = _fix_particle(t.replace(k, fixes[k]), fixes[k])
+                    break
+            w["text"] = t
+        seg["words"] = [w for w in ws if w["text"]]
 
 
 def run(plan_path: Path, only: set[int] | None = None) -> list[dict]:
@@ -59,7 +101,7 @@ def run(plan_path: Path, only: set[int] | None = None) -> list[dict]:
     work.mkdir(parents=True, exist_ok=True)
     opts = Options.from_dict({"teaser": False, **plan.get("options", {})})
     analysis = analyze(src, work, opts)
-    apply_fixes(analysis, plan.get("fixes", {}))
+    apply_fixes(analysis, load_fixes(plan.get("fixes", {})))
     results = []
     for i, p in enumerate(load_plans(plan, analysis)):
         if only and i not in only:

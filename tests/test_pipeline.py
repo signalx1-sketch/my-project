@@ -210,3 +210,11 @@ def test_captions_switch_without_pop():
                     style=opts.text_style(), pop_in=True)
     caps = [l for l in ass.splitlines() if ",Caption," in l]
     assert caps and not any("\\fscx" in l or "\\t(" in l for l in caps)
+
+
+def test_fixes_dictionary_and_particles():
+    from shorts_editor.planfile import apply_fixes, load_fixes
+    a = {"transcript": [{"words": [{"text": t} for t in "엘리데를 이소티놈을 이소티노는 한약대들은 앞면 홍반과".split()]}]}
+    apply_fixes(a, load_fixes({"이소티노는": "이소티논은"}))
+    assert [w["text"] for w in a["transcript"][0]["words"]] == \
+        ["엘리델을", "이소티논을", "이소티논은", "한약재들은", "안면", "홍반과"]

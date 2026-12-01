@@ -271,7 +271,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if p.teaser:
             events.append(f"Dialogue: 3,{_ts(offset)},{_ts(offset + p.dur)},Teaser,,0,0,0,,"
                           f"{{\\pos({OUT_W // 2},{int(max(110, hook_y - 190))})}}잠시 후 공개")
-        part_words = [w for w in words if w["start"] >= p.start - 0.05 and w["end"] <= p.end + 0.05]
+        # 끝에 걸친 단어도 절반 이상 들어오면 자막에 넣음 (구간 끝을 장면 전환 전으로 당겼을 때 마지막 단어가 빠지지 않게)
+        part_words = [w for w in words if w["start"] >= p.start - 0.05 and (w["start"] + w["end"]) / 2 <= p.end]
         for chunk in chunk_words(part_words):
             s = offset + max(0.0, chunk[0]["start"] - p.start)
             e = offset + min(p.dur, chunk[-1]["end"] - p.start)
