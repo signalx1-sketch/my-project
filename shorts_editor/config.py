@@ -39,6 +39,9 @@ class Options:
     related_text: str = "풀영상확인 ↓"  # 자막 아래 계속 떠 있는 연관 동영상 유도 문구 (비우면 없음)
     related_y: float = 0.794       # 그 문구의 세로 위치(화면 높이 비율). 0.895는 모바일 앱 제목·채널명에 가려져 올림
     photo_min_sec: float = 4.0     # 비포앤애프터 사진 최소 노출 시간
+    sfx: bool = True               # 효과음 (장면 전환 whoosh, 사진 ding, 시작 pop)
+    sfx_volume_db: float = -16     # 효과음 크기 (말소리 대비, dB)
+    pop_in: bool = True            # 상단 문구·사진이 처음 뜰 때 살짝 튀어나오는 효과 (한 번만)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Options":

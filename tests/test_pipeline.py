@@ -188,3 +188,13 @@ def test_related_text_and_no_zoom():
                     related_text=opts.related_text, related_y=opts.related_y, style=opts.text_style())
     line = next(l for l in ass.splitlines() if "풀영상확인" in l)
     assert "\\an4" in line and "\\pos(54,1524)" in line and line.split(",")[1] == "0:00:00.00"
+
+
+def test_sfx_events_only_on_jumps_and_photos():
+    from shorts_editor.captions import Part
+    from shorts_editor.sfx import sfx_events
+    parts = [Part(10, 12), Part(12.3, 15), Part(100, 104)]  # 0.3초 공백 컷 → 효과음 없음, 85초 점프 → whoosh
+    ev = sfx_events(parts, [6.0])
+    assert ("pop", 0.05) in ev and ("ding", 6.0) in ev
+    whooshes = [t for n, t in ev if n == "whoosh"]
+    assert len(whooshes) == 1 and abs(whooshes[0] - (4.7 - 0.22)) < 1e-6

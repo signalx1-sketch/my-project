@@ -10,6 +10,7 @@ from .inserts import find_pairs, make_card, make_photo
 from .config import Options
 from .planner import ShortPlan, plan_shorts
 from .render import cover_image, render
+from .sfx import sfx_events, sfx_path
 from .transcribe import transcribe
 
 log = logging.getLogger(__name__)
@@ -66,7 +67,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
     ass = build_ass(plan, parts, words, layout=opts.layout, total=total, font="",
                     src_w=info["width"], src_h=info["height"] - opts.crop_bottom,
                     cta_text=opts.cta_text, related_text=opts.related_text,
-                    related_y=opts.related_y, style=opts.text_style())
+                    related_y=opts.related_y, style=opts.text_style(), pop_in=opts.pop_in)
     out = workdir / f"short_{index + 1:02d}.mp4"
     images, used = [], []
     for k, ins in enumerate(plan.inserts):
@@ -88,9 +89,10 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         images.append((card, t, dur))
         used.append({"category": ins.get("category"), "photo": pair["id"] if pair else None,
                      "at": round(t, 2), "duration": dur})
+    fx = [(sfx_path(name), t) for name, t in sfx_events(parts, [t for _, t, _ in images])] if opts.sfx else []
     render(src, out, parts, ass, layout=opts.layout, src_w=info["width"], src_h=info["height"],
            has_audio=info["has_audio"], progress_bar=opts.progress_bar, crop_bottom=opts.crop_bottom,
-           images=images)
+           images=images, sfx=fx, sfx_volume_db=opts.sfx_volume_db, pop_in=opts.pop_in)
     cover = out.with_suffix(".jpg")
     cover_image(out, cover, at=min(0.6, total / 2))
     return {
@@ -100,6 +102,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         "duration": round(total, 2),
         "cuts": len(parts),
         "before_after": used,
+        "sfx": [(f.stem, round(t, 2)) for f, t in fx],
         "plan": plan.to_dict(),
     }
 

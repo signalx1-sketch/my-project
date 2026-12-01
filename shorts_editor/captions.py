@@ -182,7 +182,7 @@ def _hook_line(line: str, default_yellow: bool) -> str:
 def build_ass(plan: ShortPlan, parts: list[Part], words: list[dict], *, layout: str,
               total: float, font: str, src_w: int, src_h: int,
               header_style: str = "bar", cta_text: str = "", related_text: str = "", related_y: float = 0.794,
-              style: TextStyle | None = None) -> str:
+              style: TextStyle | None = None, pop_in: bool = False) -> str:
     if style is None:  # 예전 방식 (Black Han Sans, 흰/노랑 2톤)
         style = TextStyle(header_font=font, caption_font=font, header_pt=96 / 0.3, caption_pt=84 / 0.3,
                           header_color="", header_bar=header_style == "bar", caption_italic=False,
@@ -236,10 +236,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if layout == "black":
             # 검은 배경 위에 줄마다 따로 배치 (줄 간격 = 글자 크기 × 1.22, 레퍼런스 실측)
             pitch = hdr_px * 1.22
+            # 첫 등장 때만 살짝 튀어나옴 (0.26초)
+            pop = "\\fscx70\\fscy70\\t(0,170,\\fscx106\\fscy106)\\t(170,260,\\fscx100\\fscy100)" if pop_in else ""
             y0 = hook_y - pitch * (len(styled) - 1) / 2
             for i, line in enumerate(styled):
                 events.append(f"Dialogue: 2,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
-                              f"{{\\q2\\pos({OUT_W // 2},{int(y0 + i * pitch)})\\bord0\\shad0}}{line}")
+                              f"{{\\q2\\pos({OUT_W // 2},{int(y0 + i * pitch)})\\bord0\\shad0{pop}}}{line}")
         elif st.header_bar:
             # 레퍼런스 채널처럼 화면 폭 전체 검은 바 위에 문구
             bar_h = int(hdr_px * 1.3 * len(lines) + 70)

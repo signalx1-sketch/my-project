@@ -27,7 +27,8 @@ def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str) ->
 
 def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, total: float,
                  ass_name: str, progress_bar: bool, has_audio: bool, crop_bottom: int = 0,
-                 overlays: list[tuple[int, float, float]] = ()) -> str:
+                 overlays: list[tuple[int, float, float]] = (),
+                 sfx: list[tuple[int, float]] = (), sfx_volume_db: float = -16, pop_in: bool = False) -> str:
     """입력 번호: 컷 i → [i] (원본을 그 구간만 따로 읽음).
     overlays: (입력 번호, 시작 초, 길이) — 비포앤애프터 사진 등."""
     chains, concat_in = [], []
@@ -46,7 +47,16 @@ def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, tota
     cur = "vc"
     for j, (inp, t0, dur) in enumerate(overlays):
         # 페이드 없이 딱 바뀌게 (반투명으로 겹쳐 보이면 지저분함)
-        chains.append(f"[{inp}:v]format=rgba,setpts=PTS-STARTPTS+{t0:.3f}/TB[ov{j}]")
+        shift = f"setpts=PTS-STARTPTS+{t0:.3f}/TB"
+        if pop_in:
+            # 검은 바탕은 처음부터 꽉 채워 두고(뒤 영상이 비치지 않게) 사진만 살짝 튀어나오게
+            chains.append(f"[{inp}:v]format=rgba,split[pb{j}][pf{j}]")
+            chains.append(f"[pb{j}]lutrgb=r=0:g=0:b=0,{shift}[bk{j}]")
+            chains.append(f"[pf{j}]scale=w='trunc(iw*(0.86+0.14*min(1,t/0.14))/2)*2':h=-2:eval=frame,{shift}[ov{j}]")
+            chains.append(f"[{cur}][bk{j}]overlay=(W-w)/2:(H-h)/2:eof_action=pass[vb{j}]")
+            cur = f"vb{j}"
+        else:
+            chains.append(f"[{inp}:v]format=rgba,{shift}[ov{j}]")
         chains.append(f"[{cur}][ov{j}]overlay=(W-w)/2:(H-h)/2:eof_action=pass[vo{j}]")
         cur = f"vo{j}"
     post = f"[{cur}]ass={ass_name}:fontsdir={FONTS_DIR}"
@@ -55,14 +65,23 @@ def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, tota
                  f",drawbox=x=0:y=ih-14:w='iw*t/{total:.3f}':h=14:color=0xFFD400@0.95:t=fill")
     post += ",format=yuv420p[vout]"
     chains.append(post)
-    chains.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    if not sfx:
+        chains.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    else:  # 말소리를 먼저 맞춘 뒤 효과음을 작게 섞음
+        chains.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[voice]")
+        for k, (inp, t) in enumerate(sfx):
+            ms = int(t * 1000)
+            chains.append(f"[{inp}:a]volume={sfx_volume_db}dB,adelay={ms}|{ms}[fx{k}]")
+        chains.append("[voice]" + "".join(f"[fx{k}]" for k in range(len(sfx)))
+                      + f"amix=inputs={len(sfx) + 1}:normalize=0:duration=first,alimiter=limit=0.95[aout]")
     return ";\n".join(chains)
 
 
 def render(src: str, out_path: Path, parts: list[Part], ass_text: str, *, layout: str,
            src_w: int, src_h: int, has_audio: bool, progress_bar: bool, crop_bottom: int = 0,
-           images: list[tuple[Path, float, float]] = ()) -> None:
-    """images: (이미지 파일, 결과 영상 기준 시작 초, 길이).
+           images: list[tuple[Path, float, float]] = (), sfx: list[tuple[Path, float]] = (),
+           sfx_volume_db: float = -16, pop_in: bool = False) -> None:
+    """images: (이미지 파일, 결과 영상 기준 시작 초, 길이). sfx: (효과음 파일, 시작 초).
 
     컷마다 원본을 그 구간만 따로 읽는다(-ss/-t). 한 입력을 trim으로 여러 번 쓰면
     뒤쪽 구간용 프레임이 메모리에 쌓여(긴 영상에서 14GB) ffmpeg가 죽는다."""
@@ -75,7 +94,9 @@ def render(src: str, out_path: Path, parts: list[Part], ass_text: str, *, layout
     filt = build_filter(parts, layout=layout, src_w=src_w, src_h=src_h - crop_bottom, total=total,
                         ass_name=ass_name, progress_bar=progress_bar, has_audio=has_audio,
                         crop_bottom=crop_bottom,
-                        overlays=[(first_img + i, t, d) for i, (_, t, d) in enumerate(images)])
+                        overlays=[(first_img + i, t, d) for i, (_, t, d) in enumerate(images)],
+                        sfx=[(first_img + len(images) + i, t) for i, (_, t) in enumerate(sfx)],
+                        sfx_volume_db=sfx_volume_db, pop_in=pop_in)
     script = workdir / f"{stem}.filter.txt"
     script.write_text(filt, encoding="utf-8")
 
@@ -85,6 +106,8 @@ def render(src: str, out_path: Path, parts: list[Part], ass_text: str, *, layout
         cmd += ["-threads", "2", "-ss", f"{p.start:.3f}", "-t", f"{p.dur:.3f}", "-i", src_abs]
     for img, _, dur in images:
         cmd += ["-loop", "1", "-framerate", str(OUT_FPS), "-t", f"{dur:.3f}", "-i", str(Path(img).resolve())]
+    for f, _ in sfx:
+        cmd += ["-i", str(Path(f).resolve())]
     cmd += ["-filter_complex_script", script.name, "-map", "[vout]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(OUT_FPS),
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}",
