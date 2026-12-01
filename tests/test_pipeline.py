@@ -198,3 +198,15 @@ def test_sfx_events_only_on_jumps_and_photos():
     assert ("pop", 0.05) in ev and ("ding", 6.0) in ev
     whooshes = [t for n, t in ev if n == "whoosh"]
     assert len(whooshes) == 1 and abs(whooshes[0] - (4.7 - 0.22)) < 1e-6
+
+
+def test_captions_switch_without_pop():
+    a = make_analysis()
+    words = [w for s in a["transcript"] for w in s["words"]]
+    plan = ShortPlan(start=20, end=45, title="t", hook_text="a\nb")
+    opts = Options()
+    parts = build_parts(plan, words, [], cut_silence=True, zoom_punch=False)
+    ass = build_ass(plan, parts, words, layout="black", total=10, font="", src_w=1920, src_h=1080,
+                    style=opts.text_style(), pop_in=True)
+    caps = [l for l in ass.splitlines() if ",Caption," in l]
+    assert caps and not any("\\fscx" in l or "\\t(" in l for l in caps)

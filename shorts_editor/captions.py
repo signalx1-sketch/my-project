@@ -282,7 +282,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 t = _esc(w["text"])
                 hl = st.caption_highlight and _is_highlight(w["text"], plan.highlight_words)
                 pieces.append(f"{{\\c{hl_col}}}{t}{{\\c{cap_col}}}" if hl else t)
-            pop = f"{{{slant}\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}"
+            pop = f"{{{slant}}}" if slant else ""  # 레퍼런스처럼 애니메이션 없이 바로 바뀜
             events.append(f"Dialogue: 1,{_ts(s)},{_ts(e)},Caption,,0,0,0,,"
                           f"{{\\pos({OUT_W // 2},{int(cap_y)})}}{pop}" + " ".join(pieces))
     return header + "\n".join(events) + "\n"
