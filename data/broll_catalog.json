@@ -3428,7 +3428,7 @@
  {
   "file": "자료-ai클립/영상_거울_볼_갈색색소_만지는_여성_minimax.mp4",
   "source": "vidiq-minimax",
-  "desc": "욕실 거울 앞, 양 볼에 옅은 갈색 색소침착이 얼룩진 여성이 손끝으로 볼을 만지며 걱정 (새틴 셔츠, 입 다묾)",
+  "desc": "욕실 거울 앞, 양 볼에 옅은 갈색 색소침착이 얼룩진 여성이 손끝으로 볼을 만지며 걱정 (새틴 셔츠, 입 다묾) — 거의 움직이지 않아 사진처럼 보임 (2026-12-02 사용자 지적), 쓰지 않음",
   "tags": [
    "색소침착",
    "기미",
@@ -3437,7 +3437,7 @@
   ],
   "mood": "걱정",
   "dur": 8,
-  "exclude": false,
+  "exclude": true,
   "drive_id": "1fKua41gAZauPeewgeQ8Dau1H9vpvQS-M"
  },
  {
@@ -3497,5 +3497,20 @@
   "dur": 8.5,
   "exclude": false,
   "drive_id": "1yuZOAdcyDAGHUt59HtNkRNpHYVT3pm-p"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_거울_고개돌려_칙칙한볼_보는_여성_minimax.mp4",
+  "source": "vidiq-minimax",
+  "desc": "밝은 하얀 욕실 거울 앞, 새틴 셔츠 여성이 고개를 좌우로 돌려 칙칙한 볼을 살피다 손끝으로 볼을 누르며 걱정 (계속 움직임, 입 다묾, 왼쪽에 거울 속 뒷머리가 흐리게)",
+  "tags": [
+   "색소침착",
+   "칙칙함",
+   "걱정",
+   "거울"
+  ],
+  "mood": "걱정",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1MotF1porLqSPzhPIc1E3kGibH7wD_oXz"
  }
 ]
