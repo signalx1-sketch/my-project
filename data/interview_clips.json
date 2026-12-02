@@ -4054,6 +4054,28 @@
   }
  },
  {
+  "id": "iv268",
+  "video": "yt_szx10Zna36w.mp4",
+  "start": 78.8,
+  "end": 88.48,
+  "text": "얼굴이 매일 빨갛고 건조하고 검붉다는 말을 많이 들었다",
+  "label": "디자이너 · 패혈증 치료 뒤 피부염",
+  "tags": [
+   "붉은기",
+   "건조",
+   "검붉음"
+  ],
+  "topic": "증상",
+  "mode": "video",
+  "keep_h": 890,
+  "screen": {
+   "keep_h": 890,
+   "too_low": false,
+   "center_text": 0.0,
+   "top_text": 0.0
+  }
+ },
+ {
   "id": "iv173",
   "video": "yt_szx10Zna36w.mp4",
   "start": 97.2,
@@ -4073,6 +4095,53 @@
    "center_text": 0.57,
    "top_text": 0.0,
    "checked": true
+  }
+ },
+ {
+  "id": "iv270",
+  "video": "yt_szx10Zna36w.mp4",
+  "start": 97.2,
+  "end": 102.33,
+  "text": "놀랍게도 치료 시작한 뒤 검은 기운이 많이 빠졌다",
+  "label": "디자이너 · 패혈증 치료 뒤 피부염",
+  "tags": [
+   "붉은기",
+   "건조",
+   "검붉음"
+  ],
+  "topic": "증상",
+  "mode": "video",
+  "keep_h": 890,
+  "screen": {
+   "keep_h": 890,
+   "too_low": false,
+   "center_text": 0.7,
+   "top_text": 0.0
+  }
+ },
+ {
+  "id": "iv269",
+  "video": "yt_szx10Zna36w.mp4",
+  "start": 181.2,
+  "end": 189.74,
+  "text": "(원장) 처음 봤을 때 피부가 탄화된, 불에 탄 느낌",
+  "label": "디자이너 · 패혈증 치료 뒤 피부염",
+  "tags": [
+   "붉은기",
+   "건조",
+   "검붉음"
+  ],
+  "topic": "증상",
+  "mode": "video",
+  "keep_h": 890,
+  "fix": {
+   "탐화가": "탄화가"
+  },
+  "screen": {
+   "keep_h": 890,
+   "too_low": false,
+   "center_text": 0.0,
+   "top_text": 0.0
   }
  },
  {
@@ -4140,6 +4209,50 @@
    "center_text": 0.57,
    "top_text": 0.14,
    "checked": true
+  }
+ },
+ {
+  "id": "iv271",
+  "video": "yt_szx10Zna36w.mp4",
+  "start": 307.48,
+  "end": 313.48,
+  "text": "남자친구가 멀리서 내가 하얗게 왔다고 했다",
+  "label": "디자이너 · 패혈증 치료 뒤 피부염",
+  "tags": [
+   "붉은기",
+   "건조",
+   "검붉음"
+  ],
+  "topic": "증상",
+  "mode": "video",
+  "keep_h": 760,
+  "screen": {
+   "keep_h": 760,
+   "too_low": true,
+   "center_text": 0.33,
+   "top_text": 0.0
+  }
+ },
+ {
+  "id": "iv272",
+  "video": "yt_szx10Zna36w.mp4",
+  "start": 321.1,
+  "end": 324.9,
+  "text": "부모님도 보자마자 얼굴이 하얗다고 하셨다",
+  "label": "디자이너 · 패혈증 치료 뒤 피부염",
+  "tags": [
+   "붉은기",
+   "건조",
+   "검붉음"
+  ],
+  "topic": "증상",
+  "mode": "video",
+  "keep_h": 890,
+  "screen": {
+   "keep_h": 890,
+   "too_low": false,
+   "center_text": 1.0,
+   "top_text": 0.0
   }
  },
  {
