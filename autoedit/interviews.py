@@ -152,7 +152,10 @@ def _render_clip(clip: dict, lib: Path, words_dir: Path, gain_db: float, out: Pa
     kh = int(clip.get("keep_h", 0))
     crop = (f"scale=-2:1080,crop={round(kh * 16 / 9) // 2 * 2}:{kh}:(iw-{round(kh * 16 / 9) // 2 * 2})/2:0,"
             if kh else "")
-    vf = (f"{crop}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,fps=30,"
+    # "vstart": 말은 start부터 쓰되 화면은 vstart부터 (원본이 그 사이에 앞 장면에서 넘어가는 중이면, 새 장면 첫 프레임을 멈춰 채운다. 2026-12-02)
+    vs = max(0.0, float(clip.get("vstart", clip["start"])) - clip["start"])
+    hold = f"trim=start={vs:.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration={vs:.3f}," if vs > 0 else ""
+    vf = (f"{hold}{crop}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,fps=30,"
           f"ass={ass}:fontsdir={Path(__file__).resolve().parent.parent / 'assets' / 'fonts'},"
           f"fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.3f}:d={FADE}")
     af = (f"aresample=48000,aformat=channel_layouts=stereo,volume={gain_db:.2f}dB,"
@@ -238,7 +241,9 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         if group and it["at"] == "hook":   # 콜드 오픈 바로 뒤(범퍼 앞)에 넣는다: 하이라이트 말 → 환자 증언 → 본편 (2026-11-29)
             nxt = [c for c in clips_tl if c["kind"] != "hook"]
             if any(c["kind"] == "hook" for c in clips_tl) and nxt:
-                cuts_at.append((round(nxt[0]["out_start"], 3), group))
+                # 하이라이트 말 끝소리('아닙니다'의 '다')가 이음매 뒤로 0.03초 넘어가 인터뷰 끝에 '틱' 소리가 났다 (2026-12-02):
+                # 하이라이트 끝 바로 뒤의 쉼에서 자른다
+                cuts_at.append((_quiet_cut(video, nxt[0]["out_start"], before=0.05, after=0.25), group))
             continue
         if not group or it["at"] not in starts:
             print(f"  [인터뷰] 건너뜀: {it}")
@@ -274,7 +279,8 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
                 a, b = s[1], s[2]
                 inputs += ["-ss", f"{a:.3f}"] + (["-to", f"{b:.3f}"] if b else []) + ["-i", str(video)]
                 fc.append(f"[{n}:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p{_edge_freeze(a, b, edges)}[v{k}]")
-                fc.append(f"[{n}:a]asetpts=PTS-STARTPTS,aresample=48000[a{k}]")
+                fades = (",afade=t=in:d=0.015" if a > 0 else "") + (f",afade=t=out:st={b - a - 0.015:.3f}:d=0.015" if b else "")
+                fc.append(f"[{n}:a]asetpts=PTS-STARTPTS,aresample=48000{fades}[a{k}]")   # 이음매 '틱' 소리 막기
             else:
                 inputs += ["-i", str(s[1])]
                 fc.append(f"[{n}:v]setpts=PTS-STARTPTS,format=yuv420p[v{k}]")
