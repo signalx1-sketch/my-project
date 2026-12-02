@@ -191,6 +191,37 @@ def _render_audio_clip(clip, lib, words_dir, gain_db, out, tmp, bg_lib):
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(out)], check=True)
 
 
+EDGE_SNAP = 0.6   # 인터뷰 이음매 앞뒤 이만큼 안에서 화면이 바뀌면 그 짧은 조각은 이웃 화면을 멈춰 채운다
+
+
+def _screen_edges(work: Path) -> list[float]:
+    """본편에서 화면(카드·자료)이 바뀌는 시각들."""
+    f = work / "placements.json"
+    if not f.exists():
+        return []
+    xs = set()
+    for p in json.loads(f.read_text(encoding="utf-8")):
+        xs.add(round(p["start"], 3))
+        xs.add(round(p["start"] + p["dur"] + p.get("extend", 0.0), 3))
+    return sorted(xs)
+
+
+def _edge_freeze(a: float, b: float | None, edges: list[float]) -> str:
+    """본편 조각 [a, b]의 맨 앞·맨 뒤 0.6초 안에서 화면이 바뀌면, 바뀐 화면이 인터뷰 옆에 한두 프레임 깜빡이지 않게
+    그 짧은 부분은 이웃 화면의 프레임을 멈춰 채운다 (2026-12-02: 인터뷰 앞뒤에 다음 카드·앞 자료가 0.1초 비침). 소리는 그대로."""
+    out = ""
+    head = [x for x in edges if a < x < a + EDGE_SNAP]
+    tail = [x for x in edges if b is not None and b - EDGE_SNAP < x < b]
+    if tail:
+        x = min(tail)
+        out += f",trim=end={x - a:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={b - x:.3f}"
+    if head:
+        x = max(head)
+        if b is None or x < (min(tail) if tail else b):
+            out += f",trim=start={x - a:.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration={x - a:.3f}"
+    return out
+
+
 def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: Path, words_dir: Path,
            bg_lib: Path | None = None) -> list[tuple]:
     """본편 video에 plan["interviews"]의 클립을 끼워 out으로 저장. 넣은 (출력 시각, 클립 id, 길이) 목록을 돌려준다."""
@@ -235,13 +266,14 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         segs.append(("main", prev, None))
         # 본편 조각과 인터뷰 클립을 한 번에 이어 붙인다 (본편은 다시 인코딩)
         # 본편 조각마다 입력을 따로 연다 (한 입력을 여러 번 trim하면 영상이 통째로 메모리에 쌓여 죽는다)
+        edges = _screen_edges(work)
         inputs, fc, labels, k = [], [], [], 0
         for s in segs:
             n = inputs.count("-i")
             if s[0] == "main":
                 a, b = s[1], s[2]
                 inputs += ["-ss", f"{a:.3f}"] + (["-to", f"{b:.3f}"] if b else []) + ["-i", str(video)]
-                fc.append(f"[{n}:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[v{k}]")
+                fc.append(f"[{n}:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p{_edge_freeze(a, b, edges)}[v{k}]")
                 fc.append(f"[{n}:a]asetpts=PTS-STARTPTS,aresample=48000[a{k}]")
             else:
                 inputs += ["-i", str(s[1])]
