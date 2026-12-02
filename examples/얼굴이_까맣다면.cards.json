@@ -1,0 +1,480 @@
+{
+ "4": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "기미다 잡티다",
+   "**토닝을 수십 차례**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card4.jpg"
+ },
+ "5": {
+  "kind": "icontext",
+  "icon": "leaf",
+  "text": [
+   "한의원에서는 '열대사장애'",
+   "열 내리는 한약 몇 달"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card5.jpg"
+ },
+ "11": {
+  "kind": "punch",
+  "lines": [
+   [
+    "이 영상이"
+   ],
+   [
+    "누구한테",
+    "필요할까요?"
+   ]
+  ],
+  "box": "필요할까요?",
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card11.jpg"
+ },
+ "12": {
+  "kind": "icontext",
+  "icon": "hospital",
+  "text": [
+   "피부과를 한 번도 안 가봤다면",
+   "**피부과부터** 가보세요"
+  ]
+ },
+ "13": {
+  "kind": "icontext",
+  "icon": "sparkles",
+  "text": [
+   "토닝 몇 번에 옅어지고 있다면",
+   "이 영상까지 **안 왔을 거예요**"
+  ]
+ },
+ "15": {
+  "kind": "icontext",
+  "icon": "zap",
+  "text": [
+   "레이저 토닝으로 나을 증상은",
+   "**저희 병원 올 필요 없습니다**"
+  ]
+ },
+ "16": {
+  "kind": "checklist",
+  "items": [
+   "미백·레이저·필링 받을수록 더 까매지는 분",
+   "스테로이드·엘리델 끊으면 다시 칙칙해지는 분",
+   "피부과에서 더 해볼 게 없다는 분",
+   "열 내리는 한약도 효과 없던 분"
+  ],
+  "caption": "이 영상이 필요한 분"
+ },
+ "20": {
+  "kind": "icontext",
+  "big": "18년",
+  "text": [
+   "**18년째**",
+   "피부과·대학병원에서",
+   "해결 안 된 분들을 봅니다"
+  ]
+ },
+ "21": {
+  "kind": "punch",
+  "lines": [
+   [
+    "색소보다"
+   ],
+   [
+    "염증이",
+    "안 끝난 분"
+   ]
+  ],
+  "box": "안 끝난 분",
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card21.jpg"
+ },
+ "23": {
+  "kind": "part",
+  "num": 1,
+  "total": 3,
+  "title": "색이 아니라 염증",
+  "sub": "색보다 염증부터 보세요"
+ },
+ "25": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "search",
+    "기미"
+   ],
+   [
+    "search",
+    "잡티"
+   ],
+   [
+    "search",
+    "흑피증"
+   ],
+   [
+    "thermometer",
+    "열대사장애"
+   ]
+  ],
+  "foot": "병원마다 이름은 다르지만"
+ },
+ "27": {
+  "kind": "icontext",
+  "icon": "scan-face",
+  "text": [
+   "이름은 달라도",
+   "**실제로 일어난 일은 비슷**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card27.jpg"
+ },
+ "28": {
+  "kind": "icontext",
+  "icon": "flame",
+  "text": [
+   "염증이 멜라닌 세포를 자극해",
+   "**색소를 만든 거예요**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card28.jpg"
+ },
+ "31": {
+  "ko": [
+   "StatPearls · 염증 후 색소침착",
+   "염증 물질이 **멜라닌 세포를 자극**해",
+   "색소가 늘어난다"
+  ]
+ },
+ "34": {
+  "ko": [
+   "J Am Acad Dermatol 2017 리뷰",
+   "치료의 첫 단계는",
+   "**원인이 된 염증부터** 다스리기"
+  ]
+ },
+ "36": {
+  "kind": "icontext",
+  "icon": "hourglass",
+  "text": [
+   "염증이 남아 있으면",
+   "지우는 속도보다 **생기는 속도가 빠르다**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card36.jpg"
+ },
+ "38": {
+  "kind": "icontext",
+  "icon": "message-circle-question",
+  "text": [
+   "병원에서 물어보세요",
+   "**지금 염증이 남아 있나요?**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card38.jpg"
+ },
+ "40": {
+  "kind": "checklist",
+  "items": [
+   "세안 후 화끈거림",
+   "붉은기가 올라옴",
+   "각질이 일어남"
+  ],
+  "caption": "염증이 아직 도는 신호"
+ },
+ "42": {
+  "kind": "icontext",
+  "icon": "layers",
+  "text": [
+   "표피 색소는 몇 달",
+   "**진피 색소는 오래, 영구적으로도**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card42.jpg"
+ },
+ "44": {
+  "ko": [
+   "StatPearls",
+   "표피성은 시간이 지나며 옅어지지만",
+   "**진피성은 오래, 영구적일 수도**"
+  ]
+ },
+ "46": {
+  "kind": "warning",
+  "tag": "주의",
+  "text": [
+   "염증을 끝낸다면서",
+   "**오히려 키우는 치료**가 있어요"
+  ]
+ },
+ "48": {
+  "kind": "part",
+  "num": 2,
+  "total": 3,
+  "title": "자극을 끊으세요",
+  "sub": "자극이 더해지면 색소도 더해진다"
+ },
+ "50": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "zap",
+    "색소 레이저 · 필링"
+   ],
+   [
+    "syringe",
+    "미세침 · 재생침"
+   ]
+  ],
+  "foot": "하고 나서 얼룩덜룩해졌다"
+ },
+ "53": {
+  "kind": "icontext",
+  "icon": "wallet",
+  "text": [
+   "아무것도 안 했으면",
+   "**돈도 아끼고 더 나았을 텐데**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card53.jpg"
+ },
+ "55": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "자극이 또 염증이 되고",
+   "**염증은 색소의 원인**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card55.jpg"
+ },
+ "57": {
+  "kind": "punch",
+  "lines": [
+   [
+    "열심히 할수록"
+   ],
+   [
+    "더",
+    "까매집니다"
+   ]
+  ],
+  "box": "까매집니다"
+ },
+ "58": {
+  "kind": "icontext",
+  "icon": "microscope",
+  "text": [
+   "리엘 흑색증",
+   "얼굴·목의 **갈색~회색 색소**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card58.jpg"
+ },
+ "60": {
+  "kind": "icontext",
+  "icon": "spray-can",
+  "text": [
+   "접촉피부염의 한 형태",
+   "**화장품 성분과 연관**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card60.jpg"
+ },
+ "62": {
+  "ko": [
+   "대한피부과학회지 2021 · 80명",
+   "리엘 흑색증 증가는",
+   "**화장품·시술 증가**를 반영할 수 있다"
+  ]
+ },
+ "64": {
+  "kind": "punch",
+  "lines": [
+   [
+    "자극의 원인부터"
+   ],
+   [
+    "",
+    "끊으세요"
+   ]
+  ],
+  "box": "끊으세요"
+ },
+ "68": {
+  "kind": "icontext",
+  "icon": "circle-help",
+  "text": [
+   "그래도 색이 남으면",
+   "**제일 먼저 떠올리는 것**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card68.jpg"
+ },
+ "70": {
+  "kind": "part",
+  "num": 3,
+  "total": 3,
+  "title": "레이저는 나중에, 약하게",
+  "sub": "염증이 끝난 뒤에"
+ },
+ "75": {
+  "kind": "warning",
+  "tag": "문제는",
+  "text": [
+   "피부염이 있는데",
+   "**레이저를 하는 경우**"
+  ]
+ },
+ "77": {
+  "kind": "icontext",
+  "icon": "layers",
+  "text": [
+   "레이저는",
+   "**바르는 치료 다음 순서**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card77.jpg"
+ },
+ "80": {
+  "ko": [
+   "Am J Clin Dermatol 2023 리뷰",
+   "레이저는 반응이 들쭉날쭉, 합병증 위험",
+   "**바르는 치료에 안 들을 때 보조로**"
+  ]
+ },
+ "84": {
+  "kind": "icontext",
+  "big": "14.1%",
+  "text": [
+   "토닝만 받은 쪽",
+   "**색소 재진해짐·얼룩 탈색**",
+   "(장파장 병행 1.1%)"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card84.jpg"
+ },
+ "85": {
+  "ko": [
+   "아시아 기미 환자 360명 비교",
+   "토닝만 받은 쪽",
+   "**14.1% 반동 색소·얼룩 탈색**"
+  ]
+ },
+ "89": {
+  "ko": [
+   "Medicina 2022 체계적 고찰",
+   "누적 에너지가 높을수록",
+   "**얼룩덜룩한 탈색**"
+  ]
+ },
+ "92": {
+  "ko": [
+   "주 3회 토닝 받은 23명",
+   "기존 색소는 좋아졌어도",
+   "**시술 전보다 더 나빠 보인다**"
+  ]
+ },
+ "95": {
+  "ko": [
+   "Expert Rev Dermatol 2013",
+   "붉은기·늘어난 혈관 피부는 토닝 부적합",
+   "**예민한 피부는 장벽부터 회복**"
+  ]
+ },
+ "97": {
+  "kind": "punch",
+  "lines": [
+   [
+    "그 염증이"
+   ],
+   [
+    "또",
+    "색소가 됩니다"
+   ]
+  ],
+  "box": "색소가 됩니다"
+ },
+ "100": {
+  "kind": "checklist",
+  "items": [
+   "염증이 끝났는지 먼저 확인",
+   "약하게, 간격을 충분히",
+   "붉어지거나 따가우면 쉬기"
+  ],
+  "caption": "레이저를 한다면"
+ },
+ "103": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "flame",
+    "색이 아니라 염증"
+   ],
+   [
+    "ban",
+    "자극의 원인부터 끊기"
+   ],
+   [
+    "zap",
+    "레이저는 나중에, 약하게"
+   ]
+  ],
+  "foot": "이 세 가지만 외우세요",
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card103.jpg"
+ },
+ "107": {
+  "kind": "icontext",
+  "icon": "wallet",
+  "text": [
+   "레이저로 안 되는 색소에",
+   "**돈 낭비할 일이 없어집니다**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card107.jpg"
+ },
+ "110": {
+  "kind": "punch",
+  "lines": [
+   [
+    "까만 얼굴도"
+   ],
+   [
+    "치료가",
+    "됩니다"
+   ]
+  ],
+  "box": "됩니다",
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card110.jpg"
+ },
+ "111": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "flame",
+    "염증을 줄이고"
+   ],
+   [
+    "ban",
+    "자극을 끊고"
+   ],
+   [
+    "sparkles",
+    "색소를 순서대로"
+   ]
+  ],
+  "foot": "그러면 옅어집니다",
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card111.jpg"
+ },
+ "113": {
+  "kind": "icontext",
+  "icon": "hourglass",
+  "text": [
+   "다만",
+   "**시간이 오래 걸릴 뿐**"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card113.jpg"
+ },
+ "115": {
+  "kind": "icontext",
+  "icon": "leaf",
+  "text": [
+   "염증 치료와 **미백 천연물**을 함께",
+   "염증 후 색소침착까지 개선"
+  ],
+  "bg": "deliverables/얼굴이_까맣다면/card_bg/card115.jpg"
+ },
+ "119": {
+  "kind": "icontext",
+  "icon": "badge-check",
+  "text": [
+   "충분히 치료하고도 효과가 없으면",
+   "**치료비 전액 환불**"
+  ]
+ }
+}
