@@ -3439,5 +3439,48 @@
   "dur": 8,
   "exclude": false,
   "drive_id": "1fKua41gAZauPeewgeQ8Dau1H9vpvQS-M"
+ },
+ {
+  "file": "자료-ai클립/영상_처치실_고글_레이저토닝_핸드피스_여성_grok.mp4",
+  "source": "grok",
+  "desc": "밝은 회색 처치실, 검은 고글 쓰고 누운 여성 볼에 장갑 낀 손이 레이저 토닝 핸드피스를 댄다 (원본 4.8~9.6초만 잘라 씀, 앞부분은 볼 색소가 얼룩처럼 진함)",
+  "tags": [
+   "레이저",
+   "토닝",
+   "시술",
+   "색소"
+  ],
+  "mood": "중립",
+  "dur": 4.8,
+  "exclude": false,
+  "drive_id": "12bb_7aUj9GzNwQNnT-LGOAH43BLNdt5B"
+ },
+ {
+  "file": "자료-ai클립/영상_창가_볼_만지며_안도_미소_새틴셔츠_grok.mp4",
+  "source": "grok",
+  "desc": "창가, 맑은 피부의 여성이 볼을 손끝으로 만지다 살짝 미소 (새틴 셔츠, 오른쪽 거울 속 뒷머리 덩어리는 잘라냄)",
+  "tags": [
+   "회복",
+   "맑은 피부",
+   "안도",
+   "미소"
+  ],
+  "mood": "안도",
+  "dur": 10,
+  "exclude": false,
+  "drive_id": "1rMB8NxARB32bxXsUm-9DOhl0SkBcOJB-"
+ },
+ {
+  "file": "(드라이브만) 밤 화장대 앰플병 색소 여성 grok",
+  "source": "grok",
+  "desc": "밤 화장대 앰플병 앞 색소 여성. 색소가 딱지·상처처럼 나오고 어두우며 크림통에 글자, 스탠드 기둥이 가운데를 가림",
+  "tags": [
+   "앰플",
+   "미백"
+  ],
+  "mood": "걱정",
+  "dur": 10,
+  "exclude": true,
+  "drive_id": "1tcTpVNo-TrRSUYwobhwdtgmcAJs9vprs"
  }
 ]

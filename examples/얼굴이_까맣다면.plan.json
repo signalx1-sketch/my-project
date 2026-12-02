@@ -312,7 +312,10 @@
   121,
   122
  ],
- "slide_hide": [],
+ "slide_hide": [
+  4,
+  111
+ ],
  "interviews": [
   {
    "at": "hook",

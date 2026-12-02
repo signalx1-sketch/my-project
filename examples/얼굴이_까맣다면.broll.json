@@ -42,9 +42,16 @@
   "keep": true
  },
  {
-  "at": 53,
-  "offset": 0.3,
-  "asset": "영상_처치실_고글_쓰고_누운_여성.mp4",
+  "at": 2,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_처치실_고글_레이저토닝_핸드피스_여성_grok.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 77,
+  "offset": 0.8,
+  "asset": "자료-ai클립/영상_창가_볼_만지며_안도_미소_새틴셔츠_grok.mp4",
   "mode": "full",
   "keep": true
  },
