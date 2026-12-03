@@ -98,6 +98,34 @@
   "keep": true
  },
  {
+  "at": 6,
+  "offset": 0.4,
+  "asset": "영상_피부과의원_입구_들어가는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 7,
+  "offset": 0.5,
+  "asset": "자료-ai클립/영상_밝은책상_노트북_영상보며_턱괴고_보는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 18,
+  "offset": 3.9,
+  "asset": "자료-ai클립/영상_카페_병원서류_여러장_비교하며_혼란_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 19,
+  "offset": 0.2,
+  "asset": "자료-ai클립/영상_3D_피부단면_염증_멜라닌세포_색소생성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 81,
   "offset": 0.0,
   "asset": "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4",

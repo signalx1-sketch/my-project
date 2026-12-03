@@ -3592,5 +3592,53 @@
   "dur": 8,
   "exclude": false,
   "drive_id": "1YOFgpvsKMd1rY5h5hU8jnUMDl0WUFor3"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은책상_노트북_영상보며_턱괴고_보는_여성_minimax.mp4",
+  "source": "vidiq-minimax",
+  "desc": "밝은 창가 하얀 책상, 새틴 블라우스 여성이 턱을 괴고 노트북 영상을 집중해서 봄 (화면은 안 보임, 움직임 적은 편)",
+  "tags": [
+   "영상 보기",
+   "정보 찾기",
+   "유튜브",
+   "알고리즘"
+  ],
+  "mood": "집중",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "18gFowxqOXOufcjiaccDHW3ZtVtMD4OeO"
+ },
+ {
+  "file": "자료-ai클립/영상_카페_병원서류_여러장_비교하며_혼란_여성_minimax.mp4",
+  "source": "vidiq-minimax",
+  "desc": "밝은 하얀 카페, 샴페인 새틴 셔츠 여성이 탁자 위 서류를 하나씩 들어 보다 두 장을 나란히 비교하며 혼란스러운 표정 (서류 글자는 읽히지 않음)",
+  "tags": [
+   "병원 여러 곳",
+   "진단 제각각",
+   "서류",
+   "비교",
+   "혼란"
+  ],
+  "mood": "혼란",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1l0YD7NKz-RhQHVvCXUNbE4PVku0oGOsH"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_피부단면_염증_멜라닌세포_색소생성_minimax.mp4",
+  "source": "vidiq-minimax",
+  "desc": "3D 피부 단면: 표피 아래 별 모양 멜라닌 세포 주변에 붉은 염증 빛이 돌고, 세포가 갈색 색소 알갱이를 만들어 윗층이 점점 갈색으로 변함 (글자 없음, 과학 설명 문장 전용)",
+  "tags": [
+   "멜라닌",
+   "색소",
+   "염증",
+   "3D",
+   "피부 단면",
+   "과학"
+  ],
+  "mood": "설명",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1frMbetfD41yw_1ZGLCvO_u-WmLMyTiUj"
  }
 ]
