@@ -37,7 +37,7 @@ C = [
     (31, 0.0, {"kind": "checklist", "items": ["보습제를 바꿔도 따가운 분", "스테로이드·엘리델 끊으면 더 붉어지는 분",
                                           "피부과에서 더 해볼 게 없다는 분"], "caption": "이 영상이 필요한 분"}, None),
     # 첫 번째 경고
-    (34, 0.0, {"kind": "part", "num": 1, "total": 3, "title": "보습해도 당긴다", "sub": "몇 시간이면 다시 당기고 각질이 일어난다"}, None),
+    (34, 0.0, {"kind": "part", "num": 1, "total": 3, "title": "당긴다", "sub": "보습제를 발라도 몇 시간이면 다시 당기고 각질"}, None),
     (38, 0.0, {"kind": "punch", "lines": [["수분이 모자란 게 아니라"], ["물이", "새는 것"]], "box": "새는 것"}, None),
     (40, 1.0, {"kind": "icontext", "icon": "brick-wall", "text": ["각질세포는 **벽돌**", "지질은 **시멘트**"]}, None),
     (42, 0.0, {"kind": "icontext", "icon": "droplets", "text": ["피부에서 물이 새어 나가는 양", "**경표피수분손실**"]}, "영상_현미경_피부_단면_물방울_장벽.mp4"),
@@ -45,7 +45,7 @@ C = [
     (44, 0.0, {"kind": "iconlist", "rows": [["scan-face", "까칠함"], ["layers", "벗겨짐"], ["split", "갈라짐"]], "foot": "물이 새면 이렇게 나타나요"}, None),
     (45, 0.0, {"kind": "punch", "lines": [["밑 빠진 독에"], ["물을", "붓고 있었다"]], "box": "붓고 있었다"}, None),
     # 두 번째 경고
-    (50, 0.0, {"kind": "part", "num": 2, "total": 3, "title": "순한 제품도 따갑다", "sub": "순하다는 제품을 발라도 따끔거린다"}, None),
+    (50, 0.0, {"kind": "part", "num": 2, "total": 3, "title": "따갑다", "sub": "순하다는 제품을 발라도 따끔거린다"}, None),
     (54, 0.0, {"kind": "icontext", "icon": "spray-can", "text": ["바꿀수록 쓸 제품만 줄어든다", "**따가운 건 제품 탓이 아닐 수도**"]}, "영상_화장대_라벨없는_화장품_뒤집어보는_여성.mp4"),
     (56, 2.0, {"paper": ["Contact Dermatitis 2007;57(3):158-62",
                          "Comparison and correlation between stinging responses to lactic acid and bioengineering parameters",
@@ -59,7 +59,7 @@ C = [
                "ko": ["민감 피부 여성 39명", "장벽 보강 크림 4주", "**따끔거림이 줄었다**"]}, None),
     (63, 0.0, {"kind": "icontext", "icon": "zap", "text": ["장벽이 열려 있으니", "**뭘 발라도 신경까지 닿는다**"]}, "영상_볼_만지며_찡그린_여성_따가움.mp4"),
     # 세 번째 경고
-    (66, 0.0, {"kind": "part", "num": 3, "total": 3, "title": "안 발라도 붉다", "sub": "화끈거리고 붉은기가 가라앉지 않는다"}, None),
+    (66, 0.0, {"kind": "part", "num": 3, "total": 3, "title": "붉다", "sub": "아무것도 안 발라도 화끈거리고 붉은기가 안 가라앉는다"}, None),
     (70, 0.0, {"kind": "punch", "lines": [["장벽만의 문제가 아니라"], ["염증이", "켜졌다"]], "box": "켜졌다"}, None),
     (72, 0.0, {"kind": "icontext", "icon": "alarm-clock", "text": ["장벽이 뚫리면", "**각질세포가 스스로 염증 신호**"]}, None),
     (74, 0.0, {"kind": "iconlist", "rows": [["droplets", "물이 새고"], ["flame", "염증이 생기고"], ["brick-wall", "장벽이 또 망가지고"]],
