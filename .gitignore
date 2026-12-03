@@ -9,3 +9,4 @@ assets/fonts/SBAggroM.*
 assets/vendor/
 remotion/node_modules/
 remotion/out/
+deliverables/**/*.mp3
