@@ -7,13 +7,6 @@
   "keep": true
  },
  {
-  "at": 14,
-  "offset": 0.0,
-  "asset": "영상_현미경_피부_단면_물방울_장벽.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
   "at": 19,
   "offset": 0.0,
   "asset": "자료-ai클립/영상_욕실_세안후_붉고_당기는볼_여성.mp4",
@@ -35,8 +28,8 @@
   "keep": true
  },
  {
-  "at": 32,
-  "offset": 0.0,
+  "at": 31,
+  "offset": 6.2,
   "asset": "영상_지친_홍조_여성_소파.mp4",
   "mode": "full",
   "keep": true
@@ -105,16 +98,16 @@
   "keep": true
  },
  {
-  "at": 89,
-  "offset": 0.0,
-  "asset": "영상_미지근한물_문지르지않고_세안하는_여성.mp4",
+  "at": 88,
+  "offset": 0.6,
+  "asset": "영상_욕실_손에_크림_덜어_미소짓는_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 92,
-  "offset": 0.0,
-  "asset": "영상_소파_달아오른_볼에_손등_대고_눈감는_여성.mp4",
+  "at": 75,
+  "offset": 2.6,
+  "asset": "영상_현미경_피부_단면_물방울_장벽.mp4",
   "mode": "full",
   "keep": true
  },
@@ -128,7 +121,7 @@
  {
   "at": 99,
   "offset": 0.0,
-  "asset": "자료-ai클립/영상_창가_볼_만지며_안도_미소_새틴셔츠_grok.mp4",
+  "asset": "영상_깨끗한피부_현관문_나서며_웃는_여성.mp4",
   "mode": "full",
   "keep": true
  },

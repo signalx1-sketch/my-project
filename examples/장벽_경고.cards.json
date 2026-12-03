@@ -369,24 +369,32 @@
   "caption": "지금 당장 할 일"
  },
  "40": {
-  "kind": "iconlist",
-  "rows": [
-   [
-    "droplets",
-    "보습해도 당긴다 → **물이 샌다**"
-   ],
-   [
-    "zap",
-    "순해도 따갑다 → **장벽이 열렸다**"
-   ],
-   [
-    "flame",
-    "안 발라도 붉다 → **염증이 켜졌다**"
-   ]
-  ],
-  "foot": "정리"
+  "kind": "icontext",
+  "big": "1",
+  "text": [
+   "보습해도 당긴다",
+   "**물이 새는 것**"
+  ]
  },
  "41": {
+  "kind": "icontext",
+  "big": "2",
+  "text": [
+   "순한 제품도 따갑다",
+   "**장벽이 열린 것**"
+  ],
+  "bg": "deliverables/장벽_경고/card_bg/card41.jpg"
+ },
+ "42": {
+  "kind": "icontext",
+  "big": "3",
+  "text": [
+   "안 발라도 붉고 화끈",
+   "**염증이 켜진 것**"
+  ],
+  "bg": "deliverables/장벽_경고/card_bg/card42.jpg"
+ },
+ "43": {
   "kind": "icontext",
   "icon": "thumbs-up",
   "text": [
@@ -394,16 +402,16 @@
    "부탁드립니다"
   ]
  },
- "42": {
+ "44": {
   "kind": "icontext",
   "icon": "send",
   "text": [
    "제품을 바꾸고 또 바꾸는 분께",
    "**몇 달이 달라질 수 있어요**"
   ],
-  "bg": "deliverables/장벽_경고/card_bg/card42.jpg"
+  "bg": "deliverables/장벽_경고/card_bg/card44.jpg"
  },
- "43": {
+ "45": {
   "kind": "punch",
   "lines": [
    [
@@ -416,25 +424,25 @@
   ],
   "box": "됩니다"
  },
- "44": {
+ "46": {
   "kind": "icontext",
   "icon": "hourglass",
   "text": [
    "다만",
    "**시간이 오래 걸릴 뿐**"
   ],
-  "bg": "deliverables/장벽_경고/card_bg/card44.jpg"
+  "bg": "deliverables/장벽_경고/card_bg/card46.jpg"
  },
- "45": {
+ "47": {
   "kind": "icontext",
   "icon": "wallet",
   "text": [
    "또 돈 쓰고",
    "**또 효과가 없을까**"
   ],
-  "bg": "deliverables/장벽_경고/card_bg/card45.jpg"
+  "bg": "deliverables/장벽_경고/card_bg/card47.jpg"
  },
- "46": {
+ "48": {
   "kind": "icontext",
   "icon": "badge-check",
   "text": [
@@ -442,7 +450,7 @@
    "**치료비 전액 환불**"
   ]
  },
- "47": {
+ "49": {
   "kind": "iconlist",
   "rows": [
    [
