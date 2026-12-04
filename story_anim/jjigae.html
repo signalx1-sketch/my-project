@@ -194,13 +194,13 @@ function sceneSpit(t) {
   const [dx, dy] = shakeAt(t, tb, 10, 6);
   ill("im1", t, 0, L(2), { dx, dy, y0: 40, y1: 110 });
   if (t < C().cover_end + .05) el("rect", { x: 0, y: 0, width: W, height: 700, fill: "url(#topShade)" });
-  else pill(stage, t, L(1), 540, 300, "한 숟가락 뜨자마자", 70, "rgba(20,10,5,.82)");
+  else pill(stage, t, L(1), 540, 300, "한 숟가락 먹자마자", 70, "rgba(20,10,5,.82)");
   pill(stage, t, tb, 820, 420, "윽… 이 맛은?", 64, "#6B3A8E", { rot: 4 });
   flash(t, tb);
 }
 // 2: 인삼, 전복, 마늘, 그리고 블루베리
 function scenePot(t) {
-  const tbb = Wd("블루베리까지.");
+  const tbb = Wd("블루베리까지");
   const [dx, dy] = shakeAt(t, tbb, 18, 5);
   ill("im2", t, L(2), L(3), { dx, dy, y0: 0, y1: 120 });
   pill(stage, t, Wd("인삼,"), 300, 330, "인삼", 74, "#C98A2E", { rot: -6 });
@@ -216,7 +216,7 @@ function scenePot(t) {
 function sceneMix(t) {
   bg("#24122E", "#0B0510", "#8E4FD0", 1050, .5);
   pot(stage, t, 540, 1130, .78, "#D9542B", .9, 1);
-  const tj = Wd("재료는"), tm = Wd("너무");
+  const tj = Wd("재료가"), tm = Wd("너무");
   const gg = g(stage, "", 1 - .5 * seg(t, tm, tm + .3));
   pop(gg, t, tj, 540, 340, "재료는 잘못 없다", 92, "#E9E0FF", { from: 1.3 });
   pop(stage, t, tm, 540, 560, "너무 많이", 168, "#FBC600", { sw: 18 });
@@ -258,12 +258,12 @@ function sceneCosmetics(t) {
     ill("im3", t, L(4), L(5), { y0: 0, y1: 60 });
     el("rect", { x: 0, y: 0, width: W, height: 700, fill: "url(#topShade)" });
     pop(stage, t, L(4), 540, 250, "화장품도", 150, "#FFFFFF", { sw: 16 });
-    pop(stage, t, Wd("똑같습니다."), 540, 420, "똑같습니다", 130, "#FBC600", { sw: 16 });
+    pop(stage, t, Wd("똑같아요."), 540, 420, "똑같아요", 130, "#FBC600", { sw: 16 });
     flash(t, L(4), "#fff", .1);
     return;
   }
   ill("im3", t, L(5), L(7), { y0: 60, y1: 120, blur: 1, dim: .62 });
-  const tk = Wd("한꺼번에"), tj = Wd("자극입니다.");
+  const tk = Wd("한꺼번에"), tj = Wd("자극이");
   const red = seg(t, tk, tj + .2);
   const shake = t > tk ? clamp((t - tk) / 1.2) : 0;
   tower(stage, t, red, shake * .7, null, 0);
@@ -276,7 +276,7 @@ function sceneCosmetics(t) {
 }
 // 7~8: 따가우면 진정 앰플, 붉어지면 재생 크림 → 얹을수록 더 뒤집힘
 function sceneRed(t) {
-  const tf = Wd("뒤집힙니다."), te = Wd("얹을수록,");
+  const tf = Wd("뒤집히더라고요."), te = Wd("바를수록");
   const [dx, dy] = shakeAt(t, tf, 14, 5);
   ill("im4", t, L(7), L(9), { dx, dy, y0: 0, y1: 140 });
   if (t >= te) {             // 붉은 맥박이 점점 빨라짐
@@ -293,7 +293,7 @@ function sceneRed(t) {
 // 9: 피부를 망친 건 화장품이 아니라, 자꾸 더한 손 — 손에 강조 원
 function sceneHand(t) {
   ill("im5", t, L(9), L(10), { y0: 0, y1: 80 });
-  const ta = Wd("화장품이"), tn = Wd("아닙니다."), th = Wd("손이었죠."), tz = Wd("자꾸");
+  const ta = Wd("화장품이"), tn = Wd("아니에요."), th = Wd("손이었던"), tz = Wd("자꾸");
   const gg = g(stage, "", 1 - seg(t, tz, tz + .2));
   pop(gg, t, ta, 540, 1250, "화장품 탓?", 110, "#FFFFFF", { from: 1.3 });
   if (t >= tn) { const w = 520 * ease(seg(t, tn, tn + .3)); el("rect", { x: 280, y: 1242, width: w, height: 18, rx: 9, fill: "#FF4A3D" }, gg); }
@@ -310,7 +310,7 @@ function sceneHand(t) {
 function sceneSubtract(t) {
   bg("#1E0C10", "#070304", "#FF6A3D", 900, .3);
   flash(t, L(10), "#fff", .1);
-  const tb = Wd("빼세요.");
+  const tb = Wd("빼셔야");
   tower(stage, t, 1, t < tb ? .5 : 0, [-1, -1], tb);
   if (t < tb) {
     pop(stage, t, Wd("더하지"), 540, 380, "더하지 말고", 120, "#FFFFFF", { sw: 14 });
