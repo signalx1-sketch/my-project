@@ -1,5 +1,13 @@
 [
  {
+  "hook": 0,
+  "offset": 2.3,
+  "len": 4.5,
+  "asset": "영상_깨끗한피부_현관문_나서며_웃는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 2,
   "offset": 0.0,
   "asset": "영상_욕실_거울_홍조_얼굴_만지는_여성.mp4",
@@ -136,6 +144,20 @@
   "at": 108,
   "offset": 0.0,
   "asset": "자료-ai클립/영상_창가_볼_만지며_안도_미소_새틴셔츠_grok.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 32,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_밝은책상_노트북_영상보며_턱괴고_보는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 95,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_소파_휴대폰_검색하며_읽는_여성_minimax.mp4",
   "mode": "full",
   "keep": true
  }
