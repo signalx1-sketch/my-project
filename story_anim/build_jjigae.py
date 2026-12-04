@@ -33,7 +33,7 @@ CROP_Y = (0, .75)                  # 아래쪽 가운데 화살표를 버림 (�
 # 조언 문장 앞부분("피부가 예민해졌다면,") 동안만 — 위에 큰 글씨·구독 배너가 없는 구간, 아래 박힌 자막은 잘라냄
 DR_SRC, DR_AT = ROOT / "data/src/이소티논_치료편.mp4", 324.9
 DR_CROP = "crop=506:900:800:60,scale=1080:1920"
-DR_LINE, DR_UNTIL = 10, "더하지"
+DR_LINE, DR_UNTIL = None, "더하지"   # None = 안 넣음 (2026-12-04 사용자: "내 사진 빼자")
 
 
 def run(*cmd):
@@ -171,10 +171,11 @@ def main():
     fx += [("pop", wd[k]) for k in ("세안제,", "보습제,", "선크림.")]
     fx += [("ding", p0), ("whoosh", p1 - .15), ("pop", wd["보내"])]
     # 원장님 컷 구간
-    d0, d1 = ln[DR_LINE] - .05, wd[DR_UNTIL] - .05
-    fx += [("whoosh", d1 - .1)]
+    d0, d1 = (ln[DR_LINE] - .05, wd[DR_UNTIL] - .05) if DR_LINE is not None else (0, 0)
+    if DR_LINE is not None:
+        fx += [("whoosh", d1 - .1)]
     dr_clip = WORK / "dr_clip.mp4"
-    run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{DR_AT}", "-t", f"{d1 - d0:.3f}", "-i", DR_SRC, "-an",
+    run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{DR_AT}", "-t", f"{max(d1 - d0, .1):.3f}", "-i", DR_SRC, "-an",
         "-vf", DR_CROP + ",fps=30", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", dr_clip)
     inputs, mix = [], []
     for k, (name, t) in enumerate(fx):
@@ -185,7 +186,7 @@ def main():
         f"color=c=black:s=1080x1920:r=30:d={total:.2f}[bg]",
         f"[bg][0:v]overlay=0:0[v2]",
         f"[{len(fx) + 4}:v]setpts=PTS-STARTPTS+{d0:.3f}/TB[dr]",
-        f"[v2][dr]overlay=0:0:eof_action=pass:enable='between(t,{d0:.3f},{d1:.3f})'[v3]",
+        f"[v2][dr]overlay=0:0:eof_action=pass:enable='between(t,{d0:.3f},{d1:.3f})'[v3]" if DR_LINE is not None else "[v2][dr]overlay=0:0:enable=0[v3]",
         f"[v3]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
         # 목소리는 음량만 맞춤 (압축·다이내믹 처리 없이 고정 이득), 보정 EQ 없음
         f"[2:a]volume={gain:.2f}dB,aresample=48000[voice]",

@@ -309,7 +309,7 @@ function sceneHand(t) {
 }
 function sceneSubtract(t) {
   bg("#1E0C10", "#070304", "#FF6A3D", 900, .3);
-  flash(t, Wd("더하지") - .05, "#fff", .1);   // 앞부분은 원장님 실제 컷(build에서 덮음)
+  flash(t, L(10), "#fff", .1);
   const tb = Wd("빼셔야");
   tower(stage, t, 1, t < tb ? .5 : 0, [-1, -1], tb);
   if (t < tb) {
