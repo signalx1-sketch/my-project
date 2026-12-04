@@ -24,10 +24,10 @@ TARGET_HZ = 149.0
 SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.1}
 DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_type=o:w=1.2:g=2.5,"
                "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
-GAP = 0.4             # 문장 사이 쉼
+GAP = 0.3             # 문장 사이 쉼 (2026-12-04 사용자: 0.4→0.3)
 TOL = 8.0             # 목표 높이에서 이만큼(Hz) 안에 들면 그만 생성 (최소 MIN_TAKES번)
 MIN_TAKES, MAX_TAKES = 2, 10
-PARA_GAP = 0.6        # 문단(대본의 빈 줄) 사이 쉼
+PARA_GAP = 0.4        # 문단(대본의 빈 줄) 사이 쉼 (0.6→0.4)
 SR = 44100
 
 

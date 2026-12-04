@@ -6,7 +6,7 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 svg { display: block; font-family: G, sans-serif; }
 </style></head>
 <body>
-<!-- 전체 화면 1080x1920. 일러스트 장면은 꽉 채우고, 도식 장면(1080x850 좌표)은 DIAG만큼 내려 자막(y1449) 위에 -->
+<!-- 전체 화면 1080x1920. 일러스트 장면은 꽉 채우고, 도식 장면(1080x850 좌표)은 fitDiag로 화면 폭만큼 키워 자막(y1449) 위에 -->
 <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
   <defs>
     <radialGradient id="bg" cx="50%" cy="42%" r="75%">
@@ -18,6 +18,9 @@ svg { display: block; font-family: G, sans-serif; }
     <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
       <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#7A4A1C" flood-opacity=".22"/>
     </filter>
+    <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+      <stop offset=".55" stop-color="#7A4A1C" stop-opacity="0"/><stop offset="1" stop-color="#7A4A1C" stop-opacity=".45"/>
+    </radialGradient>
     <linearGradient id="topShade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
     </linearGradient>
@@ -43,13 +46,15 @@ svg { display: block; font-family: G, sans-serif; }
     <image id="im3" href="../data/story/rubber/img/3_sauna.jpg" width="1080" height="1920"/>
     <image id="im4" href="../data/story/rubber/img/4_soju.jpg" width="1080" height="1920"/>
     <image id="im5" href="../data/story/rubber/img/5_lukewarm.jpg" width="1080" height="1920"/>
+    <image id="baBg" href="../data/story/rubber/img/ba_bg.jpg" width="1080" height="1920"/>
+    <image id="baCard" href="../data/story/rubber/img/ba_card.png" width="1080" height="1920"/>
   </defs>
   <g id="root"></g>
 </svg>
 <script>
 const NS = "http://www.w3.org/2000/svg", W = 1080, H = 1920;
-// 도식 장면(1080x850 좌표로 그림)은 원래 크기로 화면 가운데쯤, 자막(y1449) 위에 놓음 — 키우면 도장·라벨이 자막과 겹침
-const DIAG = "translate(0 330)";
+// 도식 장면(1080x850 좌표로 그림)은 화면 폭에 맞게 키워 자막(y1449) 위 가운데(y720)에 놓음 — 장면마다 가로로 들어가는 최대 배율
+const fitDiag = s => `translate(540 720) scale(${s}) translate(-540 -425)`;
 const ROOT = document.getElementById("root");
 const INK = "#2B2B33", RED = "#E8453C", OUT = 7;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -76,6 +81,7 @@ const Q = () => window.CUES;
 function background(p, t) {
   el("rect", { width: W, height: H, fill: "url(#bg)" }, p);
   el("rect", { x: -40, y: (t * 14) % 36 - 40, width: W + 80, height: H + 80, fill: "url(#dots)" }, p);
+  el("rect", { width: W, height: H, fill: "url(#vig)" }, p);     // 가장자리를 어둡게 (일러스트 장면과 톤 맞춤)
 }
 function hand(p, x, y, s = 1, pinch = 1) {      // 위에서 내려와 엄지·검지로 집는 손
   const h = g(p, `translate(${x} ${y}) scale(${s})`);
@@ -282,15 +288,26 @@ function sceneVessel(p, t) {
     el("path", { d: `M 540 ${430 + w / 2 + 70} L 540 ${430 + w / 2 + 20} M 518 ${430 + w / 2 + 42} L 540 ${430 + w / 2 + 20} L 562 ${430 + w / 2 + 42}`, stroke: INK, "stroke-width": 10, fill: "none", "stroke-linecap": "round", transform: "rotate(180 540 " + (430 + w / 2 + 45) + ")" }, a); } });
   if (t > q.line[10]) stamp(p, "= 빠지지 않는 홍조", 540, 735, t, q.line[10], RED, 64, -3);
 }
-function sceneThree(p, t) {
+function sceneThree(p, t) {    // 화면 좌표: 일러스트 카드 3장을 세로로 쌓고 차례로 X
   const q = Q(), t0 = q.line[11], hits = [q.word2["뜨거운"], q.word2["사우나,"], q.word2["술."] ?? q.word["술."]];
-  const xs = [190, 540, 890], kinds = ["water", "sauna", "soju"], names = ["뜨거운 물 세안", "사우나", "술"];
-  label(p, "이 세 가지부터 줄이세요", 540, 150, 64, INK, { s: popS(t, t0) });
-  xs.forEach((x, i) => { const s = popS(t, t0 + .15 * i);
+  const ids = ["im2", "im3", "im4"], names = ["뜨거운 물 세안", "사우나", "술"], ys = [470, 840, 1210], CW = 940, CH = 340;
+  label(p, "이 세 가지부터 줄이세요", 540, 200, 70, INK, { s: popS(t, t0) });
+  ids.forEach((id, i) => {
+    const s = popS(t, t0 + .15 * i);
     if (!s) return;
-    badge(p, x, 440, kinds[i], s * 1.15, false);
-    label(p, names[i], x, 620, 54, INK);
-    xmark(p, x, 440, t, hits[i], 95); });
+    const y = ys[i], c = g(p, scaleAt(540, y, s));
+    el("rect", { x: 540 - CW / 2, y: y - CH / 2, width: CW, height: CH, rx: 34, fill: "#fff", stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, c);
+    const clip = "cl" + i;
+    const cp = el("clipPath", { id: clip }, c);
+    el("rect", { x: 540 - CW / 2 + 12, y: y - CH / 2 + 12, width: CW - 24, height: CH - 24, rx: 24 }, cp);
+    const v = el("svg", { x: 540 - CW / 2 + 12, y: y - CH / 2 + 12, width: CW - 24, height: CH - 24, viewBox: "0 300 1080 395",
+      preserveAspectRatio: "xMidYMid slice", overflow: "hidden" }, el("g", { "clip-path": `url(#${clip})` }, c));
+    el("use", { href: "#" + id }, v);
+    if (t > hits[i]) el("rect", { x: 540 - CW / 2 + 12, y: y - CH / 2 + 12, width: CW - 24, height: CH - 24, rx: 24, fill: "#000",
+      opacity: .35 * clamp(seg(t, hits[i], hits[i] + .25)) }, c);       // X 뒤엔 살짝 어둡게
+    pill(c, names[i], 540 - CW / 2 + 40 + (names[i].length * 52 + 90) / 2, y + CH / 2 - 70, 1, INK);
+    xmark(c, 540 + CW / 2 - 130, y, t, hits[i], 95);
+  });
 }
 function sceneFix(p, t) {      // 치료로 조여 줌 → 다시 탱탱한 고무줄 + 공유
   const q = Q(), t0 = q.line[13];
@@ -303,7 +320,7 @@ function sceneFix(p, t) {      // 치료로 조여 줌 → 다시 탱탱한 고�
     el("path", { d: "M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z", fill: "#FBC600", stroke: INK, "stroke-width": 3,
       transform: `translate(${390 + Math.cos(a) * 230} ${Y + Math.sin(a) * 110}) scale(${.8 + .3 * Math.sin(t * 5 + i)})` }, cam); }
 }
-const tEnd = q => q.line[14] - .1;   // 마지막 문장 (build가 비포앤애프터 4초 뒤로 맞춰 둠)
+const tEnd = q => q.photo[1];   // 마지막 문장 직전 (사진 카드 끝)
 function sceneEnd(p, t) {      // 미지근한 물 세안 그림 + 공유 버튼
   const t0 = tEnd(Q());
   illus(p, "im5");
@@ -312,6 +329,11 @@ function sceneEnd(p, t) {      // 미지근한 물 세안 그림 + 공유 버튼
   el("rect", { x: 260, y: y - 60, width: 560, height: 120, rx: 60, fill: RED, stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, b);
   el("path", { d: `M 330 ${y} L 380 ${y - 40} L 380 ${y - 18} Q 430 ${y - 18} 450 ${y + 22} Q 420 ${y + 6} 380 ${y + 10} L 380 ${y + 34} Z`, fill: "#fff" }, b);
   label(b, "보내 주세요", 600, y + 2, 54, "#fff");
+}
+function scenePhoto(p, t) {    // 비포앤애프터: 흐린 마무리 그림 배경 + 사진 카드 (한 번 팝인)
+  const t0 = Q().photo[0];
+  el("use", { href: "#baBg" }, p);
+  el("use", { href: "#baCard" }, g(p, scaleAt(540, 700, popS(t, t0))));
 }
 function sceneCover(p, t) {    // 표지(썸네일 커버): 빨개진 얼굴 + 상단 문구(자막 파일)가 보이게 위쪽을 어둡게
   illus(p, "im1");
@@ -323,12 +345,13 @@ window.render = t => {
   const q = Q();
   background(ROOT, t);
   // 장면 구간과 전환(짧은 흰 플래시 + 밀어내기)
-  const cuts = [0, q.cover_end, q.line[6] - .05, q.line[8] - .05, q.line[11] - .05, q.line[13] - .05, tEnd(q), 1e9];
-  const scenes = [sceneCover, sceneBand, sceneFace, sceneVessel, sceneThree, sceneFix, sceneEnd];
-  const art = new Set([sceneCover, sceneFace, sceneEnd]);   // 일러스트 장면은 패널 그대로, 나머지(도식)는 DIAG로 키움
-  const tf = (f, dx) => `translate(${dx} 0)` + (art.has(f) ? "" : " " + DIAG);
+  const cuts = [0, q.cover_end, q.line[6] - .05, q.line[8] - .05, q.line[11] - .05, q.line[13] - .05, q.photo[0], q.photo[1], 1e9];
+  const scenes = [sceneCover, sceneBand, sceneFace, sceneVessel, sceneThree, sceneFix, scenePhoto, sceneEnd];
+  // 도식 장면(1080x850 좌표)만 화면에 맞게 키움 — 나머지는 화면 좌표 그대로
+  const diag = new Map([[sceneBand, 1.2], [sceneVessel, 1.15], [sceneFix, 1.2]]);
+  const tf = (f, dx) => `translate(${dx} 0)` + (diag.has(f) ? " " + fitDiag(diag.get(f)) : "");
   for (let i = 0; i < scenes.length; i++) if (t >= cuts[i] && t < cuts[i + 1]) {
-    const u = ease(seg(t, cuts[i], cuts[i] + .35));
+    const u = scenes[i] === scenePhoto ? 1 : ease(seg(t, cuts[i], cuts[i] + .35));   // 사진은 페이드 없이 딱
     if (i && u < 1) scenes[i - 1](g(ROOT, tf(scenes[i - 1], lerp(0, -120, u)), 1 - u), t);   // 이전 장면은 밀려나며 사라짐
     scenes[i](g(ROOT, tf(scenes[i], i ? lerp(120, 0, u) : 0), i ? u : 1), t);
   }
