@@ -19,6 +19,7 @@ from shorts_editor.config import FONTS_DIR, Options  # noqa: E402
 from shorts_editor.inserts import make_photo  # noqa: E402
 from shorts_editor.planner import ShortPlan  # noqa: E402
 from shorts_editor.sfx import sfx_path  # noqa: E402
+from story_anim.tts import DEMUFFLE_EQ  # noqa: E402
 
 WORK = ROOT / "data/story/rubber"
 HOOK = "빨개진 얼굴이\n안 돌아온다면"
@@ -61,7 +62,7 @@ def main():
         filt.append(f"[0:a]atrim=start={prev:.3f}{end},asetpts=PTS-STARTPTS,apad=pad_dur={p:.3f}[a{n}]")
         pieces.append(f"[a{n}]")
         prev = c
-    filt.append("".join(pieces) + f"concat=n={len(pieces)}:v=0:a=1[out]")
+    filt.append("".join(pieces) + f"concat=n={len(pieces)}:v=0:a=1,{DEMUFFLE_EQ}[out]")   # 먹먹함 보정
     voice = WORK / "voice_paced.wav"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", ";".join(filt), "-map", "[out]",
         "-ar", "48000", "-ac", "2", voice)

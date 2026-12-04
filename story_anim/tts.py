@@ -1,4 +1,7 @@
-"""일레븐랩스 내레이션 생성 — 여러 번 만들어 원장님 목소리 높이(약 182Hz)에 가장 가까운 것을 고름.
+"""일레븐랩스 내레이션 생성 — 여러 번 만들어 원장님 목소리 높이에 가장 가까운 것을 고름.
+
+설정은 사용자가 확정한 값 (docs/TTS_원장님목소리.md, 브랜치 claude/video-editor-dev-bxjigr 의 scripts/tts_voice.py와 같게):
+multilingual_v2, stability 0.7, similarity 1.0, style 0, speaker boost, speed 1.1 + 먹먹함 보정 EQ(DEMUFFLE_EQ, 합성 단계에서 적용).
 
   python story_anim/tts.py data/story/rubber [--takes 3]
 → <dir>/narration.mp3, alignment.json (script.txt를 읽음)
@@ -12,7 +15,10 @@ from pathlib import Path
 
 VOICE = "Cztc2D2ngONkUIli32BE"     # 전문 클론 "내 음성"
 TARGET_HZ = 152.0                  # 원장님 실제 녹음 3개를 이 함수(median_pitch)로 잰 값 (143·154·158Hz)
-SETTINGS = {"stability": 0.5, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 1.05}
+SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.1}
+# 생성 목소리는 실제 녹음보다 3~4kHz가 약 5dB, 8~10kHz가 약 2.5dB 약해 먹먹함 → 항상 보정
+DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_type=o:w=1.2:g=2.5,"
+               "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
 
 
 def tts(text: str) -> dict:

@@ -85,10 +85,10 @@
 
 - 대본: `stories/스토리쇼츠_대본_0X.md` (레퍼런스: 주언규 「나 오늘 긁혔어...」). 첫 작품 = 대본 4 고무줄·홍조.
 - 내레이션은 **일레븐랩스 API로 직접 만든다** (사용자가 녹음하지 않음). 키는 환경의 네트워크 시크릿 — 헤더 `xi-api-key: dummy`로 보내면 프록시가 넣어 줌.
-  - 전문 클론 "내 음성" `Cztc2D2ngONkUIli32BE` — 기본으로 사용 (2026-12 사용 가능해짐).
+  - 전문 클론 "내 음성" `Cztc2D2ngONkUIli32BE` — 기본으로 사용. **설정은 사용자가 확정한 값만 쓴다**: 브랜치 `claude/video-editor-dev-bxjigr`의 `docs/TTS_원장님목소리.md` (stability .7, similarity 1.0, style 0, speed 1.1, 먹먹함 보정 EQ). 임의로 바꾸면 "목소리가 이상하다"는 피드백 받음.
     `python story_anim/tts.py data/story/<이름> --takes 3` → 여러 번 생성해 음높이가 원장님(약 152Hz)에 가장 가까운 것을 자동 선택.
   - 임시 즉시 클론 "내 음성 (즉시 클론)" `VXpBfFCwyH5siwjl3IQV` (본인 샘플 3개 × 2분으로 만듦).
-  - `eleven_multilingual_v2`, stability .5, similarity .85, style .05, speed 1.05, `/with-timestamps`로 글자별 시각 받기.
+  - `eleven_multilingual_v2`, `/with-timestamps`로 글자별 시각 받기 (설정은 story_anim/tts.py에 위 문서대로 들어 있음).
   - 만든 뒤 음성 인식으로 되받아 써서 발음 확인.
 - 애니메이션: `story_anim/<이름>.html`에 SVG로 직접 그림 (윤곽선·그림자·그라데이션 플랫 일러스트), `window.CUES`의 문장·단어 시각에 맞춰 움직임.
   일러스트는 vidIQ `vidiq_image_generate`로 같은 인물(노란 니트 단발 여성) 레퍼런스를 넣어 생성 → `data/story/<이름>/img/`, 배경음악은 `vidiq_generate_music` → `bgm.mp3` (말소리보다 약 20dB 작게, 끝 2초 페이드아웃).
