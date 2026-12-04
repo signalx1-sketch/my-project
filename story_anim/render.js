@@ -16,6 +16,7 @@ const path = require("path");
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto("file://" + path.resolve(html));
   await page.evaluate(c => { window.CUES = c; return document.fonts.ready; }, cues);
+  await page.waitForTimeout(1500);   // 일러스트 이미지 디코딩 대기
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", out], { stdio: ["pipe", "inherit", "inherit"] });
   for (let i = 0; i < n; i++) {

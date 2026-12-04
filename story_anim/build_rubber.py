@@ -93,7 +93,9 @@ def main():
     # 효과음: 시작 pop, 장면 전환 whoosh, "팅"(pop), X 표시 pop, 사진 ding
     fx = [("pop", .05), ("pop", cues["word"]["놓으면"])]
     fx += [("whoosh", cues["line"][i] - .25) for i in (6, 8, 11, 13)]
-    fx += [("pop", cues["word"]["매일"] )]
+    fx += [("pop", cues["word"]["매일"])]
+    fx += [("whoosh", cues["word"][k] - .2) for k in ("뜨거운", "사우나,", "술")]
+    fx += [("whoosh", p1 - .1)]   # 사진이 사라지고 마무리 그림으로
     fx += [("pop", cues["word2"].get(k, cues["word"].get(k)) + .05) for k in ("뜨거운", "사우나,", "술.")]
     fx += [("ding", p0)]
     inputs, mix = [], []
@@ -107,13 +109,15 @@ def main():
         f"[v1][1:v]overlay=0:{PANEL_Y}:enable='between(t,{p0:.2f},{p1:.2f})'[v2]",
         f"[v2]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
         f"[2:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[voice]",
+        # 배경음악: 말소리보다 약 20dB 작게, 끝 2초 페이드아웃
+        f"[3:a]atrim=0:{total:.2f},loudnorm=I=-34:TP=-9,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={total - 2:.2f}:d=2[bgm]",
         *mix,
-        "[voice]" + "".join(f"[f{k}]" for k in range(len(fx))) +
-        f"amix=inputs={len(fx) + 1}:normalize=0:duration=first,alimiter=limit=0.95[aout]",
+        "[voice][bgm]" + "".join(f"[f{k}]" for k in range(len(fx))) +
+        f"amix=inputs={len(fx) + 2}:normalize=0:duration=first,alimiter=limit=0.95[aout]",
     ]
     out = WORK / "고무줄_홍조_쇼츠.mp4"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", panel, "-loop", "1", "-i", photo, "-i", voice,
-        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", *inputs,
+        "-stream_loop", "-1", "-i", WORK / "bgm.mp3", *inputs,
         "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.2f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", out)

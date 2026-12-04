@@ -34,6 +34,13 @@ svg { display: block; font-family: G, sans-serif; }
       <stop offset="0" stop-color="#FCE6D4"/><stop offset="1" stop-color="#F7D3B8"/>
     </linearGradient>
   </defs>
+  <defs id="imgs">
+    <image id="im1" href="../data/story/rubber/img/1_mirror.jpg" width="1511" height="850"/>
+    <image id="im2" href="../data/story/rubber/img/2_hotwater.jpg" width="1511" height="850"/>
+    <image id="im3" href="../data/story/rubber/img/3_sauna.jpg" width="1511" height="850"/>
+    <image id="im4" href="../data/story/rubber/img/4_soju.jpg" width="1511" height="850"/>
+    <image id="im5" href="../data/story/rubber/img/5_lukewarm.jpg" width="1511" height="850"/>
+  </defs>
   <g id="root"></g>
 </svg>
 <script>
@@ -226,18 +233,23 @@ function sceneBand(p, t) {          // 0 ~ 혈관 전까지
     stamp(k, "매일 반복", 640, 520, t, q.word["매일"] , RED, 92, -4);
   }
 }
+function illus(p, id, dx = 0) {   // 1511x850 일러스트를 패널(1080x850) 가운데에 맞춰 잘라 보여 줌
+  el("use", { href: "#" + id, x: -215 + dx, y: 0 }, p);
+}
+function pill(p, str, x, y, s, col = RED) {
+  const b = g(p, scaleAt(x, y, s));
+  const w = str.length * 52 + 90;
+  el("rect", { x: x - w / 2, y: y - 50, width: w, height: 100, rx: 50, fill: col, stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, b);
+  label(b, str, x, y + 3, 54, "#fff");
+}
 function sceneFace(p, t) {
-  const q = Q(), hits = [q.word["뜨거운"], q.word["사우나,"], q.word["술"]];
-  const t0 = q.line[6];
-  let flush = 0;
-  hits.forEach(h => { if (t >= h) { const u = t - h; flush = Math.max(flush, clamp(u / .25) * (1 - .55 * seg(u, .6, 1.4))); } });
-  if (t > q.line[8]) flush = lerp(flush, .35, seg(t, q.line[8], q.line[8] + .8));
-  const cam = g(p, scaleAt(540, 430, lerp(1.08, 1, ease(seg(t, t0, t0 + 1)))));
-  face(g(cam, scaleAt(540, 560, 1.18)), 540, 470, flush, t, flush > .5 ? "hot" : "calm");
-  const xs = [190, 540, 890], kinds = ["water", "sauna", "soju"], names = ["뜨거운 물", "사우나", "술"];
-  hits.forEach((h, i) => { const s = popS(t, h - .1); if (!s) return;
-    badge(cam, xs[i], 120, kinds[i], s * .82, t > h && t < h + 1.2);
-    label(cam, names[i], xs[i], 236, 50, INK, { stroke: "#FFF8EA", sw: 10 }); });
+  const q = Q();
+  const keys = [[q.line[6], "im1", null], [q.word["뜨거운"], "im2", "뜨거운 물"], [q.word["사우나,"], "im3", "사우나"], [q.word["술"], "im4", "술 한 잔"]];
+  let k = 0; keys.forEach((e, i) => { if (t >= e[0] - .05) k = i; });
+  const [t0, id, word] = keys[k];
+  const u = seg(t, t0 - .05, t0 + .25);
+  illus(p, id, k ? lerp(60, 0, ease(u)) : 0);       // 새 그림은 살짝 밀려 들어옴 (줌 없음)
+  if (word) pill(p, word, 540, 90, popS(t, t0 - .05));
 }
 function sceneVessel(p, t) {
   const q = Q(), t0 = q.line[8], hits = [q.line[8] + .2, q.line[8] + 1.4, q.word2["매일"] + .1, q.word["머무릅니다."] - .4];
@@ -276,7 +288,7 @@ function sceneThree(p, t) {
     xmark(p, x, 440, t, hits[i], 95); });
 }
 function sceneFix(p, t) {      // 치료로 조여 줌 → 다시 탱탱한 고무줄 + 공유
-  const q = Q(), t0 = q.line[13], tEnd = q.line[14];
+  const q = Q(), t0 = q.line[13], tEnd = Math.max(q.line[14], t0 + 4.15);   // 비포앤애프터(4초)가 끝난 뒤
   const L = 220, Y = 430;
   const u = seg(t, t0 + .2, t0 + 1.6);
   const R = lerp(640, 560, ease(u)), sag = lerp(120, 0, spring(u * 1.3, 14, 4)), thick = lerp(15, 22, u);
@@ -286,6 +298,9 @@ function sceneFix(p, t) {      // 치료로 조여 줌 → 다시 탱탱한 고�
     el("path", { d: "M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z", fill: "#FBC600", stroke: INK, "stroke-width": 3,
       transform: `translate(${390 + Math.cos(a) * 230} ${Y + Math.sin(a) * 110}) scale(${.8 + .3 * Math.sin(t * 5 + i)})` }, cam); }
   if (t >= tEnd) {
+    const ui = g(p, "", ease(seg(t, tEnd, tEnd + .3)));
+    el("rect", { width: W, height: H, fill: "#FFF3DC" }, ui);
+    illus(ui, "im5", lerp(60, 0, ease(seg(t, tEnd, tEnd + .3))));
     const s = popS(t, tEnd + .3);
     const b = g(p, scaleAt(540, 690, s));
     el("rect", { x: 260, y: 630, width: 560, height: 120, rx: 60, fill: RED, stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, b);
