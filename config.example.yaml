@@ -35,7 +35,7 @@ post:
     - label: "스킨룩스한의원 네이버 플레이스"
       url: ""   # 예: https://naver.me/xxxx
     - label: "네이버 톡톡 상담하기"
-      url: ""   # 예: https://talk.naver.com/xxxx
+      url: "https://talk.naver.com/ct/w42thu"
 
 naver:
   blog_id: "YOUR_NAVER_ID"  # blog.naver.com/<여기>
