@@ -5,7 +5,7 @@
 
 설정은 사용자가 확정한 값 (브랜치 claude/video-editor-dev-bxjigr 의 docs/TTS_원장님목소리.md):
 multilingual_v2, stability 0.7, similarity 1.0, style 0, speaker boost, 앞뒤 문장(previous_text/next_text).
-speed 1.2 (일레븐랩스 최대값). 2026-12-04: 1.0은 느림 → 1.1 → "템포가 너무 느림, 39초대로" 요청으로 1.2. 문장 사이 쉼은 짧게.
+speed 1.1 (2026-12-04 사용자 확정: 1.0 느림, 1.2는 해 봤다가 다시 1.1). 문장 사이 쉼은 짧게, 특히 첫 문장 뒤는 아주 짧게(이탈 지점).
 한 번에 대본 전체를 만들면 앞부분이 125Hz대로 처지는 일이 있어 문장 단위로 만들고 고른다.
 먹먹함 보정 EQ(DEMUFFLE_EQ)는 쇼츠에서는 걸지 않는다: with-timestamps 원음이 이미 실제 녹음과 대역이 같음
 (voice_check.py로 확인, EQ를 걸면 3~4kHz가 5dB 쨍해짐). 다른 용도로 쓸 때도 voice_check.py로 재 보고 정할 것.
@@ -21,12 +21,13 @@ VOICE = "Cztc2D2ngONkUIli32BE"     # 전문 클론 "내 음성"
 # 원장님 실제 녹음(학습 샘플 3개, 각 90초)을 median_pitch(pyin)로 잰 값: 142·148·156Hz.
 # (다른 세션 분석 도구로는 같은 목소리가 약 182Hz로 나옴 — 재는 방법이 달라 숫자만 다름)
 TARGET_HZ = 149.0
-SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.2}
+SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.1}
 DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_type=o:w=1.2:g=2.5,"
                "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
 GAP = 0.3             # 문장 사이 쉼 (2026-12-04 사용자: 0.4→0.3)
 TOL = 8.0             # 목표 높이에서 이만큼(Hz) 안에 들면 그만 생성 (최소 MIN_TAKES번)
 MIN_TAKES, MAX_TAKES = 2, 10
+FIRST_GAP = 0.1      # 첫 문장 뒤 쉼 — 길면 여기서 쇼츠 이탈이 난다는 지적 (2026-12-04)
 PARA_GAP = 0.4        # 문단(대본의 빈 줄) 사이 쉼 (0.6→0.4)
 SR = 44100
 
@@ -111,7 +112,7 @@ def main():
             ends.append(round(t + ce - s0, 3))
         t += s1 - s0
         if i + 1 < len(lines):
-            gap = PARA_GAP if para_end[i] else GAP
+            gap = FIRST_GAP if i == 0 else PARA_GAP if para_end[i] else GAP
             out.append(np.zeros(int(gap * SR), dtype=np.float32))
             chars.append("\n")
             starts.append(round(t, 3))
