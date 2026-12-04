@@ -156,6 +156,7 @@
 ## TTS (원장님 클론 목소리)
 - ElevenLabs '내 음성'(`scripts/tts_voice.py`): multilingual_v2, stability 0.7, similarity 1.0, style 0, speed 1.1(API 속도, 나중에 빠르게 하지 않는다), 앞뒤 문장을 previous_text/next_text로 함께 넣는다.
   먹먹함 보정 EQ(3~4kHz +4.5dB, 9kHz +2.5dB)를 늘 건다 (2026-12-03 사용자 선택).
+  다른 세션(쇼츠 편집기 등)에 넘길 설정 정리: `docs/TTS_원장님목소리.md`. 설정을 바꾸면 이 문서도 같이 고친다.
 
 ## 썸네일
 - `scripts/make_thumbnail.py` (설정 JSON으로 문구만 바꾼다). 레퍼런스(dybUda36l7A)의 톤만 따르고 배치는 바꾼다 (똑같이 베끼지 않기).
