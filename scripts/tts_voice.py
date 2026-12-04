@@ -20,6 +20,10 @@ TARGET_F0 = 155  # 원장님 가편 22개의 목소리 높이 중간값(127~169H
 def median_f0(path):
     import librosa, numpy as np
     y, sr = librosa.load(path, sr=16000)
+    if len(y) > 12 * sr:  # 긴 문단은 pyin이 몇 분씩 걸려 yin + 소리 있는 프레임만 쓴다 (중간값은 pyin과 몇 Hz 차이)
+        f0 = librosa.yin(y, fmin=60, fmax=300, sr=sr, frame_length=1024, hop_length=256)
+        rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0][:len(f0)]
+        return float(np.median(f0[rms > np.percentile(rms, 40)]))
     f0, _, _ = librosa.pyin(y, fmin=60, fmax=300, sr=sr)
     return float(np.nanmedian(f0))
 
