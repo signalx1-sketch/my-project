@@ -124,7 +124,7 @@ def chunk_words(words: list[dict], max_chars: int = 12, max_words: int = 3, max_
         if cur:
             text_len = sum(len(x["text"]) for x in cur) + len(cur) + len(w["text"])
             if (len(cur) >= max_words or text_len > max_chars or w["start"] - cur[-1]["end"] > max_gap
-                    or cur[-1]["text"].endswith((".", "?", "!", ","))):
+                    or cur[-1]["text"].endswith((".", "?", "!", ",")) or cur[-1].get("brk")):
                 chunks.append(cur)
                 cur = []
         cur.append(w)

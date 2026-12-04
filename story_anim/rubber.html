@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: G; src: url("../fonts/GmarketSansBold.otf"); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+svg { display: block; font-family: G, sans-serif; }
+</style></head>
+<body>
+<!-- 1080x850 패널: 쇼츠 템플릿의 상단 문구(~y520)와 하단 자막(~y1410) 사이에 들어감 -->
+<svg id="s" width="1080" height="850" viewBox="0 0 1080 850">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#FFF8EA"/><stop offset=".7" stop-color="#FCEBCB"/><stop offset="1" stop-color="#F1D3A6"/>
+    </radialGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="2.2" fill="#E9CFA4" opacity=".55"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#7A4A1C" flood-opacity=".22"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+    <linearGradient id="bandG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7A6B"/><stop offset=".55" stop-color="#E8453C"/><stop offset="1" stop-color="#B92E28"/>
+    </linearGradient>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9BF"/><stop offset="1" stop-color="#F4BB97"/>
+    </linearGradient>
+    <radialGradient id="blush"><stop offset="0" stop-color="#F0443A" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#F0443A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vesG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F06A6F"/><stop offset=".5" stop-color="#C8323A"/><stop offset="1" stop-color="#8F1F27"/>
+    </linearGradient>
+    <linearGradient id="dermG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCE6D4"/><stop offset="1" stop-color="#F7D3B8"/>
+    </linearGradient>
+  </defs>
+  <g id="root"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg", W = 1080, H = 850;
+const ROOT = document.getElementById("root");
+const INK = "#2B2B33", RED = "#E8453C", OUT = 7;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const spring = (u, k = 16, d = 4.5) => u <= 0 ? 0 : 1 - Math.exp(-d * u) * Math.cos(k * u);   // 0→1 출렁이며 도착
+const wob = (u, k = 22, d = 5) => u <= 0 ? 0 : Math.exp(-d * u) * Math.sin(k * u);            // 충격 후 흔들림
+const popS = (t, t0, len = .32) => t < t0 ? 0 : outBack(seg(t, t0, t0 + len));
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]); (parent || ROOT).appendChild(e); return e; }
+const g = (parent, tr = "", op = 1) => el("g", { transform: tr, opacity: op }, parent);
+function label(p, str, x, y, size, fill, o = {}) {
+  const e = el("text", { x, y, "font-size": size, fill, "text-anchor": o.anchor || "middle", "dominant-baseline": "central",
+    stroke: o.stroke, "stroke-width": o.sw, "paint-order": "stroke", "letter-spacing": o.ls }, p);
+  e.textContent = str; return e; }
+const scaleAt = (x, y, s, extra = "") => `translate(${x} ${y}) scale(${s}) ${extra} translate(${-x} ${-y})`;
+
+// 큐: 내레이션 시각 (빌드 스크립트가 window.CUES로 넣어 줌)
+const Q = () => window.CUES;
+
+// ───────────────── 공통 소품 ─────────────────
+function background(p, t) {
+  el("rect", { width: W, height: H, fill: "url(#bg)" }, p);
+  el("rect", { x: -40, y: (t * 14) % 36 - 40, width: W + 80, height: H + 80, fill: "url(#dots)" }, p);
+}
+function hand(p, x, y, s = 1, pinch = 1) {      // 위에서 내려와 엄지·검지로 집는 손
+  const h = g(p, `translate(${x} ${y}) scale(${s})`);
+  el("path", { d: "M -70 -330 L -60 -120 Q -62 -70 -20 -52 L 40 -52 Q 78 -70 74 -120 L 84 -330 Z",
+    fill: "url(#skinG)", stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, h);           // 손등·손목
+  el("rect", { x: -78, y: -360, width: 172, height: 60, rx: 16, fill: "#4C6EF5", stroke: INK, "stroke-width": OUT }, h); // 소매
+  const gap = lerp(34, 6, pinch);
+  el("path", { d: `M -40 -70 Q ${-46 - gap} -10 ${-14 - gap / 2} 18 Q 0 26 -2 0 Q -6 -40 -10 -70 Z`, fill: "url(#skinG)",
+    stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, h);                                   // 엄지
+  el("path", { d: `M 30 -70 Q ${44 + gap} -10 ${16 + gap / 2} 22 Q 0 30 2 2 Q 6 -40 8 -70 Z`, fill: "url(#skinG)",
+    stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, h);                                   // 검지
+  el("path", { d: "M -30 -150 Q 4 -138 40 -150", stroke: "#D99A74", "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, h);
+}
+function peg(p, x, y) {
+  el("circle", { cx: x, cy: y + 8, r: 30, fill: "#000", opacity: .12 }, p);
+  el("circle", { cx: x, cy: y, r: 30, fill: "#5B5F6B", stroke: INK, "stroke-width": OUT }, p);
+  el("circle", { cx: x - 9, cy: y - 9, r: 9, fill: "#9AA0AE" }, p);
+}
+// 고무줄: 왼쪽 못(L)과 오른쪽 끝점(R) 사이 고리. sag = 처짐, tight = 장력(굵기)
+function rubber(p, L, R, y, sag = 0, thick = 20) {
+  const mid = (L + R) / 2;
+  const top = `M ${L} ${y - 24} Q ${mid} ${y - 24 + sag * .8} ${R} ${y - 8}`;
+  const bot = `M ${L} ${y + 24} Q ${mid} ${y + 24 + sag * 1.25} ${R} ${y + 8}`;
+  for (const d of [top, bot]) {
+    el("path", { d, stroke: INK, "stroke-width": thick + 12, fill: "none", "stroke-linecap": "round" }, p);
+    el("path", { d, stroke: "url(#bandG)", "stroke-width": thick, fill: "none", "stroke-linecap": "round" }, p);
+    el("path", { d, stroke: "#FFB3A8", "stroke-width": thick * .22, fill: "none", "stroke-linecap": "round",
+      transform: `translate(0 ${-thick * .22})`, opacity: .8 }, p);
+  }
+  el("path", { d: `M ${R} ${y - 8} Q ${R + 34} ${y} ${R} ${y + 8}`, stroke: INK, "stroke-width": thick + 12, fill: "none", "stroke-linecap": "round" }, p);
+  el("path", { d: `M ${R} ${y - 8} Q ${R + 34} ${y} ${R} ${y + 8}`, stroke: "url(#bandG)", "stroke-width": thick, fill: "none", "stroke-linecap": "round" }, p);
+}
+function burst(p, x, y, u, n = 10, r0 = 40, r1 = 150, col = "#FBC600") {   // 충격선
+  if (u <= 0 || u >= 1) return;
+  const a = ease(u), o = 1 - u;
+  for (let i = 0; i < n; i++) { const ang = i / n * Math.PI * 2 + .2;
+    el("line", { x1: x + Math.cos(ang) * lerp(r0, r1 * .7, a), y1: y + Math.sin(ang) * lerp(r0, r1 * .7, a),
+      x2: x + Math.cos(ang) * lerp(r0 + 30, r1, a), y2: y + Math.sin(ang) * lerp(r0 + 30, r1, a),
+      stroke: col, "stroke-width": 10, "stroke-linecap": "round", opacity: o }, p); }
+}
+function stamp(p, str, x, y, t, t0, col = RED, size = 88, rot = -6) {   // 도장 쾅
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .22), s = lerp(2.2, 1, ease(u)), o = clamp(u * 3);
+  const s2 = g(p, scaleAt(x, y, s, `rotate(${rot})`), o);
+  const tw = str.length * size * .92 + 70;
+  el("rect", { x: x - tw / 2, y: y - size * .78, width: tw, height: size * 1.56, rx: 22, fill: "#fff", stroke: col, "stroke-width": 10 }, s2);
+  label(s2, str, x, y + 4, size, col);
+}
+function xmark(p, x, y, t, t0, r = 70) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + .25));
+  const m = g(p, scaleAt(x, y, outBack(seg(t, t0, t0 + .3))));
+  el("path", { d: `M ${x - r} ${y - r} L ${x - r + 2 * r * Math.min(1, u * 2)} ${y - r + 2 * r * Math.min(1, u * 2)}`,
+    stroke: RED, "stroke-width": 22, "stroke-linecap": "round" }, m);
+  if (u > .5) el("path", { d: `M ${x + r} ${y - r} L ${x + r - 2 * r * (u - .5) * 2} ${y - r + 2 * r * (u - .5) * 2}`,
+    stroke: RED, "stroke-width": 22, "stroke-linecap": "round" }, m);
+}
+function calendar(p, x, y, day, s = 1) {
+  const c = g(p, scaleAt(x, y, s));
+  el("rect", { x: x - 105, y: y - 95, width: 210, height: 190, rx: 26, fill: "#fff", stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, c);
+  el("path", { d: `M ${x - 105} ${y - 40} L ${x - 105} ${y - 69} Q ${x - 105} ${y - 95} ${x - 79} ${y - 95} L ${x + 79} ${y - 95} Q ${x + 105} ${y - 95} ${x + 105} ${y - 69} L ${x + 105} ${y - 40} Z`,
+    fill: RED, stroke: INK, "stroke-width": OUT }, c);
+  for (const dx of [-55, 55]) el("rect", { x: x + dx - 9, y: y - 118, width: 18, height: 44, rx: 9, fill: "#5B5F6B", stroke: INK, "stroke-width": 5 }, c);
+  label(c, `${day}일`, x, y + 30, day >= 100 ? 62 : 76, INK);
+}
+
+// ───────────────── 얼굴 캐릭터 ─────────────────
+function face(p, cx, cy, flush, t, mood = "calm") {
+  const f = g(p);
+  el("ellipse", { cx, cy: cy + 250, rx: 190, ry: 40, fill: "#000", opacity: .1 }, f);
+  el("path", { d: `M ${cx - 150} ${cy + 250} Q ${cx - 150} ${cy + 150} ${cx - 60} ${cy + 140} L ${cx + 60} ${cy + 140} Q ${cx + 150} ${cy + 150} ${cx + 150} ${cy + 250} Z`,
+    fill: "#4C6EF5", stroke: INK, "stroke-width": OUT }, f);                                       // 어깨
+  el("rect", { x: cx - 40, y: cy + 90, width: 80, height: 70, fill: "url(#skinG)", stroke: INK, "stroke-width": OUT }, f);   // 목
+  for (const sx of [-1, 1]) el("ellipse", { cx: cx + sx * 150, cy: cy + 10, rx: 28, ry: 40, fill: "url(#skinG)", stroke: INK, "stroke-width": OUT }, f);
+  el("ellipse", { cx, cy, rx: 150, ry: 165, fill: "url(#skinG)", stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, f);
+  el("path", { d: `M ${cx - 156} ${cy - 20} Q ${cx - 170} ${cy - 190} ${cx} ${cy - 185} Q ${cx + 170} ${cy - 190} ${cx + 156} ${cy - 20} Q ${cx + 120} ${cy - 110} ${cx + 10} ${cy - 105} Q ${cx - 60} ${cy - 130} ${cx - 156} ${cy - 20} Z`,
+    fill: "#3A2A24", stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, f);          // 머리카락
+  // 볼 홍조 (flush 0~1)
+  for (const sx of [-1, 1]) el("ellipse", { cx: cx + sx * 82, cy: cy + 45, rx: lerp(40, 78, flush), ry: lerp(26, 52, flush),
+    fill: "url(#blush)", opacity: lerp(.25, 1, flush) }, f);
+  // 눈
+  const blink = (t % 3.1) > 3.0 ? .1 : 1;
+  for (const sx of [-1, 1]) {
+    if (mood === "hot") el("path", { d: `M ${cx + sx * 58 - 22} ${cy - 4} Q ${cx + sx * 58} ${cy - 22} ${cx + sx * 58 + 22} ${cy - 4}`,
+      stroke: INK, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, f);
+    else el("ellipse", { cx: cx + sx * 58, cy: cy - 8, rx: 13, ry: 17 * blink, fill: INK }, f);
+  }
+  // 입
+  if (mood === "worried") el("path", { d: `M ${cx - 30} ${cy + 92} Q ${cx} ${cy + 72} ${cx + 30} ${cy + 92}`, stroke: INK, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, f);
+  else el("path", { d: `M ${cx - 30} ${cy + 78} Q ${cx} ${cy + 104} ${cx + 30} ${cy + 78}`, stroke: INK, "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, f);
+  // 열기 (김)
+  if (flush > .35) for (let i = 0; i < 3; i++) {
+    const x0 = cx - 70 + i * 70, ph = t * 2.2 + i * 1.3, o = clamp((flush - .35) * 2) * (.5 + .5 * Math.sin(ph));
+    el("path", { d: `M ${x0} ${cy - 200} q 18 -30 0 -60 q -18 -30 0 -60`, stroke: "#E8453C", "stroke-width": 9, fill: "none",
+      "stroke-linecap": "round", opacity: o * .7, transform: `translate(0 ${-((t * 40 + i * 25) % 30)})` }, f);
+  }
+}
+// 소품 아이콘 (원형 배지)
+function badge(p, x, y, kind, s, lit) {
+  const b = g(p, scaleAt(x, y, s));
+  el("circle", { cx: x, cy: y, r: 92, fill: lit ? "#FFE4DE" : "#fff", stroke: lit ? RED : INK, "stroke-width": OUT, filter: "url(#sh)" }, b);
+  if (kind === "water") {        // 샤워기 + 물줄기 + 김
+    el("path", { d: `M ${x - 50} ${y - 50} Q ${x - 50} ${y - 70} ${x - 20} ${y - 70} L ${x + 20} ${y - 70}`, stroke: INK, "stroke-width": 12, fill: "none", "stroke-linecap": "round" }, b);
+    el("path", { d: `M ${x + 5} ${y - 72} L ${x + 45} ${y - 72} L ${x + 38} ${y - 46} L ${x + 12} ${y - 46} Z`, fill: "#9AA0AE", stroke: INK, "stroke-width": 6 }, b);
+    for (let i = 0; i < 4; i++) el("line", { x1: x + 16 + i * 7, y1: y - 36, x2: x + 4 + i * 10, y2: y + 30, stroke: "#4FA3F7", "stroke-width": 7, "stroke-linecap": "round" }, b);
+    el("path", { d: `M ${x - 40} ${y + 50} q 10 -16 0 -32 M ${x - 15} ${y + 55} q 10 -16 0 -32`, stroke: RED, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, b);
+  } else if (kind === "sauna") {  // 온도계
+    el("rect", { x: x - 16, y: y - 68, width: 32, height: 108, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 7 }, b);
+    el("circle", { cx: x, cy: y + 48, r: 28, fill: RED, stroke: INK, "stroke-width": 7 }, b);
+    el("rect", { x: x - 7, y: y - 50, width: 14, height: 96, rx: 7, fill: RED }, b);
+    for (let i = 0; i < 3; i++) el("line", { x1: x + 26, y1: y - 46 + i * 24, x2: x + 44, y2: y - 46 + i * 24, stroke: INK, "stroke-width": 5 }, b);
+  } else {                        // 술잔 + 병
+    el("path", { d: `M ${x - 10} ${y - 70} L ${x + 30} ${y - 70} L ${x + 30} ${y - 40} Q ${x + 46} ${y - 20} ${x + 46} ${y + 10} L ${x + 46} ${y + 62} L ${x - 26} ${y + 62} L ${x - 26} ${y + 10} Q ${x - 26} ${y - 20} ${x - 10} ${y - 40} Z`,
+      fill: "#3FA66B", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, b);
+    el("rect", { x: x - 18, y: y + 2, width: 56, height: 34, fill: "#fff", stroke: INK, "stroke-width": 4 }, b);
+    el("path", { d: `M ${x - 72} ${y + 14} L ${x - 34} ${y + 14} L ${x - 40} ${y + 62} L ${x - 66} ${y + 62} Z`, fill: "#E6F4FF", stroke: INK, "stroke-width": 6 }, b);
+  }
+}
+
+// ───────────────── 장면들 ─────────────────
+function sceneBand(p, t) {          // 0 ~ 혈관 전까지
+  const q = Q();
+  const L = 220, Y = 440;
+  let R = 560, sag = 0, thick = 22, pinch = 1, handOn = true, handY = 0, shake = 0;
+  const tPull = q.line[1] - .1, tRel = q.word["놓으면"], tDaily = q.line[2], tBroken = q.line[3], tCul = q.line[5];
+  if (t < tPull) { handY = -260 * (1 - ease(seg(t, .15, .7))); }
+  else if (t < tRel) { R = lerp(560, 900, ease(seg(t, tPull, tRel - .05))); }
+  else if (t < tDaily) { const u = t - tRel; R = 560 + 340 * (1 - spring(u, 20, 5)); handOn = u < .05; shake = wob(u) * 10; }
+  else if (t < tBroken) { const per = .42, u = ((t - tDaily) % per) / per; R = 560 + 300 * Math.sin(Math.PI * u); }
+  else { const u = seg(t, tBroken, tBroken + 1.0); R = lerp(560, 640, ease(u)); sag = lerp(0, 120, ease(u)) + wob(t - tBroken - .9, 8, 2) * 10;
+         thick = lerp(22, 15, u); handOn = u < .12; handY = -ease(seg(t, tBroken, tBroken + .5)) * 420; }
+  const stretch = (R - 560) / 340; thick *= lerp(1, .62, clamp(stretch));
+  const cam = g(p, scaleAt(540, 430, 1 + .04 * Math.sin(t * .6), `translate(${shake} 0)`));
+  el("ellipse", { cx: (L + R) / 2, cy: Y + 110 + sag * .6, rx: (R - L) / 2 + 40, ry: 22, fill: "#7A4A1C", opacity: .12, filter: "url(#soft)" }, cam);
+  peg(cam, L, Y);
+  rubber(cam, L, R, Y, sag, thick);
+  if (handOn) hand(cam, R + 8, Y + handY, 1, 1);
+  // 놓는 순간 "팅"
+  burst(cam, 560, Y, seg(t, tRel, tRel + .45), 12, 50, 170);
+  if (t > tRel && t < tRel + .9) label(cam, "팅!", 700, 280, 76, RED, { stroke: "#fff", sw: 14 });
+  // 늘어남 화살표 (당기는 중)
+  if (t > tPull && t < tRel) { const o = clamp(seg(t, tPull, tPull + .3));
+    const a = g(cam, "", o); el("path", { d: `M ${R + 90} ${Y + 110} L ${R + 160} ${Y + 110} M ${R + 138} ${Y + 90} L ${R + 160} ${Y + 110} L ${R + 138} ${Y + 130}`,
+      stroke: INK, "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, a); }
+  // 매일 반복: 달력 + 속도선
+  if (t >= tDaily && t < tCul + 2) {
+    const day = Math.min(365, 1 + Math.floor(Math.pow(Math.max(0, t - tDaily) / (tBroken - tDaily), 1.6) * 365));
+    calendar(cam, 860, 150, day, popS(t, tDaily));
+    if (t < tBroken) for (let i = 0; i < 3; i++) el("line", { x1: 620 + i * 40, y1: Y - 120 + i * 30, x2: 700 + i * 40, y2: Y - 120 + i * 30,
+      stroke: "#D9B98A", "stroke-width": 8, "stroke-linecap": "round", opacity: .8 }, cam);
+  }
+  // 망가짐 → 도장
+  if (t >= tBroken) stamp(cam, "안 돌아옴", 430, 720, t, tBroken + 1.0, RED, 70, -5);
+  if (t >= tCul) {           // 범인은 "반복"
+    const dim = g(p, "", clamp(seg(t, tCul, tCul + .3)) * .9); el("rect", { width: W, height: H, fill: "#FFF8EA" }, dim);
+    const k = g(p, "", 1);
+    label(k, "한 번의 힘", 330, 300, 76, "#9A8F80");
+    if (t > tCul + .5) el("line", { x1: 150, y1: 300, x2: lerp(150, 510, ease(seg(t, tCul + .5, tCul + .8))), y2: 300,
+      stroke: RED, "stroke-width": 14, "stroke-linecap": "round" }, k);
+    stamp(k, "매일 반복", 640, 520, t, q.word["매일"] , RED, 92, -4);
+  }
+}
+function sceneFace(p, t) {
+  const q = Q(), hits = [q.word["뜨거운"], q.word["사우나,"], q.word["술"]];
+  const t0 = q.line[6];
+  let flush = 0;
+  hits.forEach(h => { if (t >= h) { const u = t - h; flush = Math.max(flush, clamp(u / .25) * (1 - .55 * seg(u, .6, 1.4))); } });
+  if (t > q.line[8]) flush = lerp(flush, .35, seg(t, q.line[8], q.line[8] + .8));
+  const cam = g(p, scaleAt(540, 430, lerp(1.08, 1, ease(seg(t, t0, t0 + 1)))));
+  face(g(cam, scaleAt(540, 560, 1.18)), 540, 470, flush, t, flush > .5 ? "hot" : "calm");
+  const xs = [190, 540, 890], kinds = ["water", "sauna", "soju"], names = ["뜨거운 물", "사우나", "술"];
+  hits.forEach((h, i) => { const s = popS(t, h - .1); if (!s) return;
+    badge(cam, xs[i], 120, kinds[i], s * .82, t > h && t < h + 1.2);
+    label(cam, names[i], xs[i], 236, 50, INK, { stroke: "#FFF8EA", sw: 10 }); });
+}
+function sceneVessel(p, t) {
+  const q = Q(), t0 = q.line[8], hits = [q.line[8] + .2, q.line[8] + 1.4, q.word2["매일"] + .1, q.word["머무릅니다."] - .4];
+  let w = 34;
+  hits.forEach((h, i) => { if (t >= h) { const u = t - h, rest = 34 + (i + 1) * 13; w = rest + 44 * Math.exp(-2.4 * u) * clamp(u / .15); } });
+  const red = clamp((w - 34) / 80);
+  const cam = g(p, scaleAt(540, 400, lerp(1.1, 1, ease(seg(t, t0, t0 + .9)))));
+  // 피부 블록 (입체)
+  el("path", { d: "M 80 210 L 1000 210 L 1000 640 L 80 640 Z", fill: "url(#dermG)", stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, cam);
+  el("path", { d: "M 80 210 L 1000 210 L 1000 270 L 80 270 Z", fill: `rgb(246,${Math.round(196 - 110 * red)},${Math.round(165 - 110 * red)})`, stroke: INK, "stroke-width": OUT }, cam);
+  el("path", { d: "M 80 210 Q 300 190 540 205 Q 780 220 1000 200 L 1000 210 L 80 210 Z", fill: "#fff", opacity: .5 }, cam);
+  // 작은 모세혈관 가지
+  for (const x of [250, 540, 830]) el("path", { d: `M ${x} ${430 - w / 2} Q ${x + 20} 340 ${x - 10} 280`, stroke: "#C8323A", "stroke-width": 6 + red * 8, fill: "none", "stroke-linecap": "round", opacity: .8 }, cam);
+  // 혈관
+  el("rect", { x: 80, y: 430 - w / 2, width: 920, height: w, rx: w / 2, fill: "url(#vesG)", stroke: INK, "stroke-width": 6 }, cam);
+  // 피가 흐르는 점
+  for (let i = 0; i < 9; i++) { const x = 80 + ((t * 160 + i * 110) % 920);
+    el("ellipse", { cx: x, cy: 430, rx: w * .22, ry: w * .16, fill: "#FF9A9E", opacity: .7 }, cam); }
+  label(cam, "피부 겉", 110, 240, 40, INK, { anchor: "start" });
+  label(cam, "혈관", 960, 430 + w / 2 + 44, 48, "#8F1F27", { anchor: "end" });
+  // 확장 화살표
+  hits.forEach(h => { if (t > h && t < h + .8) { const o = 1 - seg(t, h + .4, h + .8);
+    const a = g(cam, "", o);
+    el("path", { d: `M 540 ${430 - w / 2 - 70} L 540 ${430 - w / 2 - 20} M 518 ${430 - w / 2 - 42} L 540 ${430 - w / 2 - 20} L 562 ${430 - w / 2 - 42}`, stroke: INK, "stroke-width": 10, fill: "none", "stroke-linecap": "round", transform: "rotate(180 540 " + (430 - w / 2 - 45) + ")" }, a);
+    el("path", { d: `M 540 ${430 + w / 2 + 70} L 540 ${430 + w / 2 + 20} M 518 ${430 + w / 2 + 42} L 540 ${430 + w / 2 + 20} L 562 ${430 + w / 2 + 42}`, stroke: INK, "stroke-width": 10, fill: "none", "stroke-linecap": "round", transform: "rotate(180 540 " + (430 + w / 2 + 45) + ")" }, a); } });
+  if (t > q.line[10]) stamp(p, "= 빠지지 않는 홍조", 540, 735, t, q.line[10], RED, 64, -3);
+}
+function sceneThree(p, t) {
+  const q = Q(), t0 = q.line[11], hits = [q.word2["뜨거운"], q.word2["사우나,"], q.word2["술."] ?? q.word["술."]];
+  const xs = [190, 540, 890], kinds = ["water", "sauna", "soju"], names = ["뜨거운 물 세안", "사우나", "술"];
+  label(p, "이 세 가지부터 줄이세요", 540, 150, 64, INK, { s: popS(t, t0) });
+  xs.forEach((x, i) => { const s = popS(t, t0 + .15 * i);
+    if (!s) return;
+    badge(p, x, 440, kinds[i], s * 1.15, false);
+    label(p, names[i], x, 620, 54, INK);
+    xmark(p, x, 440, t, hits[i], 95); });
+}
+function sceneFix(p, t) {      // 치료로 조여 줌 → 다시 탱탱한 고무줄 + 공유
+  const q = Q(), t0 = q.line[13], tEnd = q.line[14];
+  const L = 220, Y = 430;
+  const u = seg(t, t0 + .2, t0 + 1.6);
+  const R = lerp(640, 560, ease(u)), sag = lerp(120, 0, spring(u * 1.3, 14, 4)), thick = lerp(15, 22, u);
+  const cam = g(p, scaleAt(540, 430, 1));
+  peg(cam, L, Y); rubber(cam, L, R, Y, sag, thick);
+  if (u > .95) for (let i = 0; i < 5; i++) { const a = (t * 1.5 + i * 1.256) % 6.283;
+    el("path", { d: "M 0 -14 L 4 -4 L 14 0 L 4 4 L 0 14 L -4 4 L -14 0 L -4 -4 Z", fill: "#FBC600", stroke: INK, "stroke-width": 3,
+      transform: `translate(${390 + Math.cos(a) * 230} ${Y + Math.sin(a) * 110}) scale(${.8 + .3 * Math.sin(t * 5 + i)})` }, cam); }
+  if (t >= tEnd) {
+    const s = popS(t, tEnd + .3);
+    const b = g(p, scaleAt(540, 690, s));
+    el("rect", { x: 260, y: 630, width: 560, height: 120, rx: 60, fill: RED, stroke: INK, "stroke-width": OUT, filter: "url(#sh)" }, b);
+    el("path", { d: "M 330 690 L 380 650 L 380 672 Q 430 672 450 712 Q 420 696 380 700 L 380 724 Z", fill: "#fff" }, b);
+    label(b, "보내 주세요", 600, 692, 54, "#fff");
+  }
+}
+
+window.render = t => {
+  ROOT.innerHTML = "";
+  const q = Q();
+  background(ROOT, t);
+  // 장면 구간과 전환(짧은 흰 플래시 + 밀어내기)
+  const cuts = [0, q.line[6] - .05, q.line[8] - .05, q.line[11] - .05, q.line[13] - .05, 1e9];
+  const scenes = [sceneBand, sceneFace, sceneVessel, sceneThree, sceneFix];
+  for (let i = 0; i < scenes.length; i++) if (t >= cuts[i] && t < cuts[i + 1]) {
+    const u = ease(seg(t, cuts[i], cuts[i] + .35));
+    if (i && u < 1) scenes[i - 1](g(ROOT, `translate(${lerp(0, -120, u)} 0)`, 1 - u), t);   // 이전 장면은 밀려나며 사라짐
+    scenes[i](g(ROOT, i ? `translate(${lerp(120, 0, u)} 0)` : "", i ? u : 1), t);
+  }
+};
+</script>
+</body></html>
