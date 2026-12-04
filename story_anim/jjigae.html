@@ -191,11 +191,11 @@ function pill(p, t, t0, x, y, s, size, col, o = {}) {
 // 0~1: 「제일 몸에 좋은 찌개 → 한 숟가락 뜨자마자 뱉음」 (표지 + 역설 훅)
 function sceneSpit(t) {
   const tb = Wd("뱉어");
-  const [dx, dy] = shakeAt(t, tb, 26, 5);
+  const [dx, dy] = shakeAt(t, tb, 10, 6);
   ill("im1", t, 0, L(2), { dx, dy, y0: 40, y1: 110 });
   if (t < C().cover_end + .05) el("rect", { x: 0, y: 0, width: W, height: 700, fill: "url(#topShade)" });
   else pill(stage, t, L(1), 540, 300, "한 숟가락 뜨자마자", 70, "rgba(20,10,5,.82)");
-  burst(stage, t, tb, 870, 960, "퉤!", "#7B3FA0", -10, 100);
+  pill(stage, t, tb, 820, 420, "윽… 이 맛은?", 64, "#6B3A8E", { rot: 4 });
   flash(t, tb);
 }
 // 2: 인삼, 전복, 마늘, 그리고 블루베리
@@ -226,7 +226,7 @@ function sceneMix(t) {
 const BLOCKS = [
   { s: "레티놀", c: "#7C5CFF", w: 520, k: "레티놀," },
   { s: "비타민C", c: "#FF9F1C", w: 600, k: "비타민C," },
-  { s: "필링 패드", c: "#14B8A6", w: 640, k: "필링" },
+  { s: "살리실산", c: "#14B8A6", w: 600, k: "살리실산," },
   { s: "앰플", c: "#FF5D8F", w: 440, k: "앰플." },
 ];
 const BASE = 1300, BH = 132;
@@ -277,17 +277,17 @@ function sceneCosmetics(t) {
 // 7~8: 따가우면 진정 앰플, 붉어지면 재생 크림 → 얹을수록 더 뒤집힘
 function sceneRed(t) {
   const tf = Wd("뒤집힙니다."), te = Wd("얹을수록,");
-  const [dx, dy] = shakeAt(t, tf, 24, 4);
+  const [dx, dy] = shakeAt(t, tf, 14, 5);
   ill("im4", t, L(7), L(9), { dx, dy, y0: 0, y1: 140 });
   if (t >= te) {             // 붉은 맥박이 점점 빨라짐
     const k = t - te, puls = .5 + .5 * Math.sin(k * (8 + k * 10));
     el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FF1A1A", opacity: .1 + .18 * puls * clamp(k), style: "mix-blend-mode:multiply" });
   }
-  pill(stage, t, Wd("따가우면"), 290, 200, "따가우면", 56, "rgba(30,5,5,.85)", { rot: -4 });
-  pill(stage, t, Wd("진정"), 290, 340, "+ 진정 앰플", 62, "#3A8DDE", { rot: -4 });
-  pill(stage, t, Wd("붉어지면"), 800, 200, "붉어지면", 56, "rgba(30,5,5,.85)", { rot: 4 });
-  pill(stage, t, Wd("재생"), 800, 340, "+ 재생 크림", 62, "#E07B39", { rot: 4 });
-  if (t >= tf) burst(stage, t, tf, 540, 1180, "더 뒤집힌다", "#D61F1F", -4, 96);
+  pill(stage, t, Wd("따가우면"), 250, 780, "따가우면", 54, "rgba(30,5,5,.85)", { rot: -4 });
+  pill(stage, t, Wd("진정"), 260, 910, "+ 진정 앰플", 60, "#3A8DDE", { rot: -4 });
+  pill(stage, t, Wd("붉어지면"), 250, 1070, "붉어지면", 54, "rgba(30,5,5,.85)", { rot: 4 });
+  pill(stage, t, Wd("재생"), 260, 1200, "+ 재생 크림", 60, "#E07B39", { rot: 4 });
+  if (t >= tf) burst(stage, t, tf, 720, 330, "더 뒤집힌다", "#D61F1F", 4, 80);
   flash(t, L(7), "#fff", .1);
 }
 // 9: 피부를 망친 건 화장품이 아니라, 자꾸 더한 손 — 손에 강조 원
