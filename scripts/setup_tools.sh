@@ -72,7 +72,7 @@ fi
 
 if [ ! -f "$TOOLS/mediapipe/face_landmarker.task" ] || [ ! -f "$TOOLS/mediapipe/selfie_multiclass.tflite" ] || ! python3 -c "import mediapipe" 2>/dev/null; then
   step "MediaPipe 얼굴 랜드마크 (실눈 장면 찾기)"
-  (pip install -q mediapipe && (ldconfig -p | grep -q libEGL.so.1 || apt-get install -y -q libegl1 libgles2 >/dev/null) \
+  (pip install -q mediapipe && (ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -q libegl1 libgles2) >/dev/null) \
     && mkdir -p "$TOOLS/mediapipe" && curl -sSfL -o "$TOOLS/mediapipe/face_landmarker.task" \
     https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task \
     && curl -sSfL -o "$TOOLS/mediapipe/selfie_multiclass.tflite" \
