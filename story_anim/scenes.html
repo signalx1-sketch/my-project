@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: G; src: url("../fonts/GmarketSansBold.otf"); }
+html, body { margin: 0; background: #000; }
+svg { display: block; font-family: G, sans-serif; }
+</style></head>
+<body>
+<!-- 1080x1080 정사각 장면: 쇼츠 템플릿(상단 문구·하단 자막) 사이 가운데에 들어감 -->
+<svg id="s" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const S = document.getElementById("s");
+const C = { bg: "#FFF3DC", ink: "#2B2B33", red: "#E8453C", yellow: "#FBC600", band: "#E8453C",
+            skin1: "#F6C7A8", skin2: "#FBE2CF", vessel: "#C8323A", muted: "#9A8F80" };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const outBack = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function el(tag, attrs, parent = S) { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+function text(str, x, y, size, fill, opts = {}) {
+  const e = el("text", { x, y, "font-size": size, fill, "text-anchor": opts.anchor || "middle",
+    "dominant-baseline": "middle", opacity: opts.opacity ?? 1,
+    transform: opts.scale ? `translate(${x} ${y}) scale(${opts.scale}) translate(${-x} ${-y})` : "" });
+  e.textContent = str; return e; }
+// 글자 팝인 (한 번만)
+const pop = (t, t0) => t < t0 ? 0 : outBack(seg(t, t0, t0 + .28));
+
+// ── 장면 1: 고무줄 ─────────────────────────────────────────────
+function band(t) {
+  el("rect", { width: 1080, height: 1080, fill: C.bg });
+  const L = 300, Y = 560;
+  // 당김 정도: 0.6~1.8초 당김, 2.0초 놓음 → 감쇠 진동, 3.4초~ 매일 반복, 5.2초~ 늘어진 채 고정
+  let pull = 0, sag = 0;
+  if (t < 2.0) pull = ease(seg(t, .6, 1.8)) * 360;
+  else if (t < 3.4) { const u = t - 2.0; pull = 360 * Math.exp(-5 * u) * Math.cos(18 * u); }
+  else if (t < 5.2) { const u = (t - 3.4) % .45; pull = Math.sin(Math.PI * u / .45) * 330; }
+  else { pull = 120; sag = ease(seg(t, 5.2, 5.8)) * 90; }
+  const R = 620 + pull;
+  const thick = 22 * Math.sqrt(240 / (240 + Math.max(0, pull)));
+  // 못 + 고무줄
+  el("circle", { cx: L, cy: Y, r: 26, fill: C.ink });
+  const mid = (L + R) / 2;
+  el("path", { d: `M ${L} ${Y - 18} Q ${mid} ${Y - 18 + sag} ${R} ${Y - 18}`, stroke: C.band,
+    "stroke-width": thick, fill: "none", "stroke-linecap": "round" });
+  el("path", { d: `M ${L} ${Y + 18} Q ${mid} ${Y + 18 + sag * 1.4} ${R} ${Y + 18}`, stroke: C.band,
+    "stroke-width": thick, fill: "none", "stroke-linecap": "round" });
+  // 손가락 (둥근 막대) — 놓은 뒤엔 사라짐
+  const fingerOn = t < 2.0 || (t >= 3.4 && t < 5.2);
+  if (fingerOn) {
+    el("rect", { x: R - 30, y: Y - 230, width: 64, height: 250, rx: 32, fill: "#F2B48C" });
+    el("rect", { x: R - 22, y: Y - 222, width: 48, height: 46, rx: 18, fill: "#FAD6BE" });
+  } else el("circle", { cx: R, cy: Y, r: 26, fill: C.ink });
+  // 달력 (매일 반복 구간)
+  if (t >= 3.4) {
+    const day = Math.min(30, 1 + Math.floor((t - 3.4) / .06));
+    const a = pop(t, 3.4);
+    const g = el("g", { transform: `translate(540 240) scale(${a}) translate(-540 -240)` });
+    el("rect", { x: 430, y: 150, width: 220, height: 190, rx: 22, fill: "#fff", stroke: C.ink, "stroke-width": 6 }, g);
+    el("rect", { x: 430, y: 150, width: 220, height: 54, rx: 22, fill: C.red }, g);
+    const d = el("text", { x: 540, y: 278, "font-size": 92, fill: C.ink, "text-anchor": "middle",
+      "dominant-baseline": "middle" }, g); d.textContent = day + "일";
+  }
+  // 화면 글자
+  if (t < 3.4) {
+    const s1 = pop(t, .3), s2 = pop(t, 2.05);
+    if (s1) text("당기면 늘어나고", 540, 820, 64, C.ink, { scale: s1 });
+    if (s2) text("놓으면 돌아오죠", 540, 910, 64, C.ink, { scale: s2 });
+  } else if (t < 5.2) {
+    text("매일, 하루에도 몇 번씩", 540, 860, 64, C.ink, { scale: pop(t, 3.5) });
+  } else {
+    text("놓아도", 540, 820, 60, C.ink, { scale: pop(t, 5.3) });
+    text("돌아오지 않습니다", 540, 910, 76, C.red, { scale: pop(t, 5.55) });
+  }
+}
+
+// ── 장면 2: 볼 혈관 단면 ───────────────────────────────────────
+function vessel(t) {
+  el("rect", { width: 1080, height: 1080, fill: C.bg });
+  // 자극 3번 (1.0, 2.6, 4.2초): 혈관이 굵어졌다가 덜 돌아옴. 5.8초~ 굵은 채로
+  const hits = [1.0, 2.6, 4.2];
+  let w = 36, base = 36;
+  hits.forEach((h, i) => {
+    const after = 36 + (i + 1) * 14;       // 돌아온 뒤에도 남는 굵기
+    if (t >= h) { const u = t - h; base = after; w = after + 46 * Math.exp(-2.2 * u) * clamp(u / .15); }
+  });
+  const redness = clamp((w - 36) / 90);
+  // 피부층
+  el("rect", { x: 90, y: 330, width: 900, height: 70, rx: 18,
+    fill: `rgb(${246},${Math.round(199 - 90 * redness)},${Math.round(168 - 90 * redness)})` });
+  el("rect", { x: 90, y: 400, width: 900, height: 300, fill: C.skin2 });
+  text("표피", 120, 365, 34, C.ink, { anchor: "start" });
+  text("진피", 120, 440, 34, C.muted, { anchor: "start" });
+  // 혈관 (가로 관)
+  el("rect", { x: 90, y: 560 - w / 2, width: 900, height: w, rx: w / 2, fill: C.vessel });
+  el("rect", { x: 90, y: 560 - w / 2 + w * .18, width: 900, height: w * .16, rx: w * .08, fill: "#E86A70" });
+  text("혈관", 960, 560 + w / 2 + 40, 34, C.vessel, { anchor: "end" });
+  // 자극 알약 3개
+  const labels = ["뜨거운 물", "사우나", "술"];
+  labels.forEach((l, i) => {
+    const s = pop(t, hits[i] - .15);
+    if (!s) return;
+    const x = 230 + i * 310;
+    const g = el("g", { transform: `translate(${x} 210) scale(${s}) translate(${-x} -210)` });
+    el("rect", { x: x - 130, y: 160, width: 260, height: 100, rx: 50, fill: C.red }, g);
+    const e = el("text", { x, y: 212, "font-size": 46, fill: "#fff", "text-anchor": "middle",
+      "dominant-baseline": "middle" }, g); e.textContent = l;
+  });
+  // 확장 화살표 (자극 직후)
+  hits.forEach(h => { if (t > h && t < h + .7) {
+    const o = 1 - seg(t, h + .3, h + .7);
+    el("path", { d: "M 540 470 L 540 500 M 525 485 L 540 500 L 555 485", stroke: C.ink, "stroke-width": 8,
+      fill: "none", opacity: o, "stroke-linecap": "round" });
+    el("path", { d: "M 540 650 L 540 620 M 525 635 L 540 620 L 555 635", stroke: C.ink, "stroke-width": 8,
+      fill: "none", opacity: o, "stroke-linecap": "round" }); } });
+  // 결론
+  if (t >= 5.8) {
+    text("혈관이 늘어난 채로 머물면", 540, 820, 58, C.ink, { scale: pop(t, 5.8) });
+    text("= 빠지지 않는 홍조", 540, 910, 76, C.red, { scale: pop(t, 6.1) });
+  }
+}
+
+const SCENES = { band, vessel };
+window.render = (name, t) => { S.innerHTML = ""; SCENES[name](t); };
+</script>
+</body></html>
