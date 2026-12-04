@@ -7,6 +7,7 @@
 3) 채널 템플릿(검은 배경, 상단 노란 문구, 하단 자막, 효과음, 비포앤애프터)으로 합침.
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from shorts_editor.captions import Part, build_ass  # noqa: E402
+from shorts_editor.captions import Part, _ts, build_ass  # noqa: E402
 from shorts_editor.config import FONTS_DIR, Options  # noqa: E402
 from shorts_editor.inserts import make_photo  # noqa: E402
 from shorts_editor.planner import ShortPlan  # noqa: E402
@@ -22,10 +23,10 @@ from shorts_editor.sfx import sfx_path  # noqa: E402
 
 WORK = ROOT / "data/story/rubber"
 HOOK = "빨개진 얼굴이\n안 돌아온다면"
-PANEL_Y = 520                      # 1080x1400 애니메이션 패널: 상단 문구 아래부터 화면 끝까지 (자막은 그림 위에 얹힘)
-PANEL_H = 1400
-PHOTO_Y = 560                      # 비포앤애프터(1080x850 칸) 위치 — 자막(y1449) 위
-PAUSES = {1: .25, 4: .2, 5: .4, 10: .3, 13: .15}   # tts.py가 넣은 문장 사이 쉼(0.35/문단 0.6초)에 더 얹는 쉼 — 반전·전환 지점
+# 전체 화면(1080x1920) 애니메이션. 상단 문구는 첫 표지(썸네일 커버) 구간에만 보이고 사라짐 (2026-12-04 피드백)
+COVER_MIN = 2.3                    # 표지(상단 문구) 최소 길이(초) — 첫 문장이 끝나고 다음 문장 직전까지, 최소 이만큼
+PAUSES = {1: .25, 4: .2, 5: .4, 10: .3, 13: .15}   # tts.py가 넣은 문장 사이 쉼(0.4/문단 0.6초)에 더 얹는 쉼 — 반전·전환 지점
+PHOTO_WORD = "조여"                # 비포앤애프터가 뜨는 단어 ("치료로 조여 주면 됩니다")
 PHOTO = ROOT / "before_after/주사피부염·홍조/17.jpg"
 
 
@@ -59,10 +60,20 @@ def main():
     al = json.loads((WORK / "alignment.json").read_text(encoding="utf-8"))
     lines, words = lines_and_words(al)
     # 1) 쉼 넣기: 문장 사이 공백의 가운데에서 자르고 무음 삽입
-    cuts = []  # (자를 원본 시각, 넣을 쉼)
-    for k, p in PAUSES.items():
-        cuts.append(((lines[k]["end"] + lines[k + 1]["start"]) / 2, p))
-    shift = lambda t: t + sum(p for c, p in cuts if t > c)  # noqa: E731
+    pauses = dict(PAUSES)
+    cut_at = lambda k: (lines[k]["end"] + lines[k + 1]["start"]) / 2  # noqa: E731
+    shift = lambda t: t + sum(p for k, p in pauses.items() if t > cut_at(k))  # noqa: E731
+    # 비포앤애프터(4초)가 끝난 뒤에 마지막 문장이 시작되게 13번 문장 뒤 쉼을 늘림 (사진이 마지막 문장을 가리지 않게)
+    w_photo = next(w for w in words if w["text"].startswith(PHOTO_WORD))
+    need = shift(w_photo["start"]) + 4.0 + .2 - shift(lines[14]["start"])
+    if need > 0:
+        pauses[13] = pauses.get(13, 0) + need
+    # 표지가 너무 짧지 않게 첫 문장 뒤 쉼
+    if shift(lines[1]["start"]) < COVER_MIN + .1:
+        pauses[0] = pauses.get(0, 0) + COVER_MIN + .1 - shift(lines[1]["start"])
+    cuts = [(cut_at(k), p) for k, p in sorted(pauses.items())]
+    p0 = round(shift(w_photo["start"]), 3)         # 비포앤애프터 4초 (단어 시각을 옮기기 전 원래 시각으로 계산)
+    p1 = p0 + 4.0
     src = WORK / "narration.wav"
     pieces, prev, filt = [], 0.0, []
     for n, (c, p) in enumerate(cuts + [(1e9, 0)]):
@@ -82,12 +93,14 @@ def main():
     for w in words:
         w["start"], w["end"] = round(shift(w["start"]), 3), round(shift(w["end"]), 3)
     # 2) 큐
-    cues = {"line": [round(shift(l["start"]), 3) for l in lines], "word": {}, "word2": {}, "total": total}
+    cover = round(max(COVER_MIN, shift(lines[1]["start"]) - .1), 3)
+    cues = {"line": [round(shift(l["start"]), 3) for l in lines], "word": {}, "word2": {}, "total": total,
+            "cover_end": cover, "photo": [p0, p1]}
     for w in words:
         (cues["word2"] if w["text"] in cues["word"] else cues["word"]).setdefault(w["text"], w["start"])
     (WORK / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding="utf-8")
     panel = WORK / "panel.mp4"
-    run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/rubber.html", f"{total:.2f}", panel, 1080, PANEL_H,
+    run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/rubber.html", f"{total:.2f}", panel, 1080, 1920,
         WORK / "cues.json")
     # 3) 자막·상단 문구 (채널 기본 톤앤매너 그대로, '풀영상확인'은 없음)
     opts = Options()
@@ -96,14 +109,15 @@ def main():
     plan = ShortPlan(start=0, end=total, title="", hook_text=HOOK)
     ass = build_ass(plan, [Part(0, total)], cap_words, layout="black", total=total, font="", src_w=1920, src_h=1080,
                     related_text="", style=opts.text_style(), pop_in=True)
+    # 상단 문구는 표지 구간에만
+    ass = re.sub(r"^(Dialogue: \d+,[^,]+,)[^,]+(,Hook,)", lambda m: m[1] + _ts(cover) + m[2], ass, flags=re.M)
     ass_path = WORK / "subs.ass"
     ass_path.write_text(ass, encoding="utf-8")
-    # 비포앤애프터: "치료로 조여 주면 됩니다" 시작부터 4초
-    photo = make_photo(PHOTO, WORK / "photo.png", box=(1080, 850), min_h=850)
-    p0 = cues["line"][13] + .15
-    p1 = p0 + 4.0
+    # 비포앤애프터: "조여" 부터 4초, 전체 화면 검은 바탕 가운데
+    photo = make_photo(PHOTO, WORK / "photo.png", box=(1080, 1920), min_h=1920)
     # 효과음: 시작 pop, 장면 전환 whoosh, "팅"(pop), X 표시 pop, 사진 ding
     fx = [("pop", .05), ("pop", cues["word"]["놓으면"])]
+    fx += [("whoosh", cover - .2)]   # 표지 → 고무줄
     fx += [("whoosh", cues["line"][i] - .25) for i in (6, 8, 11, 13)]
     fx += [("pop", cues["word"]["매일"])]
     fx += [("whoosh", cues["word"][k] - .2) for k in ("뜨거운", "사우나,", "술")]
@@ -117,10 +131,10 @@ def main():
         mix.append(f"[{k + 4}:a]volume={opts.sfx_volume_db}dB,adelay={ms}|{ms}[f{k}]")
     fc = [
         f"color=c=black:s=1080x1920:r=30:d={total:.2f}[bg]",
-        f"[bg][0:v]overlay=0:{PANEL_Y}[v1]",
-        f"[v1][1:v]overlay=0:{PHOTO_Y}:enable='between(t,{p0:.2f},{p1:.2f})'[v2]",
+        f"[bg][0:v]overlay=0:0[v1]",
+        f"[v1][1:v]overlay=0:0:enable='between(t,{p0:.2f},{p1:.2f})'[v2]",
         f"[v2]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
-        # 목소리는 음량만 맞춤 (압축·다이내믹 처리 없이 고정 이득) — 보정 EQ는 쉼 넣을 때 한 번만 걸었음
+        # 목소리는 음량만 맞춤 (압축·다이내믹 처리 없이 고정 이득), 보정 EQ 없음
         f"[2:a]volume={gain:.2f}dB,aresample=48000[voice]",
         # 배경음악: 말소리보다 약 20dB 작게, 끝 2초 페이드아웃
         f"[3:a]atrim=0:{total:.2f},loudnorm=I=-34:TP=-9,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={total - 2:.2f}:d=2[bgm]",
