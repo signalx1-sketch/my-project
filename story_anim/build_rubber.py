@@ -23,9 +23,9 @@ from shorts_editor.sfx import sfx_path  # noqa: E402
 WORK = ROOT / "data/story/rubber"
 HOOK = "빨개진 얼굴이\n안 돌아온다면"
 # 전체 화면(1080x1920) 애니메이션. 상단 문구는 첫 표지(썸네일 커버) 구간에만 보이고 사라짐 (2026-12-04 피드백)
-COVER_MIN = 2.3                    # 표지(상단 문구) 최소 길이(초) — 첫 문장이 끝나고 다음 문장 직전까지, 최소 이만큼
-PAUSES = {1: .25, 4: .2, 5: .4, 10: .3, 13: .15}   # tts.py가 넣은 문장 사이 쉼(0.4/문단 0.6초)에 더 얹는 쉼 — 반전·전환 지점
-PHOTO_WORD = "치료로"              # 비포앤애프터가 뜨는 단어 ("치료로 조여 주면 됩니다") — 화면 톤에 맞춘 사진 카드로 애니메이션 안에서 보여 줌
+COVER_MIN = 2.1                    # 표지(상단 문구) 최소 길이(초) — 첫 문장이 끝나고 다음 문장 직전까지, 최소 이만큼
+PAUSES = {1: .2, 4: .2, 5: .35, 10: .3}   # tts.py가 넣은 문장 사이 쉼에 더 얹는 쉼 — 반전 지점만 (전체 39초대 목표)
+PHOTO_LINE = 13                    # 비포앤애프터: "늘어난 혈관은 그다음에 치료로 조여 주면 됩니다" 문장 내내 — 톤 맞춘 사진 카드
 PHOTO = ROOT / "before_after/주사피부염·홍조/17.jpg"
 
 
@@ -41,28 +41,41 @@ def loudness(path) -> float:
 
 
 def make_ba_card(photo: Path, out_dir: Path):
-    """비포앤애프터를 화면 톤에 맞춘 카드로: 흐린 일러스트 배경(ba_bg.jpg) + 둥근 흰 테두리·그림자 사진 카드(ba_card.png), 둘 다 1080x1920."""
+    """비포앤애프터를 화면 톤에 맞춘 카드로: 흐린 일러스트 배경(ba_bg.jpg) + 둥근 흰 테두리·그림자 사진 카드 2장(전/후, ba_card.png), 둘 다 1080x1920."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
     bg = Image.open(out_dir / "5_lukewarm.jpg").convert("RGB").resize((1080, 1920))
     bg = bg.filter(ImageFilter.GaussianBlur(28))
     bg = Image.blend(bg, Image.new("RGB", bg.size, (40, 28, 20)), .35)
     bg.save(out_dir / "ba_bg.jpg", quality=92)
     img = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
-    w = 1000
-    img = img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
-    pad, top = 20, 100
-    cw, ch = w + pad * 2, img.height + pad + top
+    # 전·후가 가로로 붙은 사진(가운데 화살표)을 반씩 잘라 위(전)·아래(후)로 크게 — 화살표 부분(가운데 약 14%)은 버리고 새로 그림
+    W0 = img.width
+    halves = [img.crop((0, 0, int(W0 * .425), img.height)), img.crop((int(W0 * .563), 0, W0, img.height))]
     card = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-    x0, y0 = (1080 - cw) // 2, 700 - ch // 2
-    shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((x0, y0 + 18, x0 + cw, y0 + ch + 18), 40, fill=(30, 15, 5, 140))
-    card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(22)))
-    ImageDraw.Draw(card).rounded_rectangle((x0, y0, x0 + cw, y0 + ch), 40, fill=(255, 255, 255, 255))
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, img.width - 1, img.height - 1), 24, fill=255)
-    card.paste(img, (x0 + pad, y0 + top), mask)
-    font = ImageFont.truetype(str(FONTS_DIR / "GmarketSansBold.otf"), 52)
-    ImageDraw.Draw(card).text((540, y0 + top / 2 + 4), "실제 치료 전 → 후", font=font, fill=(43, 43, 51), anchor="mm")
+    draw = ImageDraw.Draw(card)
+    font = ImageFont.truetype(str(FONTS_DIR / "GmarketSansBold.otf"), 50)
+    pad, w, y = 16, 760, 40          # 아래 카드 끝이 자막(y1449) 위(~1340)에 오게
+    for i, (h, name) in enumerate(zip(halves, ("치료 전", "치료 후"))):
+        h = h.resize((w, round(h.height * w / h.width)), Image.LANCZOS)
+        x0 = (1080 - w) // 2 - pad
+        box = (x0, y, x0 + w + pad * 2, y + h.height + pad * 2)
+        sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle((box[0], box[1] + 16, box[2], box[3] + 16), 36, fill=(30, 15, 5, 140))
+        card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)))
+        draw.rounded_rectangle(box, 36, fill=(255, 255, 255, 255))
+        mask = Image.new("L", h.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, h.width - 1, h.height - 1), 24, fill=255)
+        card.paste(h, (x0 + pad, y + pad), mask)
+        col = (43, 43, 51) if i == 0 else (232, 69, 60)
+        tw = draw.textlength(name, font=font) + 70
+        draw.rounded_rectangle((box[0] + 30, box[1] + 30, box[0] + 30 + tw, box[1] + 120), 45, fill=col)
+        draw.text((box[0] + 30 + tw / 2, box[1] + 77), name, font=font, fill=(255, 255, 255), anchor="mm")
+        y = box[3]
+        if i == 0:                                    # 아래로 향하는 빨간 화살표
+            cx = 540
+            draw.polygon([(cx - 40, y + 8), (cx + 40, y + 8), (cx + 40, y + 34), (cx + 70, y + 34), (cx, y + 84),
+                          (cx - 70, y + 34), (cx - 40, y + 34)], fill=(232, 69, 60))
+            y += 92
     card.save(out_dir / "ba_card.png")
 
 
@@ -88,13 +101,12 @@ def main():
     pauses = dict(PAUSES)
     cut_at = lambda k: (lines[k]["end"] + lines[k + 1]["start"]) / 2  # noqa: E731
     shift = lambda t: t + sum(p for k, p in pauses.items() if t > cut_at(k))  # noqa: E731
-    w_photo = next(w for w in words if w["text"].startswith(PHOTO_WORD))
     # 표지가 너무 짧지 않게 첫 문장 뒤 쉼
     if shift(lines[1]["start"]) < COVER_MIN + .1:
         pauses[0] = pauses.get(0, 0) + COVER_MIN + .1 - shift(lines[1]["start"])
     cuts = [(cut_at(k), p) for k, p in sorted(pauses.items())]
-    # 비포앤애프터: "조여"부터 마지막 문장 직전까지 (사진 때문에 쉼을 늘리지 않음 — 2026-12-04 사용자)
-    p0 = round(shift(w_photo["start"]), 3)
+    # 비포앤애프터: 13번 문장 시작부터 마지막 문장 직전까지 (사진 때문에 쉼을 늘리지 않음 — 2026-12-04 사용자)
+    p0 = round(shift(lines[PHOTO_LINE]["start"]) - .1, 3)
     p1 = round(shift(lines[14]["start"]) - .1, 3)
     src = WORK / "narration.wav"
     pieces, prev, filt = [], 0.0, []
@@ -139,7 +151,7 @@ def main():
     # 효과음: 시작 pop, 장면 전환 whoosh, "팅"(pop), X 표시 pop, 사진 ding
     fx = [("pop", .05), ("pop", cues["word"]["놓으면"])]
     fx += [("whoosh", cover - .2)]   # 표지 → 고무줄
-    fx += [("whoosh", cues["line"][i] - .25) for i in (6, 8, 11, 13)]
+    fx += [("whoosh", cues["line"][i] - .25) for i in (6, 8, 11)]   # 13번은 사진(ding)으로 바로 전환
     fx += [("pop", cues["word"]["매일"])]
     fx += [("whoosh", cues["word"][k] - .2) for k in ("뜨거운", "사우나,", "술")]
     fx += [("whoosh", p1 - .15)]   # 사진 카드 → 마무리 그림

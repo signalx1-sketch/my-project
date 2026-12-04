@@ -333,7 +333,7 @@ function sceneEnd(p, t) {      // 미지근한 물 세안 그림 + 공유 버튼
 function scenePhoto(p, t) {    // 비포앤애프터: 흐린 마무리 그림 배경 + 사진 카드 (한 번 팝인)
   const t0 = Q().photo[0];
   el("use", { href: "#baBg" }, p);
-  el("use", { href: "#baCard" }, g(p, scaleAt(540, 700, popS(t, t0))));
+  el("use", { href: "#baCard" }, g(p, scaleAt(540, 690, popS(t, t0))));
 }
 function sceneCover(p, t) {    // 표지(썸네일 커버): 빨개진 얼굴 + 상단 문구(자막 파일)가 보이게 위쪽을 어둡게
   illus(p, "im1");
@@ -345,8 +345,9 @@ window.render = t => {
   const q = Q();
   background(ROOT, t);
   // 장면 구간과 전환(짧은 흰 플래시 + 밀어내기)
-  const cuts = [0, q.cover_end, q.line[6] - .05, q.line[8] - .05, q.line[11] - .05, q.line[13] - .05, q.photo[0], q.photo[1], 1e9];
-  const scenes = [sceneCover, sceneBand, sceneFace, sceneVessel, sceneThree, sceneFix, scenePhoto, sceneEnd];
+  // (sceneFix는 쓰지 않음: 13번 문장 내내 비포앤애프터를 보여 주기로 — 2026-12-04 "사진 노출 조금 늘리기")
+  const cuts = [0, q.cover_end, q.line[6] - .05, q.line[8] - .05, q.line[11] - .05, q.photo[0], q.photo[1], 1e9];
+  const scenes = [sceneCover, sceneBand, sceneFace, sceneVessel, sceneThree, scenePhoto, sceneEnd];
   // 도식 장면(1080x850 좌표)만 화면에 맞게 키움 — 나머지는 화면 좌표 그대로
   const diag = new Map([[sceneBand, 1.2], [sceneVessel, 1.15], [sceneFix, 1.2]]);
   const tf = (f, dx) => `translate(${dx} 0)` + (diag.has(f) ? " " + fitDiag(diag.get(f)) : "");
