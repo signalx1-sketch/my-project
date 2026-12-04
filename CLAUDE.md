@@ -91,6 +91,7 @@
 - 도구: HyperFrames(`npx hyperframes@0.8.191`, 크롬은 `npx hyperframes browser ensure`), OpenMontage(`~/tools/OpenMontage`,
   목소리 정리), Remotion(`remotion/`, React로 만드는 효과가 필요할 때. 직원 3명 이하라 무료 라이선스로 사용 가능).
   GSAP은 CDN이 막혀 있어 npm에서 받아 `assets/vendor`에 둔다.
+- 새 세션 시작 순서(도구 설치, 자료·인터뷰 받기 `scripts/fetch_assets.py`, 작업 종류별 명령)는 `docs/새세션_시작하기.md`.
 - 클라우드 컨테이너는 세션마다 새로 만들어져 설치한 도구가 사라진다. 새 세션에서는 먼저 `bash scripts/setup_tools.sh`
   (약 1분, 이미 있으면 건너뜀). 환경 Setup script나 세션 시작 훅에 등록돼 있으면 자동.
 - 배경은 문장마다 "무엇을 보여줄지" 정해서 고른다. 자료 영상 내용 목록 `data/broll_catalog.json`(화면을 직접 보고 쓴 설명)을
