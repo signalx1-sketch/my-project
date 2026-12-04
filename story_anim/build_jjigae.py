@@ -24,8 +24,8 @@ WORK = ROOT / "data/story/jjigae"
 HOOK = "좋은 거 다 써도\n더 예민해졌다면"
 # 전체 화면(1080x1920) 애니메이션. 상단 문구는 첫 표지(썸네일 커버) 구간에만 보이고 사라짐 (2026-12-04 피드백)
 COVER_MIN = 0.0                    # 표지(상단 문구)는 첫 문장 동안만 — 표지 때문에 첫 문장 뒤 쉼을 늘리지 않음 (이탈 지점이라는 지적)
-PAUSES = {1: .35, 3: .45, 6: .5, 8: .4, 10: .3}   # 2차본 방식: 대본의 ⏸(반전 지점)에만 쉼 + 마지막 문장 앞 짧게
-PHOTO_LINE = 10                    # 비포앤애프터: "이 세 가지만 남기면 됩니다"부터 마지막 문장 직전까지
+PAUSES = {1: .35, 3: .45, 6: .5, 8: .4, 9: .45, 11: .3}   # 2차본 방식: 대본의 ⏸(반전 지점)에만 쉼 + 마지막 문장 앞 짧게
+PHOTO_LINE = 11                    # 비포앤애프터: "이 세 가지면 충분합니다"부터 마지막 문장 직전까지
 PHOTO = ROOT / "before_after/접촉성피부염/49.jpg"
 CROP = (.50, .61)                  # 전·후 사이 화살표 부분을 버리는 가로 위치(앞 사진 끝, 뒤 사진 시작)
 
@@ -151,16 +151,15 @@ def main():
     ass = re.sub(r"^(Dialogue: \d+,[^,]+,)[^,]+(,Hook,)", lambda m: m[1] + _ts(cover) + m[2], ass, flags=re.M)
     ass_path = WORK / "subs.ass"
     ass_path.write_text(ass, encoding="utf-8")
-    # 효과음: 시작 pop, 재료·성분이 떨어질 때 pop, 장면 전환 whoosh, 사진 ding
-    wd = cues["word"]
-    fx = [("pop", .05)]
-    fx += [("pop", wd[k] + .42) for k in ("인삼,", "전복,", "마늘까지요.")]            # 냄비에 퐁
-    fx += [("pop", wd["못"]), ("pop", wd["너무"])]
-    fx += [("whoosh", cues["line"][i] - .2) for i in (4, 7, 9, 10)]
+    # 효과음: 레퍼런스(뱀과 톱)처럼 행동마다 — 뱉기·투하·블록 착지·흔들림·강조 원, 그림이 바뀔 때 whoosh, 사진 ding
+    wd, ln = cues["word"], cues["line"]
+    fx = [("pop", .05), ("whoosh", wd["뱉어"] - .1), ("pop", wd["뱉어"])]
+    fx += [("whoosh", ln[i] - .2) for i in (2, 3, 4, 5, 7, 9, 10, 11)]
+    fx += [("pop", wd[k]) for k in ("인삼,", "전복,", "마늘,", "블루베리까지.")]
+    fx += [("pop", wd["너무"])]
     fx += [("pop", wd[k] + .32) for k in ("레티놀,", "비타민C,", "필링", "앰플.")]       # 블록 착지
-    fx += [("pop", wd["자극입니다."])]
-    fx += [("pop", wd[k]) for k in ("따갑고,", "붉어지고,", "각질이")]
-    fx += [("pop", wd["진정"] + .32), ("whoosh", wd["빼세요."])]
+    fx += [("pop", wd["자극입니다."]), ("pop", wd["진정"]), ("pop", wd["재생"]), ("pop", wd["뒤집힙니다."])]
+    fx += [("pop", wd["손이었죠."]), ("whoosh", wd["빼세요."])]
     fx += [("pop", wd[k]) for k in ("세안제,", "보습제,", "선크림.")]
     fx += [("ding", p0), ("whoosh", p1 - .15), ("pop", wd["보내"])]
     inputs, mix = [], []
