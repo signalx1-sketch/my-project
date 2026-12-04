@@ -36,6 +36,13 @@
   "keep": true
  },
  {
+  "at": 10,
+  "offset": 4.23,
+  "asset": "영상_세안후_볼코_붉어져_눈감는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 13,
   "offset": 2.83,
   "asset": "영상_피부과_약국_앞_처방전_보는_여성.mp4",
@@ -158,6 +165,13 @@
   "at": 76,
   "offset": 2.99,
   "asset": "영상_약국_약사에게_연고_성분_묻는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 79,
+  "offset": 2.79,
+  "asset": "영상_거울_앞_홍조_수건_여성.mp4",
   "mode": "full",
   "keep": true
  },

@@ -43,6 +43,7 @@ MIN_SHOW = 3.0       # 얼굴·자료·카드 모두 한 화면은 최소 이만
 INTRO_FACE = 3.5     # 영상 맨 앞은 얼굴로 최소 이만큼 시작한다
 HOLD_MAX = 9.0       # 짧은 화면을 메우려고 카드를 늘릴 때 최대 길이
 AVOID_AFTER_CHAPTER = 1.8  # 챕터 제목이 크게 뜨는 동안은 얼굴로 둔다
+START_FACE = 1.5     # 본편 첫머리는 얼굴로 둔다 (얼굴 없는 TTS 편은 0)
 
 
 @dataclass
@@ -378,7 +379,8 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
 
     # 챕터 시작은 얼굴로 (큰 챕터 제목이 뜬다). 슬라이드가 이미 덮은 챕터는 제외
     keep_face = [(c, c + AVOID_AFTER_CHAPTER) for c in bd.chapters if bd.free_at(c)]
-    keep_face.append((bd.start, bd.start + 1.5))
+    if START_FACE > 0:
+        keep_face.append((bd.start, bd.start + START_FACE))
     # 구독/좋아요/하이프 같은 끝인사는 얼굴로 (엉뚱한 자료가 붙지 않게)
     for snt in sentences:
         if any(w in snt.text for w in OUTRO_WORDS):

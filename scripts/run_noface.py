@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from autoedit import broll, cuts
 broll.INTRO_FACE = 0.0          # 맨 앞 얼굴 3.5초 없음
 broll.MAX_NO_FACE = 1e9         # 얼굴 없이 이어지는 구간 제한 없음
+broll.AVOID_AFTER_CHAPTER = 0.0  # 챕터 제목 뒤 얼굴 자리가 없으니 빈 배경이 된다 (환절기 편: 본편 첫 3.5초가 빔)
+broll.START_FACE = 0.0
 broll.OUTRO_WORDS = ()          # 얼굴이 없으니 끝인사도 자료로 덮는다 (v4: 끝 7초가 빈 배경)
 cuts.mark_repeats = lambda w: 0  # 낭독이라 말 반복·끊김·군말이 없다
 cuts.mark_restarts = lambda w: 0
