@@ -36,7 +36,7 @@ post:
       url: "https://talk.naver.com/ct/w42thu"
 
 naver:
-  blog_id: "YOUR_NAVER_ID"  # blog.naver.com/<여기>
+  blog_id: "skinlux"  # blog.naver.com/<여기>
   category: ""              # 발행할 카테고리 이름 (비우면 기본 카테고리)
   # publish: 바로 발행 / draft: 임시저장만 (처음 1~2주는 draft 로 검토 권장)
   mode: draft
