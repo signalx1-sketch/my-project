@@ -30,6 +30,12 @@ post:
   images_per_post: 6        # 영상에서 캡처할 이미지 수 (4~10 권장)
   min_chars: 2500           # 본문 최소 글자 수(공백 포함)
   include_video_link: true  # 글 끝에 유튜브 링크 추가
+  # 글 맨 아래에 항상 붙는 링크 (순서대로)
+  footer_links:
+    - label: "스킨룩스한의원 네이버 플레이스"
+      url: ""   # 예: https://naver.me/xxxx
+    - label: "네이버 톡톡 상담하기"
+      url: ""   # 예: https://talk.naver.com/xxxx
 
 naver:
   blog_id: "YOUR_NAVER_ID"  # blog.naver.com/<여기>

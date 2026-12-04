@@ -16,7 +16,8 @@ def _plain(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"\1", text)
 
 
-def build_segments(post: dict, image_paths: list[Path], video_url: str | None) -> list[dict]:
+def build_segments(post: dict, image_paths: list[Path], video_url: str | None,
+                   footer_links: list[dict] | None = None) -> list[dict]:
     """
     조각 종류
       {"kind": "html", "html": ..., "text": ...}   텍스트(붙여넣기)
@@ -60,6 +61,9 @@ def build_segments(post: dict, image_paths: list[Path], video_url: str | None) -
         para(post["closing"])
     if video_url:
         para(f"▶ 영상으로 자세히 보기: {video_url}")
+    for link in footer_links or []:
+        if link.get("url"):
+            para(f"▶ {link['label']}: {link['url']}")
     return segs
 
 

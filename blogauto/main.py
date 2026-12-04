@@ -52,7 +52,7 @@ def prepare(cfg: dict, state: dict, video_id: str | None, video_file: str | None
         images.append(youtube.capture_frame(vpath, float(b["timestamp_sec"]), out, video.duration))
 
     url = video.url if cfg["post"].get("include_video_link", True) else None
-    segs = render.build_segments(post, images, url)
+    segs = render.build_segments(post, images, url, cfg["post"].get("footer_links"))
     preview = render.write_preview(post, segs, work / "preview.html")
     print(f"제목: {post['title']}")
     print(f"본문 {render.body_char_count(segs)}자, 이미지 {len(images)}장, 태그 {len(post['tags'])}개")
