@@ -4,7 +4,7 @@
 생성 목소리는 실제보다 3~4kHz가 5dB, 8~10kHz가 2.5dB 약해 먹먹하게 들려서 EQ로 맞춘다 (실제 녹음과 대역 차이 1dB 안팎).
 키는 환경의 프록시가 넣는다 (xi-api-key: proxy-injected).
 
-  python3 scripts/tts_voice.py "읽을 문장" -o out.wav [--prev 앞 문장] [--next 뒤 문장]
+  python3 scripts/tts_voice.py "읽을 문장" -o out.wav [--prev 앞 문장] [--next 뒤 문장] [--takes 3] [--speed 1.0]
 """
 import argparse, json, subprocess, tempfile, os
 
@@ -14,8 +14,34 @@ DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_t
                "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
 
 
-def tts(text, out, prev=None, nxt=None, eq=True):
-    body = {"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": SETTINGS}
+TARGET_F0 = 155  # 원장님 가편 22개의 목소리 높이 중간값(127~169Hz, 2026-12-04 측정). 생성은 문장마다 110~196Hz로 들쭉날쭉해서 여러 번 만들어 가까운 것을 고른다.
+
+
+def median_f0(path):
+    import librosa, numpy as np
+    y, sr = librosa.load(path, sr=16000)
+    f0, _, _ = librosa.pyin(y, fmin=60, fmax=300, sr=sr)
+    return float(np.nanmedian(f0))
+
+
+def tts_best(text, out, prev=None, nxt=None, eq=True, takes=3, speed=None):
+    """takes번 만들어 목소리 높이가 TARGET_F0에 가장 가까운 것을 out에 남긴다 (2026-12-04: 낮게 처진 생성이 섞이면 다른 사람처럼 들린다)."""
+    import shutil
+    best = None
+    with tempfile.TemporaryDirectory() as d:
+        for i in range(takes):
+            f = os.path.join(d, f"t{i}.wav")
+            tts(text, f, prev, nxt, eq, speed)
+            m = median_f0(f)
+            if best is None or abs(m - TARGET_F0) < abs(best[0] - TARGET_F0):
+                best = (m, f)
+        shutil.copy(best[1], out)
+    return out, round(best[0])
+
+
+def tts(text, out, prev=None, nxt=None, eq=True, speed=None):
+    vs = dict(SETTINGS, **({"speed": speed} if speed else {}))
+    body = {"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": vs}
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
     with tempfile.TemporaryDirectory() as d:
@@ -36,5 +62,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("text"); ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--prev"); ap.add_argument("--next"); ap.add_argument("--no-eq", action="store_true")
+    ap.add_argument("--takes", type=int, default=1, help="여러 번 만들어 원장님 목소리 높이에 가장 가까운 것 고르기 (쇼츠·중요 문장 3)")
+    ap.add_argument("--speed", type=float, help="기본 1.1. 쇼츠 이야기체는 1.0")
     a = ap.parse_args()
-    print(tts(a.text, a.out, a.prev, a.next, not a.no_eq))
+    if a.takes > 1:
+        print(tts_best(a.text, a.out, a.prev, a.next, not a.no_eq, a.takes, a.speed))
+    else:
+        print(tts(a.text, a.out, a.prev, a.next, not a.no_eq, a.speed))
