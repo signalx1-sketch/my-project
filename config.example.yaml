@@ -1,0 +1,39 @@
+# 이 파일을 config.yaml 로 복사한 뒤 값을 채우세요.
+
+youtube:
+  # 내 채널 주소 (예: https://www.youtube.com/@내채널핸들)
+  channel_url: "https://www.youtube.com/@YOUR_HANDLE"
+  # newest: 아직 안 올린 영상 중 가장 최신 것부터 / oldest: 오래된 것부터
+  order: newest
+  # 이보다 짧은 영상(초)은 건너뜀 (쇼츠 제외용)
+  min_duration_sec: 180
+  # 블로그로 만들지 않을 영상 ID
+  exclude_ids: []
+  # 영상 다운로드가 막힐 때: 유튜브에 로그인된 브라우저 쿠키 사용 (chrome / edge / firefox / safari)
+  cookies_from_browser: ""
+  # 원본 영상 폴더가 있으면 지정 (파일명에 유튜브 영상 ID가 들어 있으면 다운로드 대신 사용)
+  local_video_dir: ""
+
+author:
+  # 글에 "내 경험"을 살리기 위한 배경 정보. 영상에 없는 경험을 지어내지 않도록
+  # 여기 적힌 사실과 영상 내용만 사용합니다.
+  name: "채널 운영자"
+  profile: |
+    예) 10년차 직장인, 퇴근 후 AI 자동화를 직접 해보며 기록하는 유튜버.
+    예) 실제로 써본 도구와 시행착오 위주로 소개함.
+
+claude:
+  model: claude-opus-5-5
+  effort: high
+
+post:
+  images_per_post: 6        # 영상에서 캡처할 이미지 수 (4~10 권장)
+  min_chars: 2500           # 본문 최소 글자 수(공백 포함)
+  include_video_link: true  # 글 끝에 유튜브 링크 추가
+
+naver:
+  blog_id: "YOUR_NAVER_ID"  # blog.naver.com/<여기>
+  category: ""              # 발행할 카테고리 이름 (비우면 기본 카테고리)
+  # publish: 바로 발행 / draft: 임시저장만 (처음 1~2주는 draft 로 검토 권장)
+  mode: draft
+  headless: false           # true 면 창 없이 실행 (로그인 유지가 불안정할 수 있음)

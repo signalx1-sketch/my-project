@@ -1,0 +1,8 @@
+config.yaml
+.browser_profile/
+work/
+state.json
+logs/
+__pycache__/
+*.pyc
+.venv/
