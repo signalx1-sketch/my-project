@@ -32,8 +32,6 @@ post:
   include_video_link: true  # 글 끝에 유튜브 링크 추가
   # 글 맨 아래에 항상 붙는 링크 (순서대로)
   footer_links:
-    - label: "스킨룩스한의원 네이버 플레이스"
-      url: ""   # 예: https://naver.me/xxxx
     - label: "네이버 톡톡 상담하기"
       url: "https://talk.naver.com/ct/w42thu"
 
