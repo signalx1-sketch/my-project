@@ -2,7 +2,7 @@
 
 youtube:
   # 내 채널 주소 (예: https://www.youtube.com/@내채널핸들)
-  channel_url: "https://www.youtube.com/@YOUR_HANDLE"
+  channel_url: "https://www.youtube.com/@dermaherb"
   # newest: 아직 안 올린 영상 중 가장 최신 것부터 / oldest: 오래된 것부터
   order: newest
   # 이보다 짧은 영상(초)은 건너뜀 (쇼츠 제외용)
