@@ -26,8 +26,14 @@ HOOK = "좋은 거 다 써도\n더 예민해졌다면"
 COVER_MIN = 0.0                    # 표지(상단 문구)는 첫 문장 동안만 — 표지 때문에 첫 문장 뒤 쉼을 늘리지 않음 (이탈 지점이라는 지적)
 PAUSES = {1: .35, 3: .45, 6: .5, 8: .4, 9: .45, 11: .3}   # 2차본 방식: 대본의 ⏸(반전 지점)에만 쉼 + 마지막 문장 앞 짧게
 PHOTO_LINE = 11                    # 비포앤애프터: "이 세 가지면 충분합니다"의 "이"부터 마지막 문장 직전까지
-PHOTO = ROOT / "before_after/접촉성피부염/49.jpg"
-CROP = (.50, .61)                  # 전·후 사이 화살표 부분을 버리는 가로 위치(앞 사진 끝, 뒤 사진 시작)
+PHOTO = ROOT / "before_after/접촉성피부염/15.jpg"   # 볼의 붉은 반점 → 깨끗 (대비가 더 큰 사진, 2026-12-04)
+CROP = (.49, .50)                  # 앞 사진 끝, 뒤 사진 시작 (가로 비율)
+CROP_Y = (0, .75)                  # 아래쪽 가운데 화살표를 버림 (세로 비율)
+# 원장님 실제 출연 컷 (2026-12-04 "내 사진 중간에 아주 잠깐, 직접 찍은 것처럼"): 롱폼 끝 인사 장면을 세로로 잘라
+# 조언 문장 앞부분("피부가 예민해졌다면,") 동안만 — 위에 큰 글씨·구독 배너가 없는 구간, 아래 박힌 자막은 잘라냄
+DR_SRC, DR_AT = ROOT / "data/src/이소티논_치료편.mp4", 324.9
+DR_CROP = "crop=506:900:800:60,scale=1080:1920"
+DR_LINE, DR_UNTIL = 10, "더하지"
 
 
 def run(*cmd):
@@ -44,7 +50,8 @@ def loudness(path) -> float:
 def make_ba_card(photo: Path, out_dir: Path):
     """비포앤애프터를 화면 톤에 맞춘 카드로: 흐린 일러스트 배경(ba_bg.jpg) + 둥근 흰 테두리·그림자 사진 카드 2장(전/후, ba_card.png), 둘 다 1080x1920."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
-    bg = ImageOps.fit(ImageOps.exif_transpose(Image.open(photo)).convert("RGB"), (1080, 1920))   # 키네틱 타이포라 일러스트가 없음 → 사진 자체를 흐리게
+    _im = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
+    bg = ImageOps.fit(_im.crop((0, 0, _im.width, int(_im.height * CROP_Y[1]))), (1080, 1920))   # 화살표 없는 부분만   # 키네틱 타이포라 일러스트가 없음 → 사진 자체를 흐리게
     bg = bg.filter(ImageFilter.GaussianBlur(40))
     bg = Image.blend(bg, Image.new("RGB", bg.size, (12, 40, 36)), .6)
     bg.save(out_dir / "ba_bg.jpg", quality=92)
@@ -52,8 +59,9 @@ def make_ba_card(photo: Path, out_dir: Path):
     # 전·후가 가로로 붙은 사진(가운데 화살표)을 반씩 잘라 위(전)·아래(후)로 크게 — 화살표 부분(가운데 약 14%)은 버리고 새로 그림
     W0 = img.width
     halves = [img.crop((0, 0, int(W0 * CROP[0]), img.height)), img.crop((int(W0 * CROP[1]), 0, W0, img.height))]
-    # 거의 정사각형 사진이라 그대로 쌓으면 자막을 가림 → 4:3으로 위아래를 잘라 볼 부분(빨간 원)만
-    halves = [h.crop((0, int(h.height * .03), h.width, int(h.height * .03) + round(h.width * .75))) for h in halves]
+    halves = [h.crop((0, int(h.height * CROP_Y[0]), h.width, int(h.height * CROP_Y[1]))) for h in halves]
+    # 세로로 긴 사진이면 쌓았을 때 자막을 가림 → 4:3보다 길면 위아래를 잘라 4:3으로
+    halves = [h.crop((0, 0, h.width, round(h.width * .75))) if h.height > h.width * .75 else h for h in halves]
     card = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw = ImageDraw.Draw(card)
     font = ImageFont.truetype(str(FONTS_DIR / "GmarketSansBold.otf"), 50)
@@ -162,6 +170,12 @@ def main():
     fx += [("pop", wd["손이었죠."]), ("whoosh", wd["빼셔야"])]
     fx += [("pop", wd[k]) for k in ("세안제,", "보습제,", "선크림.")]
     fx += [("ding", p0), ("whoosh", p1 - .15), ("pop", wd["보내"])]
+    # 원장님 컷 구간
+    d0, d1 = ln[DR_LINE] - .05, wd[DR_UNTIL] - .05
+    fx += [("whoosh", d1 - .1)]
+    dr_clip = WORK / "dr_clip.mp4"
+    run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{DR_AT}", "-t", f"{d1 - d0:.3f}", "-i", DR_SRC, "-an",
+        "-vf", DR_CROP + ",fps=30", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", dr_clip)
     inputs, mix = [], []
     for k, (name, t) in enumerate(fx):
         inputs += ["-i", sfx_path(name)]
@@ -170,7 +184,9 @@ def main():
     fc = [
         f"color=c=black:s=1080x1920:r=30:d={total:.2f}[bg]",
         f"[bg][0:v]overlay=0:0[v2]",
-        f"[v2]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
+        f"[{len(fx) + 4}:v]setpts=PTS-STARTPTS+{d0:.3f}/TB[dr]",
+        f"[v2][dr]overlay=0:0:eof_action=pass:enable='between(t,{d0:.3f},{d1:.3f})'[v3]",
+        f"[v3]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
         # 목소리는 음량만 맞춤 (압축·다이내믹 처리 없이 고정 이득), 보정 EQ 없음
         f"[2:a]volume={gain:.2f}dB,aresample=48000[voice]",
         # 배경음악: 말소리보다 약 20dB 작게, 끝 2초 페이드아웃
@@ -181,7 +197,7 @@ def main():
     ]
     out = WORK / "찌개_예민피부_쇼츠.mp4"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", panel, "-f", "lavfi", "-i", "nullsrc=s=16x16:d=1", "-i", voice,
-        "-stream_loop", "-1", "-i", WORK / "bgm.mp3", *inputs,
+        "-stream_loop", "-1", "-i", WORK / "bgm.mp3", *inputs, "-i", dr_clip,
         "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.2f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", out)
