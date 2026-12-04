@@ -1,10 +1,14 @@
-"""일레븐랩스 내레이션 생성 — 여러 번 만들어 원장님 목소리 높이에 가장 가까운 것을 고름.
-
-설정은 사용자가 확정한 값 (docs/TTS_원장님목소리.md, 브랜치 claude/video-editor-dev-bxjigr 의 scripts/tts_voice.py와 같게):
-multilingual_v2, stability 0.7, similarity 1.0, style 0, speaker boost, speed 1.1 + 먹먹함 보정 EQ(DEMUFFLE_EQ, 합성 단계에서 적용).
+"""일레븐랩스 내레이션 생성 — 문장마다 여러 번 만들어 원장님 목소리 높이에 가장 가까운 것을 고르고, 쉼을 넣어 이어 붙임.
 
   python story_anim/tts.py data/story/rubber [--takes 3]
-→ <dir>/narration.mp3, alignment.json (script.txt를 읽음)
+→ <dir>/narration.wav(보정·가공 없는 원음) + alignment.json(글자별 시각, 문장 사이 "\n") + takes/ 후보들
+
+설정은 사용자가 확정한 값 (브랜치 claude/video-editor-dev-bxjigr 의 docs/TTS_원장님목소리.md):
+multilingual_v2, stability 0.7, similarity 1.0, style 0, speaker boost, 앞뒤 문장(previous_text/next_text).
+쇼츠(이야기체)는 speed 1.0 — 1.1은 쇼츠에서 말이 빠르고 숨 돌릴 틈이 없다는 피드백 (2026-12-04).
+한 번에 대본 전체를 만들면 앞부분이 125Hz대로 처지는 일이 있어 문장 단위로 만들고 고른다.
+먹먹함 보정 EQ(DEMUFFLE_EQ)는 쇼츠에서는 걸지 않는다: with-timestamps 원음이 이미 실제 녹음과 대역이 같음
+(voice_check.py로 확인, EQ를 걸면 3~4kHz가 5dB 쨍해짐). 다른 용도로 쓸 때도 voice_check.py로 재 보고 정할 것.
 """
 import argparse
 import base64
@@ -14,67 +18,116 @@ import urllib.request
 from pathlib import Path
 
 VOICE = "Cztc2D2ngONkUIli32BE"     # 전문 클론 "내 음성"
-TARGET_HZ = 152.0                  # 원장님 실제 녹음 3개를 이 함수(median_pitch)로 잰 값 (143·154·158Hz)
-SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.1}
-# 생성 목소리는 실제 녹음보다 3~4kHz가 약 5dB, 8~10kHz가 약 2.5dB 약해 먹먹함 → 항상 보정
+# 원장님 실제 녹음(학습 샘플 3개, 각 90초)을 median_pitch(pyin)로 잰 값: 142·148·156Hz.
+# (다른 세션 분석 도구로는 같은 목소리가 약 182Hz로 나옴 — 재는 방법이 달라 숫자만 다름)
+TARGET_HZ = 149.0
+SETTINGS = {"stability": 0.7, "similarity_boost": 1.0, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
 DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_type=o:w=1.2:g=2.5,"
                "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
+GAP = 0.4             # 문장 사이 쉼
+TOL = 8.0             # 목표 높이에서 이만큼(Hz) 안에 들면 그만 생성 (최소 MIN_TAKES번)
+MIN_TAKES, MAX_TAKES = 2, 6
+PARA_GAP = 0.6        # 문단(대본의 빈 줄) 사이 쉼
+SR = 44100
 
 
-def tts(text: str) -> dict:
+def tts(text: str, prev: str | None = None, nxt: str | None = None) -> dict:
     body = {"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": SETTINGS}
+    if prev:
+        body["previous_text"] = prev
+    if nxt:
+        body["next_text"] = nxt
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_192",
         data=json.dumps(body).encode(), headers={"xi-api-key": "dummy", "Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=300))
 
 
-def median_pitch(mp3: Path) -> float:
+def load_pcm(path: Path):
     import numpy as np
-    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
-    x = np.frombuffer(pcm, dtype=np.float32)
-    sr, n, hop = 16000, 1024, 256
-    f0 = []
-    for i in range(0, len(x) - n, hop):
-        fr = x[i:i + n] * np.hanning(n)
-        if np.sqrt((fr ** 2).mean()) < 0.02:
-            continue
-        ac = np.fft.irfft(np.abs(np.fft.rfft(fr, 2 * n)) ** 2)[:n]
-        lo, hi = sr // 400, sr // 70                     # 70~400Hz
-        k = lo + int(np.argmax(ac[lo:hi]))
-        if ac[k] > 0.35 * ac[0]:
-            f0.append(sr / k)
-    return float(np.median(f0)) if f0 else 0.0
+    return np.frombuffer(pcm, dtype=np.float32)
+
+
+def pitch_stats(path: Path) -> tuple[float, float]:
+    """(중앙 높이 Hz, 높낮이 폭 반음 표준편차)"""
+    import librosa
+    import numpy as np
+    y = librosa.resample(load_pcm(path), orig_sr=SR, target_sr=22050)
+    f0, voiced, _ = librosa.pyin(y, fmin=70, fmax=400, sr=22050, frame_length=1024)
+    f0 = f0[voiced]
+    if len(f0) < 5:
+        return 0.0, 0.0
+    med = float(np.median(f0))
+    return med, float((12 * np.log2(f0 / med)).std())
 
 
 def main():
+    import numpy as np
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", type=Path)
-    ap.add_argument("--takes", type=int, default=3)
-    ap.add_argument("--keep", action="store_true", help="이미 만든 take*.mp3도 후보에 포함")
+    ap.add_argument("--takes", type=int, default=MIN_TAKES, help="최소 생성 횟수")
     a = ap.parse_args()
-    text = (a.dir / "script.txt").read_text(encoding="utf-8").strip()
-    best, start = None, 0
-    if a.keep:
-        for old in sorted(a.dir.glob("take*.mp3")):
-            n = int(old.stem[4:]); hz = median_pitch(old); start = max(start, n)
-            print(f"take{n}: {hz:.0f}Hz (기존)")
-            if best is None or abs(hz - TARGET_HZ) < abs(best[1] - TARGET_HZ):
-                best = (n, hz)
-    for k in range(start, start + a.takes):
-        d = tts(text)
-        mp3 = a.dir / f"take{k + 1}.mp3"
-        mp3.write_bytes(base64.b64decode(d["audio_base64"]))
-        (a.dir / f"take{k + 1}.json").write_text(json.dumps(d["alignment"], ensure_ascii=False), encoding="utf-8")
-        hz = median_pitch(mp3)
-        print(f"take{k + 1}: {hz:.0f}Hz")
-        if best is None or abs(hz - TARGET_HZ) < abs(best[1] - TARGET_HZ):
-            best = (k + 1, hz)
-    k = best[0]
-    (a.dir / "narration.mp3").write_bytes((a.dir / f"take{k}.mp3").read_bytes())
-    (a.dir / "alignment.json").write_text((a.dir / f"take{k}.json").read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"선택: take{k} ({best[1]:.0f}Hz, 목표 {TARGET_HZ:.0f}Hz)")
+    raw = (a.dir / "script.txt").read_text(encoding="utf-8").strip().split("\n")
+    lines, para_end = [], []
+    for i, l in enumerate(raw):
+        if l.strip():
+            lines.append(l.strip())
+            para_end.append(i + 1 < len(raw) and not raw[i + 1].strip())
+    td = a.dir / "takes"
+    td.mkdir(exist_ok=True)
+    out, chars, starts, ends, t, report = [], [], [], [], 0.0, []
+    for i, line in enumerate(lines):
+        prev = " ".join(lines[max(0, i - 2):i]) or None
+        nxt = lines[i + 1] if i + 1 < len(lines) else None
+        best = None
+        for k in range(MAX_TAKES):
+            mp3, js = td / f"l{i:02d}_t{k}.mp3", td / f"l{i:02d}_t{k}.json"
+            if mp3.exists() and js.exists() and json.loads(js.read_text(encoding="utf-8"))["text"] == line:
+                al = json.loads(js.read_text(encoding="utf-8"))["alignment"]      # 이미 만든 후보 재사용
+            else:
+                d = tts(line, prev, nxt)
+                mp3.write_bytes(base64.b64decode(d["audio_base64"]))
+                al = d["alignment"]
+                js.write_text(json.dumps({"text": line, "alignment": al}, ensure_ascii=False), encoding="utf-8")
+            hz, sd = pitch_stats(mp3)
+            score = abs(hz - TARGET_HZ) - 1.5 * sd   # 높이가 가깝고, 억양 폭이 넓은 쪽
+            if best is None or score < best[0]:
+                best = (score, mp3, al, hz, sd)
+            if k + 1 >= max(MIN_TAKES, a.takes) and abs(best[3] - TARGET_HZ) <= TOL:
+                break
+        _, mp3, al, hz, sd = best
+        report.append(f"{i:2d} {hz:5.0f}Hz {sd:.1f}st  {line}")
+        print(report[-1], flush=True)
+        # 앞뒤 무음 잘라 붙이기
+        x = load_pcm(mp3)
+        s0 = max(0.0, al["character_start_times_seconds"][0] - 0.05)
+        s1 = min(len(x) / SR, al["character_end_times_seconds"][-1] + 0.15)
+        out.append(x[int(s0 * SR):int(s1 * SR)])
+        for c, cs, ce in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+            chars.append(c)
+            starts.append(round(t + cs - s0, 3))
+            ends.append(round(t + ce - s0, 3))
+        t += s1 - s0
+        if i + 1 < len(lines):
+            gap = PARA_GAP if para_end[i] else GAP
+            out.append(np.zeros(int(gap * SR), dtype=np.float32))
+            chars.append("\n")
+            starts.append(round(t, 3))
+            ends.append(round(t + gap, 3))
+            t += gap
+    pcm = np.concatenate(out)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    str(a.dir / "narration.wav")], input=pcm.tobytes(), check=True)
+    (a.dir / "alignment.json").write_text(json.dumps(
+        {"characters": chars, "character_start_times_seconds": starts, "character_end_times_seconds": ends},
+        ensure_ascii=False), encoding="utf-8")
+    (a.dir / "takes_report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+    hz, sd = pitch_stats(a.dir / "narration.wav")
+    n = sum(len(l.replace(" ", "")) for l in lines)
+    print(f"전체: {hz:.0f}Hz (목표 {TARGET_HZ:.0f}), 억양 폭 {sd:.1f}st, {len(pcm) / SR:.1f}초, "
+          f"초당 {n / (len(pcm) / SR):.1f}글자")
 
 
 if __name__ == "__main__":

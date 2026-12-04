@@ -85,13 +85,20 @@
 
 - 대본: `stories/스토리쇼츠_대본_0X.md` (레퍼런스: 주언규 「나 오늘 긁혔어...」). 첫 작품 = 대본 4 고무줄·홍조.
 - 내레이션은 **일레븐랩스 API로 직접 만든다** (사용자가 녹음하지 않음). 키는 환경의 네트워크 시크릿 — 헤더 `xi-api-key: dummy`로 보내면 프록시가 넣어 줌.
-  - 전문 클론 "내 음성" `Cztc2D2ngONkUIli32BE` — 기본으로 사용. **설정은 사용자가 확정한 값만 쓴다**: 브랜치 `claude/video-editor-dev-bxjigr`의 `docs/TTS_원장님목소리.md` (stability .7, similarity 1.0, style 0, speed 1.1, 먹먹함 보정 EQ). 임의로 바꾸면 "목소리가 이상하다"는 피드백 받음.
-    `python story_anim/tts.py data/story/<이름> --takes 3` → 여러 번 생성해 음높이가 원장님(약 152Hz)에 가장 가까운 것을 자동 선택.
-  - 임시 즉시 클론 "내 음성 (즉시 클론)" `VXpBfFCwyH5siwjl3IQV` (본인 샘플 3개 × 2분으로 만듦).
-  - `eleven_multilingual_v2`, `/with-timestamps`로 글자별 시각 받기 (설정은 story_anim/tts.py에 위 문서대로 들어 있음).
+  - 전문 클론 "내 음성" `Cztc2D2ngONkUIli32BE`, `eleven_multilingual_v2`. 기본 설정은 사용자가 확정한 값
+    (브랜치 `claude/video-editor-dev-bxjigr`의 `docs/TTS_원장님목소리.md`: stability .7, similarity 1.0, style 0).
+  - **쇼츠용 차이 (2026-12-04 피드백)**: speed **1.0**(1.1은 빠르고 숨 돌릴 틈 없음), **문장마다 따로 생성**해 앞뒤 문장 넣고
+    여러 번 만들어 높이가 원장님(pyin 기준 약 149Hz, 실제 142~156)에 가장 가까운 것 선택, 문장 사이 0.4초·문단 0.6초 쉼.
+    대본 전체를 한 번에 만들면 앞부분이 125Hz대로 처져 다른 사람처럼 들렸음. → `python story_anim/tts.py data/story/<이름>`
+  - **먹먹함 보정 EQ는 쇼츠에서 걸지 않음**: with-timestamps 원음이 이미 실제 녹음과 대역이 같고, EQ를 걸면 3~4kHz가 5dB 쨍해짐.
+    목소리는 음량만 고정 이득으로 -14 LUFS (loudnorm 다이내믹·압축 금지, `alimiter`는 `level=0` 필수 — 기본값이 음량을 0dB까지 끌어올림).
+  - 비교 측정: `python story_anim/voice_check.py <결과> data/voice_ref/*.mp3` (높이·억양 폭·3~4kHz·8~10kHz).
+    실제 녹음은 일레븐랩스 보이스 샘플 API로 받음 (`/v1/voices/<id>/samples/<sample_id>/audio`).
   - 만든 뒤 음성 인식으로 되받아 써서 발음 확인.
 - 애니메이션: `story_anim/<이름>.html`에 SVG로 직접 그림 (윤곽선·그림자·그라데이션 플랫 일러스트), `window.CUES`의 문장·단어 시각에 맞춰 움직임.
-  일러스트는 vidIQ `vidiq_image_generate`로 같은 인물(노란 니트 단발 여성) 레퍼런스를 넣어 생성 → `data/story/<이름>/img/`, 배경음악은 `vidiq_generate_music` → `bgm.mp3` (말소리보다 약 20dB 작게, 끝 2초 페이드아웃).
+  화면: 상단 문구 아래(y520)~화면 끝까지 1080x1400 패널을 꽉 채움 (아래가 까맣게 비면 안 됨). 도식 장면은 원래 크기로 자막 위에.
+  일러스트는 **9:16 세로**, 영화풍(조명·색감이 장면마다 다르게) — 크림색 카툰 톤만 계속 쓰면 싸 보인다는 피드백.
+  vidIQ `vidiq_image_generate`로 같은 인물(노란 니트 단발 여성) 레퍼런스를 넣어 생성 → `data/story/<이름>/img/`, 배경음악은 `vidiq_generate_music` → `bgm.mp3` (말소리보다 약 20dB 작게, 끝 2초 페이드아웃).
   `story_anim/build_rubber.py`가 쉼 넣기 → 큐 → 렌더(render.js) → 채널 템플릿 합성(상단 문구·자막·효과음·비포앤애프터)까지 함. 새 대본은 이 파일을 복사해 시작.
 
 ## 비포앤애프터 사진

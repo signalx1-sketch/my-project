@@ -2,7 +2,7 @@
 
   python story_anim/build_rubber.py
 
-1) 일레븐랩스 내레이션(data/story/rubber/narration.mp3 + alignment.json)에 반전 지점마다 쉼을 넣고
+1) 일레븐랩스 내레이션(story_anim/tts.py가 만든 narration.wav + alignment.json)에 반전 지점마다 쉼을 넣고
 2) 문장·단어 시각(cues)을 뽑아 애니메이션(rubber.html)을 그 타이밍에 맞춰 렌더링하고
 3) 채널 템플릿(검은 배경, 상단 노란 문구, 하단 자막, 효과음, 비포앤애프터)으로 합침.
 """
@@ -19,17 +19,25 @@ from shorts_editor.config import FONTS_DIR, Options  # noqa: E402
 from shorts_editor.inserts import make_photo  # noqa: E402
 from shorts_editor.planner import ShortPlan  # noqa: E402
 from shorts_editor.sfx import sfx_path  # noqa: E402
-from story_anim.tts import DEMUFFLE_EQ  # noqa: E402
 
 WORK = ROOT / "data/story/rubber"
 HOOK = "빨개진 얼굴이\n안 돌아온다면"
-PANEL_Y = 545                      # 1080x850 애니메이션 패널 위치 (상단 문구와 하단 자막 사이)
-PAUSES = {1: .35, 4: .45, 5: .7, 10: .55, 13: .3}   # 이 문장 뒤에 쉼(초) — 반전·전환 지점
+PANEL_Y = 520                      # 1080x1400 애니메이션 패널: 상단 문구 아래부터 화면 끝까지 (자막은 그림 위에 얹힘)
+PANEL_H = 1400
+PHOTO_Y = 560                      # 비포앤애프터(1080x850 칸) 위치 — 자막(y1449) 위
+PAUSES = {1: .25, 4: .2, 5: .4, 10: .3, 13: .15}   # tts.py가 넣은 문장 사이 쉼(0.35/문단 0.6초)에 더 얹는 쉼 — 반전·전환 지점
 PHOTO = ROOT / "before_after/주사피부염·홍조/17.jpg"
 
 
 def run(*cmd):
     subprocess.run([str(c) for c in cmd], check=True)
+
+
+def loudness(path) -> float:
+    """통합 음량(LUFS)"""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    return float(err.rsplit("I:", 1)[1].split("LUFS")[0])
 
 
 def lines_and_words(al):
@@ -55,19 +63,22 @@ def main():
     for k, p in PAUSES.items():
         cuts.append(((lines[k]["end"] + lines[k + 1]["start"]) / 2, p))
     shift = lambda t: t + sum(p for c, p in cuts if t > c)  # noqa: E731
-    src = WORK / "narration.mp3"
+    src = WORK / "narration.wav"
     pieces, prev, filt = [], 0.0, []
     for n, (c, p) in enumerate(cuts + [(1e9, 0)]):
         end = "" if c > 1e8 else f":end={c:.3f}"
         filt.append(f"[0:a]atrim=start={prev:.3f}{end},asetpts=PTS-STARTPTS,apad=pad_dur={p:.3f}[a{n}]")
         pieces.append(f"[a{n}]")
         prev = c
-    filt.append("".join(pieces) + f"concat=n={len(pieces)}:v=0:a=1,{DEMUFFLE_EQ}[out]")   # 먹먹함 보정
+    filt.append("".join(pieces) + f"concat=n={len(pieces)}:v=0:a=1[out]")
+    # 먹먹함 보정 EQ는 걸지 않음: with-timestamps로 받은 원음이 이미 실제 녹음과 대역이 같음
+    # (3~4kHz -22.2dB vs 실제 -22.5dB, 8~10kHz -48.8 vs -48.8 — story_anim/voice_check.py). EQ를 걸면 5dB 쨍해짐.
     voice = WORK / "voice_paced.wav"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", ";".join(filt), "-map", "[out]",
         "-ar", "48000", "-ac", "2", voice)
     total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                   str(voice)], capture_output=True, text=True).stdout) + 0.6
+    gain = -14.0 - loudness(voice)      # 목소리를 -14 LUFS로 (고정 이득)
     for w in words:
         w["start"], w["end"] = round(shift(w["start"]), 3), round(shift(w["end"]), 3)
     # 2) 큐
@@ -76,7 +87,7 @@ def main():
         (cues["word2"] if w["text"] in cues["word"] else cues["word"]).setdefault(w["text"], w["start"])
     (WORK / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding="utf-8")
     panel = WORK / "panel.mp4"
-    run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/rubber.html", f"{total:.2f}", panel, 1080, 850,
+    run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/rubber.html", f"{total:.2f}", panel, 1080, PANEL_H,
         WORK / "cues.json")
     # 3) 자막·상단 문구 (채널 기본 톤앤매너 그대로, '풀영상확인'은 없음)
     opts = Options()
@@ -107,14 +118,15 @@ def main():
     fc = [
         f"color=c=black:s=1080x1920:r=30:d={total:.2f}[bg]",
         f"[bg][0:v]overlay=0:{PANEL_Y}[v1]",
-        f"[v1][1:v]overlay=0:{PANEL_Y}:enable='between(t,{p0:.2f},{p1:.2f})'[v2]",
+        f"[v1][1:v]overlay=0:{PHOTO_Y}:enable='between(t,{p0:.2f},{p1:.2f})'[v2]",
         f"[v2]subtitles={ass_path}:fontsdir={FONTS_DIR}[vout]",
-        f"[2:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[voice]",
+        # 목소리는 음량만 맞춤 (압축·다이내믹 처리 없이 고정 이득) — 보정 EQ는 쉼 넣을 때 한 번만 걸었음
+        f"[2:a]volume={gain:.2f}dB,aresample=48000[voice]",
         # 배경음악: 말소리보다 약 20dB 작게, 끝 2초 페이드아웃
         f"[3:a]atrim=0:{total:.2f},loudnorm=I=-34:TP=-9,aresample=48000,afade=t=in:d=0.6,afade=t=out:st={total - 2:.2f}:d=2[bgm]",
         *mix,
         "[voice][bgm]" + "".join(f"[f{k}]" for k in range(len(fx))) +
-        f"amix=inputs={len(fx) + 2}:normalize=0:duration=first,alimiter=limit=0.95[aout]",
+        f"amix=inputs={len(fx) + 2}:normalize=0:duration=first,alimiter=limit=0.89:level=0[aout]",
     ]
     out = WORK / "고무줄_홍조_쇼츠.mp4"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", panel, "-loop", "1", "-i", photo, "-i", voice,
