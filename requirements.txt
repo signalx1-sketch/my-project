@@ -4,3 +4,4 @@ anthropic
 python-pptx
 fonttools
 opencv-python-headless
+librosa  # TTS 목소리 높이 측정 (scripts/tts_voice.py)

@@ -1,0 +1,192 @@
+[
+ {
+  "hook": 0,
+  "offset": 0.0,
+  "len": 5.0,
+  "asset": "원장님/원장님_인트로_사진.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 0,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_가을공원_꽃가루_목_긁는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 2,
+  "offset": 0.0,
+  "asset": "영상_연고_튜브_쌓인_선반_볼에_연고_바르는_여성_구진.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 7,
+  "offset": 0.0,
+  "asset": "영상_어두운_방_서랍_뒤지는_우울한_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 9,
+  "offset": 0.0,
+  "asset": "영상_욕실_손에_크림_덜어_미소짓는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 13,
+  "offset": 2.83,
+  "asset": "영상_피부과_약국_앞_처방전_보는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 25,
+  "offset": 0.0,
+  "asset": "영상_다리_피부_긁는_수건_여성_가려움.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 28,
+  "offset": 0.0,
+  "asset": "영상_거울_앞_수건_여성_얼굴_홍조_만지기.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 33,
+  "offset": 0.0,
+  "asset": "영상_침실_수건_여성_양볼_홍조.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 18,
+  "offset": 0.0,
+  "asset": "영상_샤워_홍조_고통_우는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 37,
+  "offset": 0.0,
+  "asset": "영상_미지근한물_문지르지않고_세안하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 40,
+  "offset": 2.05,
+  "asset": "자료-ai클립/영상_밝은욕실_수건으로_세게_문질러_붉어진_볼_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 45,
+  "offset": 0.0,
+  "asset": "영상_세면대_물_세안_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 46,
+  "offset": 0.0,
+  "asset": "영상_땀젖은_운동복_미지근한물_헹구고_갈아입는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 48,
+  "offset": 3.47,
+  "asset": "자료-ai클립/영상_밝은침실_이불_베개커버_걷어_세탁바구니_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 51,
+  "offset": 1.51,
+  "asset": "영상_소파_가려워_턱이마_긁는_여성_구진.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 52,
+  "offset": 2.01,
+  "asset": "자료-ai클립/영상_밝은욕실_찬물수건_붉은볼_목에_대고_편안해지는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 55,
+  "offset": 0.0,
+  "asset": "영상_새벽3시_침대_볼_화끈거려_잠못드는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 57,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_밝은식탁_알약_먹고_팔안쪽_긁는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 66,
+  "offset": 0.0,
+  "asset": "영상_연고_튜브_볼에_바르기_클로즈업_홍조.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 72,
+  "offset": 0.0,
+  "asset": "영상_침대_누운_심한_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 75,
+  "offset": 0.0,
+  "asset": "영상_약국_앞_처방전_보며_걱정하는_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 76,
+  "offset": 2.99,
+  "asset": "영상_약국_약사에게_연고_성분_묻는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 80,
+  "offset": 0.0,
+  "asset": "영상_더붉어진얼굴_뾰루지_연고_다시꺼내는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 84,
+  "offset": 0.0,
+  "asset": "영상_밤_스마트폰_병원_예약_검색_지친_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 87,
+  "offset": 0.0,
+  "asset": "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 89,
+  "offset": 0.0,
+  "asset": "영상_깨끗한피부_연고_서랍에_넣고_웃는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ }
+]
