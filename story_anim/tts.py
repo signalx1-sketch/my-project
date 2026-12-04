@@ -1,6 +1,7 @@
-"""일레븐랩스 내레이션 생성 — 문장마다 여러 번 만들어 원장님 목소리 높이에 가장 가까운 것을 고르고, 쉼을 넣어 이어 붙임.
+"""일레븐랩스 내레이션 생성.
 
-  python story_anim/tts.py data/story/rubber [--takes 3]
+  python story_anim/tts.py data/story/<이름>              ← 기본: 2차본 방식 (대본 전체를 한 번에, V2_SETTINGS, 3번 중 높이 가장 가까운 것)
+  python story_anim/tts.py data/story/<이름> --sentences  ← 문장별 생성 (3~7차본에서 쓴 방식, 아래 설명은 이 방식 기준)
 → <dir>/narration.wav(보정·가공 없는 원음) + alignment.json(글자별 시각, 문장 사이 "\n") + takes/ 후보들
 
 설정은 사용자가 확정한 값 (브랜치 claude/video-editor-dev-bxjigr 의 docs/TTS_원장님목소리.md):
@@ -64,12 +65,43 @@ def pitch_stats(path: Path) -> tuple[float, float]:
     return med, float((12 * np.log2(f0 / med)).std())
 
 
+# 2차본 방식 (2026-12-04 사용자 확정 "오디오는 2차본으로"): 대본 전체를 한 번에 생성 → 억양이 이야기처럼 이어지고
+# 문장 사이가 거의 붙음(0.1~0.2초). 쉼은 build에서 반전 지점(⏸)에만 넣는다. 여러 번 만들어 높이가 가장 가까운 것 선택.
+V2_SETTINGS = {"stability": 0.5, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 1.05}
+
+
+def main_whole(a):
+    text = (a.dir / "script.txt").read_text(encoding="utf-8").strip()
+    text = "\n".join(l.strip() for l in text.replace("⏸", "").split("\n") if l.strip())   # 빈 줄·쉼 표시 제거
+    global SETTINGS
+    SETTINGS = V2_SETTINGS
+    td = a.dir / "takes_whole"
+    td.mkdir(exist_ok=True)
+    best = None
+    for k in range(max(3, a.takes)):
+        d = tts(text)
+        mp3 = td / f"take{k}.mp3"
+        mp3.write_bytes(base64.b64decode(d["audio_base64"]))
+        (td / f"take{k}.json").write_text(json.dumps(d["alignment"], ensure_ascii=False), encoding="utf-8")
+        hz, sd = pitch_stats(mp3)
+        print(f"take{k}: {hz:.0f}Hz {sd:.1f}st", flush=True)
+        if best is None or abs(hz - TARGET_HZ) < abs(best[1] - TARGET_HZ):
+            best = (k, hz)
+    k = best[0]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(td / f"take{k}.mp3"), str(a.dir / "narration.wav")], check=True)
+    (a.dir / "alignment.json").write_text((td / f"take{k}.json").read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"선택: take{k} ({best[1]:.0f}Hz)")
+
+
 def main():
     import numpy as np
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", type=Path)
     ap.add_argument("--takes", type=int, default=MIN_TAKES, help="최소 생성 횟수")
+    ap.add_argument("--sentences", action="store_true", help="문장별 생성(예전 방식). 기본은 2차본 방식(전체 한 번에)")
     a = ap.parse_args()
+    if not a.sentences:
+        return main_whole(a)
     raw = (a.dir / "script.txt").read_text(encoding="utf-8").strip().split("\n")
     lines, para_end = [], []
     for i, l in enumerate(raw):
