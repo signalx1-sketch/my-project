@@ -1,0 +1,80 @@
+{
+ "bg": {
+  "src": "deliverables/스테로이드_부작용_관리/썸네일_생성_홍조근접.jpg",
+  "scale": 0.72,
+  "anchor": [
+   580,
+   470
+  ],
+  "at": [
+   430,
+   280
+  ],
+  "blur": 0,
+  "dark": 0.92,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.5,
+  240
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 452,
+ "gap": 1.2,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "align": "center",
+ "cx": 640,
+ "lines": [
+  {
+   "parts": [
+    [
+     "스테로이드 부작용",
+     "#FFE600"
+    ]
+   ],
+   "size": 100
+  },
+  {
+   "parts": [
+    [
+     "이렇게 ",
+     "white"
+    ],
+    [
+     "관리",
+     "box:#E8262B:white"
+    ],
+    [
+     "하세요",
+     "white"
+    ]
+   ],
+   "size": 110
+  }
+ ],
+ "doc": {
+  "src": "deliverables/입주위염/썸네일_원장님3_크롭.png",
+  "mask": "deliverables/입주위염/썸네일_원장님3_누끼.png",
+  "beauty": true,
+  "h": 440,
+  "x": 850,
+  "y": 110
+ },
+ "hand": {
+  "lines": [
+   "피부과에서 포기한",
+   "환자만 보는 원장"
+  ],
+  "x": 905,
+  "y": 20,
+  "size": 54,
+  "color": "#3BE37A",
+  "angle": 4
+ }
+}

@@ -1,17 +1,17 @@
 {
  "bg": {
-  "src": "deliverables/이소티논_치료편/썸네일_생성_거울홍조.png",
-  "scale": 1.1,
+  "src": "deliverables/스테로이드_부작용_관리/썸네일_생성_연고홍조.jpg",
+  "scale": 0.72,
   "anchor": [
-   640,
-   330
+   880,
+   450
   ],
   "at": [
-   520,
-   330
+   470,
+   270
   ],
   "blur": 0,
-  "dark": 1.05,
+  "dark": 0.92,
   "left_dark": 0
  },
  "shade_bottom": [
