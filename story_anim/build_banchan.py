@@ -21,7 +21,7 @@ from shorts_editor.planner import ShortPlan  # noqa: E402
 from shorts_editor.sfx import sfx_path  # noqa: E402
 
 WORK = ROOT / "data/story/banchan"
-HOOK = "기름 닦을수록\n더 번들거린다면"
+HOOK = "얼굴 기름 닦을수록\n더 번들거린다면"   # "얼굴"을 넣어 피부 얘기임이 바로 보이게 (2026-12-05 피드백)
 # 전체 화면(1080x1920) 애니메이션. 상단 문구는 첫 표지(썸네일 커버) 구간에만 보이고 사라짐 (2026-12-04 피드백)
 COVER_MIN = 0.0                    # 표지(상단 문구)는 첫 문장 동안만 — 표지 때문에 첫 문장 뒤 쉼을 늘리지 않음 (이탈 지점이라는 지적)
 PAUSES = {1: .4, 3: .45, 6: .5, 8: .45, 10: .3}   # 대본의 ⏸(반전 지점)에만 + 마지막 문장 앞 짧게
