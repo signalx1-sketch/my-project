@@ -3640,5 +3640,62 @@
   "dur": 8,
   "exclude": false,
   "drive_id": "1frMbetfD41yw_1ZGLCvO_u-WmLMyTiUj"
+ },
+ {
+  "file": "자료-ai클립/영상_가을공원_꽃가루_목_긁는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 가을 오후 공원, 마른 풀씨·꽃가루 날리는 길에서 트렌치코트 여성이 걱정스럽게 목 옆을 긁음 (환절기 가려움, 꽃가루)",
+  "tags": [
+   "가려움",
+   "환절기",
+   "꽃가루",
+   "알레르기"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1ZdkOkmBd7tUNgKhfPOgVOUhkJuXfib9V"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은침실_이불_베개커버_걷어_세탁바구니_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 아침 침실, 슬립 원피스 여성이 하얀 이불과 베개를 걷어 안고 세탁 바구니 쪽으로 옮김 (침구 빨래, 집먼지진드기)",
+  "tags": [
+   "진드기",
+   "침구",
+   "생활습관"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1yEKc_Wjf1_LNMI6sxBV5FoIOBY2Y6gIN"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_찬물수건_붉은볼_목에_대고_편안해지는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 하얀 욕실, 볼이 옅게 붉은 여성이 시원한 물수건을 볼에 대고 눈을 감으며 편안해짐 (긁는 대신 시원하게)",
+  "tags": [
+   "가려움",
+   "진정",
+   "냉찜질"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1-cFMZiKlqHJFzRSMSELMpQTANxidpA9W"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은식탁_알약_먹고_팔안쪽_긁는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 식탁, 새틴 셔츠 여성이 알약을 물과 삼킨 뒤 걱정스럽게 팔 안쪽을 긁음 (항히스타민제 먹어도 가려움)",
+  "tags": [
+   "가려움",
+   "약",
+   "항히스타민제"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1WqvXbxIZ6jTs26jhlomlV0Nelb7OnBOa"
  }
 ]

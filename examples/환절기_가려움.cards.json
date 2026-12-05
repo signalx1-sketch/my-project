@@ -1,0 +1,419 @@
+{
+ "1": {
+  "kind": "icons",
+  "title": "찬 바람 불면",
+  "items": [
+   [
+    "얼굴이 따끔",
+    "scan-face"
+   ],
+   [
+    "목·팔이 근질",
+    "hand"
+   ],
+   [
+    "자다가 긁다 깸",
+    "clock"
+   ]
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card1.jpg"
+ },
+ "2": {
+  "kind": "punch",
+  "lines": [
+   [
+    "가려운 곳만"
+   ],
+   [
+    "붙잡고",
+    "있었다"
+   ]
+  ],
+  "box": "있었다",
+  "bg": "deliverables/환절기_가려움/card_bg/card2.jpg"
+ },
+ "3": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "brick-wall",
+    "장벽이 열리면"
+   ],
+   [
+    "zap",
+    "신경이 예민해지고"
+   ],
+   [
+    "flame",
+    "틈으로 들어와 염증"
+   ]
+  ],
+  "foot": "염증이 다시 **장벽을 망가뜨린다**"
+ },
+ "4": {
+  "kind": "icontext",
+  "icon": "droplets",
+  "text": [
+   "보습만 해도 가라앉는다면",
+   "**이 영상 안 보셔도 됩니다**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card4.jpg"
+ },
+ "5": {
+  "kind": "checklist",
+  "items": [
+   "해마다 이맘때 가려움이 올라오는 분",
+   "연고를 끊으면 더 심해지는 분",
+   "얼굴까지 붉고 화끈거리는 분"
+  ],
+  "caption": "끝까지 보셔야 할 분"
+ },
+ "6": {
+  "kind": "part",
+  "num": 1,
+  "total": 3,
+  "title": "고리",
+  "sub": "장벽 → 신경 → 면역"
+ },
+ "7": {
+  "ko": [
+   "습도·기온이 떨어지면",
+   "**피부 장벽 기능이 떨어지고**",
+   "피부염 악화 위험이 커진다"
+  ]
+ },
+ "8": {
+  "kind": "icontext",
+  "icon": "brick-wall",
+  "text": [
+   "각질세포는 **벽돌**",
+   "지질은 **시멘트**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card8.jpg"
+ },
+ "9": {
+  "kind": "punch",
+  "lines": [
+   [
+    "물이 새는 것보다"
+   ],
+   [
+    "더 큰",
+    "문제"
+   ]
+  ],
+  "box": "문제"
+ },
+ "10": {
+  "ko": [
+   "피부가 건조해지면",
+   "**가려움 신경이 표피 안까지 자라 올라온다**"
+  ]
+ },
+ "11": {
+  "kind": "icontext",
+  "icon": "wind",
+  "text": [
+   "옷이 스치기만 해도",
+   "바람만 불어도",
+   "**가렵다**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card11.jpg"
+ },
+ "12": {
+  "kind": "icons",
+  "title": "환절기에 늘어나는 것",
+  "items": [
+   [
+    "잡초 꽃가루",
+    "sprout"
+   ],
+   [
+    "집먼지진드기",
+    "microscope"
+   ],
+   [
+    "실내 생활",
+    "users"
+   ]
+  ]
+ },
+ "13": {
+  "kind": "icontext",
+  "icon": "shield-alert",
+  "text": [
+   "면역 세포가",
+   "**나쁜 놈이 들어왔다고 착각**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card13.jpg"
+ },
+ "14": {
+  "kind": "icontext",
+  "icon": "scan-face",
+  "text": [
+   "얼굴 · 눈가 · 목",
+   "**드러나고 많이 긁는 곳부터**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card14.jpg"
+ },
+ "15": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "brick-wall",
+    "장벽이 열리고"
+   ],
+   [
+    "hand",
+    "긁어서 틈이 커지고"
+   ],
+   [
+    "flame",
+    "염증이 장벽을 또 연다"
+   ]
+  ],
+  "foot": "**고리가 돈다**"
+ },
+ "16": {
+  "kind": "part",
+  "num": 2,
+  "total": 3,
+  "title": "세 군데 막기",
+  "sub": "새는 장벽 · 들어오는 물질 · 긁는 손"
+ },
+ "17": {
+  "kind": "checklist",
+  "items": [
+   "미지근한 물로 10분 안에",
+   "비누는 땀 나는 곳에만",
+   "문지르지 말고 눌러서 닦기",
+   "보습제는 얇게 **한 겹만**"
+  ],
+  "caption": "새는 장벽 막기"
+ },
+ "18": {
+  "kind": "icontext",
+  "icon": "layers",
+  "text": [
+   "여러 개를 겹겹이 바르면",
+   "**자극받을 성분만 늘어난다**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card18.jpg"
+ },
+ "19": {
+  "kind": "icontext",
+  "icon": "droplets",
+  "big": "40~60%",
+  "text": [
+   "실내 습도"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card19.jpg"
+ },
+ "20": {
+  "kind": "icontext",
+  "icon": "ban",
+  "text": [
+   "세안제로 여러 번 X",
+   "**물로 씻어 내기만**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card20.jpg"
+ },
+ "21": {
+  "kind": "punch",
+  "lines": [
+   [
+    "고리를 가장 빨리 돌리는 건"
+   ],
+   [
+    "긁는",
+    "손"
+   ]
+  ],
+  "box": "손"
+ },
+ "22": {
+  "kind": "warning",
+  "tag": "주의",
+  "text": [
+   "얼음팩을 오래 대면",
+   "**더 붉어지고 화끈거릴 수**"
+  ]
+ },
+ "23": {
+  "kind": "part",
+  "num": 3,
+  "total": 3,
+  "title": "약",
+  "sub": "왜 잠깐만 들을까"
+ },
+ "24": {
+  "kind": "icontext",
+  "icon": "pill",
+  "text": [
+   "먹는 항히스타민제",
+   "두드러기에는 **잘 듣는다**"
+  ]
+ },
+ "25": {
+  "ko": [
+   "습진 · 연구 25편 3,285명",
+   "연고에 먹는 항히스타민제를 더해도",
+   "**일관된 효과 근거 부족**"
+  ]
+ },
+ "26": {
+  "kind": "punch",
+  "lines": [
+   [
+    "약이 약한 게 아니라"
+   ],
+   [
+    "과녁이",
+    "다르다"
+   ]
+  ],
+  "box": "다르다",
+  "bg": "deliverables/환절기_가려움/card_bg/card26.jpg"
+ },
+ "27": {
+  "kind": "icons",
+  "title": "다음은 연고",
+  "items": [
+   [
+    "스테로이드 연고",
+    "pill-bottle"
+   ],
+   [
+    "엘리델 · 프로토픽",
+    "droplet"
+   ],
+   [
+    "약국 가려움 연고",
+    "spray-can"
+   ]
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card27.jpg"
+ },
+ "28": {
+  "kind": "graph",
+  "title": "바르면 빨리 좋아지지만",
+  "stop": "끊음",
+  "lines": [
+   "좋아진 것 같다가",
+   "다시 올라옴"
+  ]
+ },
+ "29": {
+  "kind": "icontext",
+  "icon": "shield",
+  "text": [
+   "염증을 **누르는** 약이지",
+   "장벽을 **막는** 약이 아니다"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card29.jpg"
+ },
+ "30": {
+  "ko": [
+   "스테로이드 연고를 오래 쓰다 끊으면",
+   "**붉어지고 화끈거리는 반동**",
+   "보고의 99.3%가 얼굴·생식기"
+  ]
+ },
+ "31": {
+  "kind": "warning",
+  "tag": "주의",
+  "text": [
+   "약국 가려움 연고에도",
+   "**스테로이드가 섞인 복합제**"
+  ]
+ },
+ "32": {
+  "kind": "warning",
+  "tag": "오래 바르셨다면",
+  "text": [
+   "갑자기 끊지 말고",
+   "**상의해서 천천히 줄이기**"
+  ]
+ },
+ "33": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "brick-wall",
+    "장벽이 열리고"
+   ],
+   [
+    "zap",
+    "신경이 올라오고"
+   ],
+   [
+    "flame",
+    "꽃가루·진드기로 염증"
+   ]
+  ],
+  "foot": "염증이 다시 **장벽을 망가뜨린다**"
+ },
+ "34": {
+  "kind": "checklist",
+  "items": [
+   "새는 장벽",
+   "들어오는 알레르기 물질",
+   "긁는 손"
+  ],
+  "caption": "이 세 군데를 막으세요"
+ },
+ "35": {
+  "kind": "icontext",
+  "icon": "thumbs-up",
+  "text": [
+   "구독 · 좋아요 · **하이프**",
+   "부탁드립니다"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card35.jpg"
+ },
+ "36": {
+  "kind": "punch",
+  "lines": [
+   [
+    "연고를 끊으면 더 심해져도"
+   ],
+   [
+    "치료가",
+    "됩니다"
+   ]
+  ],
+  "box": "됩니다"
+ },
+ "37": {
+  "kind": "icontext",
+  "icon": "leaf",
+  "text": [
+   "장벽 손상을 개선하는 **천연 성분**",
+   "스테로이드·엘리델 없이"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card37.jpg"
+ },
+ "38": {
+  "kind": "icontext",
+  "icon": "badge-check",
+  "text": [
+   "충분히 치료하고도 효과가 없으면",
+   "**치료비 전액 환불**"
+  ],
+  "bg": "deliverables/환절기_가려움/card_bg/card38.jpg"
+ },
+ "39": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "message-circle",
+    "치료 문의 → **고정 댓글**"
+   ],
+   [
+    "users",
+    "인터뷰 · 비포앤애프터 → **설명란**"
+   ]
+  ],
+  "foot": "고맙습니다"
+ }
+}
