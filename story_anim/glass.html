@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: G; src: url("../fonts/GmarketSansBold.otf"); }
+html, body { margin: 0; background: #fff; overflow: hidden; }
+svg { display: block; font-family: G, sans-serif; }
+text { paint-order: stroke; stroke-linejoin: round; }
+</style></head>
+<body>
+<!-- 대본 10 「뜨거운 물을 부은 유리컵」 — C안 화이트보드 손그림. 전체 화면 1080x1920.
+     마커 일러스트(vidIQ)가 붓질처럼 그려지며 등장하고, 말에 맞춰 빨간·파란 펜 선(금, X, 화살표, 강조 원)이 그려짐.
+     글자·도형은 y 250~1330(자막 y1449 위)에. 표지 구간에는 상단 문구(ASS) 자리를 비워 둠. -->
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="topShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="45%" r="80%">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="6"/>
+    </filter>
+    <filter id="bigBlur"><feGaussianBlur stdDeviation="18"/></filter>
+    <image id="im1" href="../data/story/glass/img/1_crack.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="im2" href="../data/story/glass/img/2_cold.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="im3" href="../data/story/glass/img/3_warm.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="im4" href="../data/story/glass/img/4_door.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="im5" href="../data/story/glass/img/5_scarf.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="im6" href="../data/story/glass/img/6_heater.jpg" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
+    <image id="baBg" href="../data/story/glass/img/ba_bg.jpg" width="1080" height="1920"/>
+    <image id="baCard" href="../data/story/glass/img/ba_card.png" width="1080" height="1920"/>
+  </defs>
+  <g id="stage"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg", W = 1080, H = 1920;
+const INK = "#1E1E24", RED = "#E03131", BLUE = "#1C7ED6", YEL = "#F2B705";
+const stage = document.getElementById("stage");
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function el(tag, at, parent = stage) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in at) if (at[k] !== undefined) e.setAttribute(k, at[k]);
+  parent.appendChild(e); return e;
+}
+function g(parent, tr = "", op = 1) { return el("g", { transform: tr, opacity: op }, parent); }
+function txt(p, x, y, s, size, fill, o = {}) {
+  const e = el("text", { x, y, "font-size": size, fill, "text-anchor": o.anchor || "middle", "dominant-baseline": "central",
+    stroke: o.stroke || "#fff", "stroke-width": o.sw ?? Math.round(size * .14), "letter-spacing": o.ls || 0 }, p);
+  e.textContent = s; return e;
+}
+function pop(p, t, t0, x, y, s, size, fill, o = {}) {
+  if (t < t0) return null;
+  const u = seg(t, t0, t0 + .28), sc = lerp(o.from ?? 1.7, 1, outBack(u)), op = clamp(u * 4);
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${o.rot || 0})`, op);
+  txt(gg, 0, 0, s, size, fill, o); return gg;
+}
+const C = () => window.CUES;
+const L = i => C().line[i];
+const Wd = (k, alt) => (C().word[k] ?? C().word[alt] ?? 0);
+const W2 = k => (C().word2[k] ?? C().word[k]);
+
+// 펜으로 그려지는 선: d를 t0~t0+dur 동안 그림
+function pen(p, t, t0, d, col = RED, w = 14, dur = .35, extra = {}) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + dur));
+  el("path", Object.assign({ d, stroke: col, "stroke-width": w, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round",
+    pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 - u, filter: "url(#rough)" }, extra), p);
+}
+// 마커 일러스트: 지그재그 붓질 마스크로 그려지듯 나타남 (줌 없음, 위치 고정 + 살짝 흐름)
+let maskN = 0;
+function ill(id, t, t0, t1, o = {}) {
+  const S = 1.06, ox = (W * S - W) / 2;
+  const u = seg(t, t0, t1);
+  const y = -lerp(o.y0 ?? 0, o.y1 ?? 40, u) + (o.dy || 0);
+  const r = o.noReveal ? 1 : seg(t, t0, t0 + .55);
+  let mask;
+  if (r < 1) {
+    const mid = "rv" + (maskN++), m = el("mask", { id: mid, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H });
+    let d = "M-200 -100";
+    for (let i = 0; i < 9; i++) d += ` L${i % 2 ? -200 : 1280} ${-100 + (i + 1) * 260}`;
+    el("path", { d, stroke: "#fff", "stroke-width": 420, fill: "none", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 - ease(r) }, m);
+    mask = `url(#${mid})`;
+  }
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FBFBF8" });
+  const gg = g(stage, `translate(${-ox + (o.dx || 0)} ${y}) scale(${S})`);
+  if (mask) gg.setAttribute("mask", mask);
+  el("use", { href: "#" + id, filter: o.blur ? "url(#bigBlur)" : undefined }, gg);
+  if (o.dim) el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff", opacity: o.dim });
+  return gg;
+}
+function shakeAt(t, t0, amp = 22, k = 6) {
+  if (t < t0) return [0, 0];
+  const e = amp * Math.exp(-k * (t - t0));
+  return [Math.sin(t * 61) * e, Math.cos(t * 47) * e];
+}
+function flash(t, t0, col = "#fff", d = .14) {
+  if (t >= t0 && t < t0 + d) el("rect", { x: 0, y: 0, width: W, height: H, fill: col, opacity: .6 * (1 - (t - t0) / d) });
+}
+function burst(p, t, t0, x, y, s, col, rot, size = 86) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .28), sc = lerp(1.7, 1, outBack(u));
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${rot})`, clamp(u * 4));
+  let d = ""; const R = size / 86;
+  for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = (i % 2 ? 150 : 200) * R; d += (i ? "L" : "M") + (Math.cos(a) * r * 1.5) + " " + (Math.sin(a) * r * .75); }
+  el("path", { d: d + "Z", fill: col, stroke: INK, "stroke-width": 8, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 0, s, size, "#fff", { sw: 0 });
+}
+// 마커 라벨: 흰 종이 띠 + 검은 테두리
+function pill(p, t, t0, x, y, s, size, col, o = {}) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .3);
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(1.5, 1, outBack(u))}) rotate(${o.rot || 0})`, clamp(u * 4));
+  const w = s.length * size * .95 + 90;
+  el("rect", { x: -w / 2, y: -size * .9, width: w, height: size * 1.8, rx: size * .5, fill: col, stroke: INK, "stroke-width": 6, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 3, s, size, o.fg || "#fff", { sw: 0 });
+}
+// 혈관 돋보기: 원 안에 혈관 관(두께 = width)
+function vessel(p, t, x, y, r, width, col, t0) {
+  if (t < t0) return;
+  const u = outBack(seg(t, t0, t0 + .35));
+  const gg = g(p, `translate(${x} ${y}) scale(${u})`);
+  el("circle", { cx: 0, cy: 0, r, fill: "#FFE8DE", stroke: INK, "stroke-width": 12, filter: "url(#sh)" }, gg);
+  const cp = el("clipPath", { id: "vc" + (maskN++) }, gg); el("circle", { cx: 0, cy: 0, r: r - 6 }, cp);
+  const inner = g(gg); inner.setAttribute("clip-path", `url(#${cp.id})`);
+  const wv = (s) => { let d = ""; for (let i = 0; i <= 20; i++) { const xx = -r + i * r / 10; d += (i ? "L" : "M") + xx + " " + (Math.sin(i * .7) * 18 + s); } return d; };
+  el("path", { d: wv(0), stroke: INK, "stroke-width": width + 16, fill: "none", "stroke-linecap": "round" }, inner);
+  el("path", { d: wv(0), stroke: col, "stroke-width": width, fill: "none", "stroke-linecap": "round" }, inner);
+  el("path", { d: wv(-width * .22), stroke: "#fff", "stroke-width": Math.max(4, width * .12), fill: "none", opacity: .45, "stroke-linecap": "round" }, inner);
+  // 손잡이
+  el("path", { d: `M${r * .72} ${r * .72} L${r * 1.15} ${r * 1.15}`, stroke: INK, "stroke-width": 30, "stroke-linecap": "round" }, gg);
+}
+function finish() {
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#vig)" });
+}
+
+// ── 장면 ──────────────────────────────────────────────
+// 0~1: 언 컵에 뜨거운 물 → 쩍! (표지 + 역설 훅) → 새 컵이었는데?
+function sceneCrack(t) {
+  const tc = Wd("쩍");
+  const [dx, dy] = shakeAt(t, tc, 16, 6);
+  ill("im1", t, 0, L(2), { dx, dy, y0: 90, y1: 130, noReveal: true });
+  if (t < C().cover_end + .05) el("rect", { x: 0, y: 0, width: W, height: 760, fill: "url(#topShade)" });
+  // 금: 빨간 펜 번개선 (컵 위치 ≈ x 430~720, y 1270~1600)
+  pen(stage, t, tc, "M560 1250 L530 1330 L585 1380 L540 1460 L600 1530", RED, 12, .25);
+  pen(stage, t, tc + .08, "M585 1380 L650 1400 L690 1460", RED, 10, .2);
+  burst(stage, t, tc, 300, 1000, "쩍!", RED, -8, 110);
+  flash(t, tc);
+  // 1: 새 컵 — 가격표가 흔들리며 붙음
+  const tn = Wd("새");
+  if (t >= tn) {
+    const u = seg(t, tn, tn + .35), sw = Math.sin((t - tn) * 9) * 14 * Math.exp(-3 * (t - tn));
+    const gg = g(stage, `translate(820 1060) rotate(${sw - 10}) scale(${lerp(1.6, 1, outBack(u))})`, clamp(u * 4));
+    el("path", { d: "M-120 -60 L90 -60 L140 0 L90 60 L-120 60 Z", fill: YEL, stroke: INK, "stroke-width": 8, filter: "url(#sh)" }, gg);
+    el("circle", { cx: 95, cy: 0, r: 12, fill: "#fff", stroke: INK, "stroke-width": 6 }, gg);
+    txt(gg, -20, 4, "NEW", 64, INK, { sw: 0 });
+    pen(stage, t, tn + .1, "M705 1250 C760 1200 780 1140 790 1110", INK, 6, .25);
+  }
+  pill(stage, t, L(1), 540, 330, "산 지 일주일 된 새 컵", 66, BLUE);
+}
+// 2: 범인은 컵이 아니라 온도 — 화이트보드에 직접 그림
+function sceneCulprit(t) {
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FBFBF8" });
+  flash(t, L(2), "#fff", .1);
+  pop(stage, t, L(2), 540, 300, "범인은?", 120, INK, { from: 1.4 });
+  // 컵 그리기
+  const t0 = L(2) + .05;
+  pen(stage, t, t0, "M180 640 L215 1040 L405 1040 L440 640", INK, 12, .4);
+  pen(stage, t, t0 + .3, "M560 880 L590 940 L560 1000", INK, 0, .01);
+  const tx = Wd("아니었습니다.");
+  pen(stage, t, tx, "M140 600 L480 1080", RED, 22, .25);
+  pen(stage, t, tx + .15, "M480 600 L140 1080", RED, 22, .25);
+  // 온도계 두 개: 파란 -10° ↔ 빨간 90°
+  const tt = Wd("너무");
+  const therm = (x, col, lab, t1) => {
+    if (t < t1) return;
+    const u = seg(t, t1, t1 + .35);
+    const gg = g(stage, `translate(${x} 860) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -34, y: -230, width: 68, height: 300, rx: 34, fill: "#fff", stroke: INK, "stroke-width": 10 }, gg);
+    el("circle", { cx: 0, cy: 110, r: 62, fill: col, stroke: INK, "stroke-width": 10 }, gg);
+    const lv = col === BLUE ? 70 : 230;
+    el("rect", { x: -16, y: 70 - lv * ease(seg(t, t1 + .1, t1 + .6)), width: 32, height: lv * ease(seg(t, t1 + .1, t1 + .6)) + 20, rx: 14, fill: col }, gg);
+    txt(gg, 0, 250, lab, 64, col, { sw: 10 });
+  };
+  therm(640, BLUE, "-10°", tt);
+  therm(920, RED, "90°", tt + .25);
+  pen(stage, t, tt + .45, "M690 600 C740 520 840 520 880 590", RED, 12, .3);
+  pen(stage, t, tt + .7, "M855 560 L882 595 L840 605", RED, 12, .15);
+  const to = Wd("온도였죠.");
+  if (t >= to) {
+    pop(stage, t, to, 540, 1240, "온도 차이", 160, RED, { sw: 20 });
+    const u = ease(seg(t, to + .15, to + .5));
+    pen(stage, t, to + .15, "M190 1330 C400 1350 700 1320 890 1340", RED, 14, .35);
+  }
+}
+// 3~4: 얼굴 혈관도 똑같다 — 찬바람에 확 좁아짐
+function sceneCold(t) {
+  ill("im2", t, L(3), L(5), { y0: 0, y1: 40 });
+  pop(stage, t, L(3), 540, 260, "얼굴 혈관도 똑같다", 84, INK, { from: 1.3 });
+  if (t >= L(4)) {
+    const tz = Wd("좁아지고,");
+    const w = lerp(64, 20, ease(seg(t, tz - .1, tz + .35)));
+    vessel(stage, t, 790, 470, 170, w, "#E8590C", L(4));
+    pill(stage, t, tz, 300, 470, "확 좁아짐", 64, BLUE, { rot: -4 });
+    if (t >= tz) { pen(stage, t, tz, "M670 430 L725 470 L670 510", BLUE, 12, .2); pen(stage, t, tz, "M910 430 L855 470 L910 510", BLUE, 12, .2); }
+  }
+}
+// 5: 따뜻한 실내 → 한꺼번에 확 넓어짐
+function sceneWarm(t) {
+  const th = Wd("한꺼번에");
+  const [dx, dy] = shakeAt(t, th, 14, 5);
+  ill("im3", t, L(5), L(6), { dx, dy, y0: 0, y1: 40 });
+  const w = lerp(20, 96, ease(seg(t, th, th + .45)));
+  vessel(stage, t, 790, 400, 170, w, "#E03131", L(5));
+  if (t >= th) {
+    pill(stage, t, th, 290, 330, "한꺼번에", 64, RED, { rot: -4 });
+    pop(stage, t, Wd("넓어지거든요.", "넓어지거든요"), 290, 500, "확!", 140, RED, { sw: 18 });
+    pen(stage, t, th + .1, "M700 300 L650 250 M880 300 L930 250 M700 500 L650 550 M880 500 L930 550", RED, 12, .25);
+  }
+  flash(t, th, "#FFE3E3", .14);
+}
+// 6~7: 하루에도 몇 번씩 → 혈관이 못 돌아옴 → 겨울 홍조의 이유
+function sceneDoor(t) {
+  ill("im4", t, L(6), L(8), { y0: 0, y1: 60 });
+  const tr = Wd("반복되면,");
+  if (t < L(7)) pill(stage, t, L(6), 540, 220, "하루에도 몇 번씩", 64, INK);
+  if (t >= tr) {                 // 문 위 화살표에 펜으로 또 한 바퀴씩
+    for (let k = 0; k < 3; k++) pen(stage, t, tr + k * .25, `M${330 - k * 20} ${880 + k * 30} C 450 ${760 + k * 30} 650 ${760 + k * 30} ${760 + k * 20} ${880 + k * 30}`, k % 2 ? BLUE : RED, 9, .25);
+  }
+  const tm = Wd("못");
+  if (t >= tm) {
+    vessel(stage, t, 780, 1180, 140, 96, "#E03131", tm);
+    pill(stage, t, tm + .1, 330, 1180, "안 돌아옴", 62, RED, { rot: -3 });
+  }
+  if (t >= L(7)) {
+    el("rect", { x: 0, y: 140, width: W, height: 420, fill: "#FBFBF8", opacity: .92 * seg(t, L(7), L(7) + .15) });
+    pop(stage, t, L(7), 540, 300, "겨울만 되면", 96, INK, { from: 1.3 });
+    pop(stage, t, Wd("홍조가") ? W2("홍조가") : L(7) + .3, 540, 450, "홍조가 심해지는 이유", 80, RED, { from: 1.3 });
+  }
+  flash(t, L(7), "#fff", .1);
+}
+// 9: ① 목도리로 볼 덮기 ② 난로 앞에 얼굴 X
+function sceneTips(t) {
+  const ti = Wd("들어와서는");
+  if (t < ti) {
+    ill("im5", t, L(9), ti, { y0: 0, y1: 40 });
+    pill(stage, t, Wd("목도리로"), 540, 280, "① 목도리로 볼 덮기", 70, BLUE);
+    if (t >= Wd("덮고,")) {
+      const u = ease(seg(t, Wd("덮고,"), Wd("덮고,") + .35)), r = 230, c = 2 * Math.PI * r;
+      el("circle", { cx: 540, cy: 930, r, fill: "none", stroke: RED, "stroke-width": 14, "stroke-dasharray": c, "stroke-dashoffset": c * (1 - u), transform: "rotate(-100 540 930)", filter: "url(#rough)" });
+    }
+  } else {
+    const td = Wd("대지");
+    const [dx, dy] = shakeAt(t, td, 10, 6);
+    ill("im6", t, ti, L(10), { dx, dy, y0: 0, y1: 40 });
+    pill(stage, t, ti, 540, 280, "② 난로 앞에 얼굴 대지 않기", 60, RED);
+    pen(stage, t, td, "M220 560 L880 1260", RED, 34, .22);
+    pen(stage, t, td + .12, "M880 560 L220 1260", RED, 34, .22);
+  }
+}
+function scenePhoto() {
+  el("use", { href: "#baBg" });
+  el("use", { href: "#baCard" });
+}
+// 10: 공유 CTA
+function sceneEnd(t) {
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FBFBF8" });
+  const t0 = L(10);
+  for (let i = 0; i < 9; i++) {      // 눈송이를 펜으로
+    const x = 120 + (i * 113) % 860, y = 560 + ((i * 197) % 600), r = 34 + (i % 3) * 10;
+    pen(stage, t, t0 + i * .06, `M${x - r} ${y} L${x + r} ${y} M${x - r * .5} ${y - r * .87} L${x + r * .5} ${y + r * .87} M${x + r * .5} ${y - r * .87} L${x - r * .5} ${y + r * .87}`, "#74C0FC", 8, .3);
+  }
+  pop(stage, t, t0, 540, 300, "겨울마다", 110, INK, { from: 1.3 });
+  pop(stage, t, Wd("빨개지는"), 540, 450, "빨개지는 사람에게", 96, RED, { from: 1.3 });
+  if (t >= Wd("보내")) {
+    const u = seg(t, Wd("보내"), Wd("보내") + .3);
+    const gg = g(stage, `translate(540 1000) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -300, y: -78, width: 600, height: 156, rx: 78, fill: YEL, stroke: INK, "stroke-width": 8, filter: "url(#sh)" }, gg);
+    txt(gg, -20, 4, "보내 주세요", 70, INK, { sw: 0 });
+    el("path", { d: "M175 -30 l40 30 l-40 30 M120 0 h92", stroke: INK, "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  }
+}
+
+function render(t) {
+  stage.innerHTML = ""; maskN = 0;
+  const ph = C().photo;
+  if (t >= ph[0] && t < ph[1]) { scenePhoto(); return; }
+  if (t < L(2)) sceneCrack(t);
+  else if (t < L(3)) sceneCulprit(t);
+  else if (t < L(5)) sceneCold(t);
+  else if (t < L(6)) sceneWarm(t);
+  else if (t < ph[0]) sceneDoor(t);
+  else if (t < L(10)) sceneTips(t);
+  else sceneEnd(t);
+  finish();
+}
+window.render = render;
+</script>
+</body></html>
