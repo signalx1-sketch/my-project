@@ -328,14 +328,6 @@
   ]
  },
  "32": {
-  "kind": "warning",
-  "tag": "오래 바르셨다면",
-  "text": [
-   "갑자기 끊지 말고",
-   "**상의해서 천천히 줄이기**"
-  ]
- },
- "33": {
   "kind": "iconlist",
   "rows": [
    [
@@ -351,9 +343,10 @@
     "꽃가루·진드기로 염증"
    ]
   ],
-  "foot": "염증이 다시 **장벽을 망가뜨린다**"
+  "foot": "염증이 다시 **장벽을 망가뜨린다**",
+  "bg": "deliverables/환절기_가려움/card_bg/card32.jpg"
  },
- "34": {
+ "33": {
   "kind": "checklist",
   "items": [
    "새는 장벽",
@@ -362,16 +355,16 @@
   ],
   "caption": "이 세 군데를 막으세요"
  },
- "35": {
+ "34": {
   "kind": "icontext",
   "icon": "thumbs-up",
   "text": [
    "구독 · 좋아요 · **하이프**",
    "부탁드립니다"
   ],
-  "bg": "deliverables/환절기_가려움/card_bg/card35.jpg"
+  "bg": "deliverables/환절기_가려움/card_bg/card34.jpg"
  },
- "36": {
+ "35": {
   "kind": "punch",
   "lines": [
    [
@@ -384,25 +377,25 @@
   ],
   "box": "됩니다"
  },
- "37": {
+ "36": {
   "kind": "icontext",
   "icon": "leaf",
   "text": [
    "장벽 손상을 개선하는 **천연 성분**",
    "스테로이드·엘리델 없이"
   ],
-  "bg": "deliverables/환절기_가려움/card_bg/card37.jpg"
+  "bg": "deliverables/환절기_가려움/card_bg/card36.jpg"
  },
- "38": {
+ "37": {
   "kind": "icontext",
   "icon": "badge-check",
   "text": [
    "충분히 치료하고도 효과가 없으면",
    "**치료비 전액 환불**"
   ],
-  "bg": "deliverables/환절기_가려움/card_bg/card38.jpg"
+  "bg": "deliverables/환절기_가려움/card_bg/card37.jpg"
  },
- "39": {
+ "38": {
   "kind": "iconlist",
   "rows": [
    [

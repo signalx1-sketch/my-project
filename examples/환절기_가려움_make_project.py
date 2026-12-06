@@ -68,7 +68,6 @@ C = [
                                            "TCS withdrawal was reported mostly on the face and genital area (99.3%)"],
                                    "ko": ["스테로이드 연고를 오래 쓰다 끊으면", "**붉어지고 화끈거리는 반동**", "보고의 99.3%가 얼굴·생식기"]}, None),
     ("스테로이드가 섞인 복합제", "복합제가", {"kind": "warning", "tag": "주의", "text": ["약국 가려움 연고에도", "**스테로이드가 섞인 복합제**"]}, None),
-    ("갑자기 끊지 마시고", "상의해서", {"kind": "warning", "tag": "오래 바르셨다면", "text": ["갑자기 끊지 말고", "**상의해서 천천히 줄이기**"]}, None),
     # 정리
     ("장벽이 열리면서 시작돼요", "장벽이", {"kind": "iconlist", "rows": [["brick-wall", "장벽이 열리고"], ["zap", "신경이 올라오고"], ["flame", "꽃가루·진드기로 염증"]], "foot": "염증이 다시 **장벽을 망가뜨린다**"}, None),
     ("고리를 끊으려면 새는 장벽", "고리를", {"kind": "checklist", "items": ["새는 장벽", "들어오는 알레르기 물질", "긁는 손"], "caption": "이 세 군데를 막으세요"}, None),
@@ -110,10 +109,10 @@ BROLL = [
     ("병원을 몇 군데씩 거치고도", None, "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4"),
     ("올해 환절기는 가렵지 않게", None, "영상_깨끗한피부_연고_서랍에_넣고_웃는_여성.mp4"),
 ]
-# 하이라이트(콜드 오픈): 원장님 실제 촬영 프레임(입 다문 컷)을 하이라이트 내내 깔고 질문 문구를 얹는다
+# 하이라이트(콜드 오픈): 연고 바르는 자료 영상 위에 질문 문구 (v2: 원장님 사진은 빼기로, 2026-12-06 사용자)
 HOOK_ANCHOR = "이 약들은 염증을 눌러 주는 약이지"
 BROLL_HOOK = [
-    {"hook": 0, "offset": 0.0, "len": 5.0, "asset": "원장님/원장님_인트로_사진.mp4", "mode": "full", "keep": True},
+    {"hook": 0, "offset": 0.0, "len": 5.0, "asset": "영상_연고_들고_볼_만지는_걱정_여성.mp4", "mode": "full", "keep": True},
 ]
 
 FIX = {
@@ -124,7 +123,8 @@ FIX = {
     "눈과 목처럼": "눈가, 목처럼", "관역이": "과녁이", "보고 돼": "보고돼", "짚어드릴게요": "짚어 드릴게요",
     "쌓여있고": "쌓여 있고", "맞춰주시고요": "맞춰 주시고요", "헹궈주세요": "헹궈 주세요", "씻어내기만": "씻어 내기만",
     "대주세요": "대 주세요", "눌러주는": "눌러 주는", "막아주는": "막아 주는", "들어있는지": "들어 있는지",
-    "처방해준": "처방해 준", "모아본": "모아 본", "땀나고": "땀 나고", "가려운데 연고만": "가려운 데 연고만",
+    "처방해준": "처방해 준", "이미 정리하겠습니다": "정리하겠습니다",  # v2: 지운 문장의 첫 낱말이 자막에 남음
+    "모아본": "모아 본", "땀나고": "땀 나고", "가려운데 연고만": "가려운 데 연고만",
 }
 
 # 배경 장면이 없는 문장·펀치·아이콘 카드는 시각이 가장 가까운 자료 영상에서 한 장 뽑아 깐다 (CLAUDE.md: 카드 절반쯤 배경)
@@ -217,11 +217,15 @@ def main(work, pptx):
     make_pptx(pptx)
     broll_at = [(find(sents, words, a, None)[0], f) for a, _, f in BROLL]
     cards, slide_at = {}, {}
+    prev_bg = None
     for no, (anchor, key, spec, bg) in enumerate(C, 1):
         sent, off = find(sents, words, anchor, key)
         spec = {k: v for k, v in spec.items() if k != "paper"}
         if not bg and spec.get("kind") in AUTO_BG_KINDS and no % 3:  # 세 장에 한 장은 까만 바탕으로 둔다
             bg = min(broll_at, key=lambda b: abs(b[0] - sent))[1]
+            if bg == prev_bg:  # 바로 앞 카드와 같은 장면이면 까만 바탕 (v2: 카드 하나를 빼서 번호가 밀림)
+                bg = None
+        prev_bg = bg
         img = f"{EP}card_bg/card{no}.jpg"
         if bg:
             grab_bg(bg, img)
@@ -232,7 +236,7 @@ def main(work, pptx):
     part = [find(sents, words, a, None)[0] for a in ("고리의 시작은 장벽", "딱 세 군데를 막는", "결국 약을 찾게", "장벽이 열리면서 시작돼요")]
     plan = {
         "title": "환절기 가려움증·알레르기 피부염", "hooks": [{"from": hook, "to": hook}],
-        "keywords": [], "skip": [], "cut": [],
+        "keywords": [], "skip": [], "cut": [[306.1, 312.15]],  # v2: '이미 오래 바르셨다면 … 줄이셔야 합니다' 문장 삭제 (원본 초)
         "chapters": [{"from": 0, "label": "환절기 가려움증"}, {"from": part[0], "label": "가려움의 고리"},
                      {"from": part[1], "label": "세 군데 막기"}, {"from": part[2], "label": "약이 잠깐만 듣는 이유"},
                      {"from": part[3], "label": "정리"}],
