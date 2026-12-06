@@ -32,6 +32,27 @@ CROP = (.456, .526)                # 앞 사진 끝, 뒤 사진 시작 (가운�
 CROP_Y = (0, 1)                    # 코~입술 (4:3으로 잘림)
 
 
+HOOK_MAX_W = 1010     # 표지 문구를 화면 폭에 가깝게 키움 (2026-12-06 피드백: "폰트가 작다, 채널 레퍼런스처럼 키워")
+HOOK_MAX_SCALE = 1.35
+HOOK_CY = 400         # 두 줄 가운데 높이
+
+
+def enlarge_hook(ass: str) -> str:
+    """표지 상단 문구(Hook)를 긴 줄이 HOOK_MAX_W에 닿도록 키움 — 팝인 크기·줄 간격도 같은 비율로."""
+    from shorts_editor.styles import text_width
+    k = min(HOOK_MAX_SCALE, HOOK_MAX_W / max(text_width("GmarketSansBold", 116, l) for l in HOOK.split("\n")))
+    rows = [m for m in re.finditer(r"^Dialogue: [^\n]*,Hook,[^\n]*$", ass, flags=re.M)]
+    ys = [int(re.search(r"\\pos\(540,(\d+)\)", m[0])[1]) for m in rows]
+    gap = (ys[-1] - ys[0]) * k if len(ys) > 1 else 0
+    for i, m in enumerate(rows):
+        line = m[0]
+        y = round(HOOK_CY - gap / 2 + (gap / (len(ys) - 1) * i if len(ys) > 1 else 0))
+        line = re.sub(r"\\pos\(540,\d+\)", lambda q: f"\\pos(540,{y})", line)
+        line = re.sub(r"\\fsc([xy])(\d+)", lambda q: f"\\fsc{q[1]}{round(int(q[2]) * k)}", line)
+        ass = ass.replace(m[0], line)
+    return ass
+
+
 def W2(cues, k):
     return cues["word2"].get(k, cues["word"][k])
 
@@ -159,6 +180,7 @@ def main():
                     related_text="", style=opts.text_style(), pop_in=True)
     # 상단 문구는 표지 구간에만
     ass = re.sub(r"^(Dialogue: \d+,[^,]+,)[^,]+(,Hook,)", lambda m: m[1] + _ts(cover) + m[2], ass, flags=re.M)
+    ass = enlarge_hook(ass)
     ass_path = WORK / "subs.ass"
     ass_path.write_text(ass, encoding="utf-8")
     # 효과음: 행동마다 pop(라벨·펜 표시), 그림이 바뀔 때 whoosh, 불길·피지 터질 때 pop, 사진 ding
