@@ -200,6 +200,14 @@ function coverInset(t) {
   el("use", { href: "#im3", transform: `translate(${cx - fx * sc} ${cy - fy * sc}) scale(${sc})` }, im);
   el("circle", { cx, cy, r, fill: "none", stroke: "#FBC600", "stroke-width": 12 }, gg);
 }
+// 표지 문구 가독성: 위쪽을 짙은 남색으로 덮어 노란 글자가 밝은 하늘·단풍과 섞이지 않게 (2026-12-06 피드백)
+function coverShade() {
+  if (!document.getElementById("cvShade")) {
+    const lg = el("linearGradient", { id: "cvShade", x1: 0, y1: 0, x2: 0, y2: 1 }, document.querySelector("defs"));
+    for (const [o, a] of [[0, .9], [.45, .82], [.75, .45], [1, 0]]) el("stop", { offset: o, "stop-color": "#0B1024", "stop-opacity": a }, lg);
+  }
+  el("rect", { x: 0, y: 0, width: W, height: 1000, fill: "url(#cvShade)" });
+}
 // 바 표시(正자처럼): n개 세로줄, struck개는 빨간 줄로 지움
 function tally(p, t, t0, x, y, n, step = .16, col = "#fff") {
   for (let i = 0; i < n; i++) pen(p, t, t0 + i * step, `M${x + i * 52} ${y} L${x + i * 52 + 10} ${y + 140}`, col, 18, .14);
@@ -210,7 +218,7 @@ function sceneFall(t) {
   const [dx, dy] = shakeAt(t, tk, 16, 6);
   ill("im1", t, 0, L(2), { dx, dy, y0: FALL_Y0, y1: FALL_Y0 + 70 });
   if (t < C().cover_end + .05) {
-    el("rect", { x: 0, y: 0, width: W, height: 700, fill: "url(#topShade)" });
+    coverShade();
     coverInset(t);
   } else pill(stage, t, L(0) + .01, 330, 300, "보조 바퀴 3년", 62, "rgba(20,10,5,.82)", { rot: -4 });
   if (t >= tk) { burst(stage, t, tk, 330, 1220, "꽈당!", "#E8590C", -6, 100); flash(t, tk); }
