@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: G; src: url("../fonts/GmarketSansBold.otf"); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+svg { display: block; font-family: G, sans-serif; }
+text { paint-order: stroke; stroke-linejoin: round; }
+</style></head>
+<body>
+<!-- 대본 35 「물에 불은 손가락」 마스크팩 — 채널 톤(영화풍 일러스트) + 펜 연출. 전체 화면 1080x1920. bike.html을 복사해 만듦.
+     글자·도형은 y 250~1330(자막 y1449 위)에. 표지 구간에는 상단 문구(ASS) 자리(~y560까지)를 비워 둠.
+     장면마다 조명색: 김 서린 욕조(호박색) → 얼굴(남색) → 밤 침대(푸른 밤+스탠드) → 피부 맨 바깥층 단면 → 거울 앞 팩 떼기(푸른 타일) → 서랍 정리(오후) → 창가(햇살). -->
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="45%" r="78%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/>
+    </radialGradient>
+    <linearGradient id="topShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d1d22"/><stop offset=".35" stop-color="#55555f"/><stop offset=".6" stop-color="#3a3a42"/><stop offset="1" stop-color="#141418"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+    </filter>
+    <image id="im1" href="../data/story/maskpack/img/1_bath.jpg" width="1080" height="1920"/>
+    <image id="im2" href="../data/story/maskpack/img/2_nightmask.jpg" width="1080" height="1920"/>
+    <image id="im3" href="../data/story/maskpack/img/3_face.jpg" width="1080" height="1920"/>
+    <image id="im4" href="../data/story/maskpack/img/4_peel.jpg" width="1080" height="1920"/>
+    <image id="im5" href="../data/story/maskpack/img/5_drawer.jpg" width="1080" height="1920"/>
+    <image id="im6" href="../data/story/maskpack/img/6_window.jpg" width="1080" height="1920"/>
+    <image id="baBg" href="../data/story/maskpack/img/ba_bg.jpg" width="1080" height="1920"/>
+    <image id="baCard" href="../data/story/maskpack/img/ba_card.png" width="1080" height="1920"/>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+    <filter id="bigBlur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <g id="stage"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg", W = 1080, H = 1920;
+const stage = document.getElementById("stage");
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeIn = x => { x = clamp(x); return x * x * x; };
+const outBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function el(tag, at, parent = stage) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in at) if (at[k] !== undefined) e.setAttribute(k, at[k]);
+  parent.appendChild(e); return e;
+}
+function g(parent, tr = "", op = 1) { return el("g", { transform: tr, opacity: op }, parent); }
+function txt(p, x, y, s, size, fill, o = {}) {
+  const e = el("text", { x, y, "font-size": size, fill, "text-anchor": o.anchor || "middle", "dominant-baseline": "central",
+    stroke: o.stroke || "rgba(0,0,0,.55)", "stroke-width": o.sw ?? Math.round(size * .09), "letter-spacing": o.ls || 0 }, p);
+  e.textContent = s; return e;
+}
+// 글자 팝인: 크게 → 제자리 (한 번만)
+function pop(p, t, t0, x, y, s, size, fill, o = {}) {
+  if (t < t0) return null;
+  const u = seg(t, t0, t0 + .28), sc = lerp(o.from ?? 1.8, 1, outBack(u)), op = clamp(u * 4);
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${o.rot || 0})`, op * (o.op ?? 1));
+  txt(gg, 0, 0, s, size, fill, o); return gg;
+}
+const C = () => window.CUES;
+const L = i => C().line[i];
+const Wd = (k, alt) => (C().word[k] ?? C().word[alt] ?? 0);
+const W2 = k => (C().word2[k] ?? C().word[k]);
+
+function bg(top, bot, glowCol, gy = 900, glowOp = .5) {
+  const id = "bgG" + top.replace("#", "") + bot.replace("#", "");
+  if (!document.getElementById(id)) {
+    const d = document.querySelector("defs");
+    const lg = el("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": top }, lg); el("stop", { offset: 1, "stop-color": bot }, lg);
+  }
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: `url(#${id})` });
+  if (glowCol) {
+    const gl = g(stage, "", glowOp);
+    el("ellipse", { cx: 540, cy: gy, rx: 640, ry: 560, fill: glowCol, filter: "url(#blur)", opacity: .55 }, gl);
+    el("ellipse", { cx: 540, cy: gy, rx: 760, ry: 700, fill: "url(#glow)" }, gl);
+  }
+}
+function finish() {
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#vig)" });
+  el("rect", { x: 0, y: 0, width: W, height: H, filter: "url(#grain)" });
+}
+
+// 일러스트: 화면보다 살짝 크게(고정) 깔고 천천히 위아래로 흐름 (줌 없음), 흔들림은 dx/dy
+function ill(id, t, t0, t1, o = {}) {
+  const u = seg(t, t0, t1), S = 1.08, ox = (W * S - W) / 2;
+  const y = -lerp(o.y0 ?? 0, o.y1 ?? (H * S - H), u) + (o.dy || 0);
+  const gg = g(stage, `translate(${-ox + (o.dx || 0)} ${y}) scale(${S})`, o.op ?? 1);
+  el("use", { href: "#" + id, filter: o.blur ? "url(#bigBlur)" : undefined }, gg);
+  if (o.dim) el("rect", { x: 0, y: 0, width: W, height: H, fill: "#000", opacity: o.dim });
+}
+function shakeAt(t, t0, amp = 22, k = 6) {
+  if (t < t0) return [0, 0];
+  const e = amp * Math.exp(-k * (t - t0));
+  return [Math.sin(t * 61) * e, Math.cos(t * 47) * e];
+}
+function flash(t, t0, col = "#fff", d = .14) {
+  if (t >= t0 && t < t0 + d) el("rect", { x: 0, y: 0, width: W, height: H, fill: col, opacity: .55 * (1 - (t - t0) / d) });
+}
+// 「퉤!」 같은 터지는 말풍선
+function burst(p, t, t0, x, y, s, col, rot, size = 86) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .28), sc = lerp(1.7, 1, outBack(u));
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${rot})`, clamp(u * 4));
+  let d = "";
+  const R = size / 86;
+  for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = (i % 2 ? 150 : 200) * R; d += (i ? "L" : "M") + (Math.cos(a) * r * 1.5) + " " + (Math.sin(a) * r * .75); }
+  el("path", { d: d + "Z", fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 0, s, size, "#fff", { sw: 10 });
+}
+// 둥근 라벨(알약 모양)
+function pill(p, t, t0, x, y, s, size, col, o = {}) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .3);
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(1.5, 1, outBack(u))}) rotate(${o.rot || 0})`, clamp(u * 4));
+  const w = s.length * size * .95 + 90;
+  el("rect", { x: -w / 2, y: -size * .9, width: w, height: size * 1.8, rx: size * .9, fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 3, s, size, o.fg || "#fff", { sw: 0 });
+}
+
+// ── 펜 연출 (유리컵 편에서 가져옴) ─────────────────────
+const RED = "#FF3B30", YEL = "#FBC600";
+function pen(p, t, t0, d, col = RED, w = 14, dur = .35) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + dur));
+  el("path", { d, stroke: col, "stroke-width": w, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round",
+    pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 - u, filter: "url(#rough)" }, p);
+}
+function circleAt(p, t, t0, cx, cy, r, col = RED, w = 16) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + .4)), c = 2 * Math.PI * r;
+  el("circle", { cx, cy, r, fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": c, "stroke-dashoffset": c * (1 - u),
+    transform: `rotate(-100 ${cx} ${cy})`, filter: "url(#rough)" }, p);
+}
+// 피지샘 돋보기: 피부 단면에서 기름방울이 올라옴 (rate가 클수록 많이·빨리)
+function gland(p, t, t0, x, y, r, rate) {
+  if (t < t0) return;
+  const u = outBack(seg(t, t0, t0 + .35));
+  const gg = g(p, `translate(${x} ${y}) scale(${u})`);
+  el("circle", { cx: 0, cy: 0, r, fill: "#FFE0CF", stroke: "#fff", "stroke-width": 12, filter: "url(#sh)" }, gg);
+  const cp = el("clipPath", { id: "gc" }, gg); el("circle", { cx: 0, cy: 0, r: r - 6 }, cp);
+  const inner = g(gg); inner.setAttribute("clip-path", "url(#gc)");
+  el("rect", { x: -r, y: -r, width: 2 * r, height: r * .55, fill: "#F6C9AE" }, inner);          // 피부 표면 위(공기)
+  el("rect", { x: -r, y: -r * .45, width: 2 * r, height: 18, fill: "#E9A58A" }, inner);          // 표면
+  el("path", { d: `M-18 ${-r * .45} L-14 ${r * .2} L14 ${r * .2} L18 ${-r * .45}`, fill: "#F2B79A", stroke: "#B76E57", "stroke-width": 5 }, inner); // 모공
+  el("ellipse", { cx: 0, cy: r * .42, rx: 70 + 12 * rate, ry: 46 + 8 * rate, fill: "#F7D35B", stroke: "#B8860B", "stroke-width": 6 }, inner); // 피지샘
+  const n = Math.round(3 + rate * 9);
+  for (let i = 0; i < n; i++) {
+    const ph = (t * (.6 + rate * .9) + i / n) % 1, yy = lerp(r * .3, -r * .85, ph), xx = Math.sin(i * 2.3 + ph * 4) * (ph > .5 ? 60 * (ph - .5) * 2 : 6);
+    el("ellipse", { cx: xx, cy: yy, rx: 10 + rate * 4, ry: 13 + rate * 5, fill: "#F5C518", stroke: "#B8860B", "stroke-width": 3, opacity: ph > .85 ? (1 - ph) / .15 : 1 }, inner);
+  }
+}
+// 피부 장벽: 벽돌 층. thin=0(두꺼움)~1(얇음)
+function barrier(p, t, t0, y, thin) {
+  if (t < t0) return;
+  const gg = g(p, `translate(0 ${y})`, clamp(seg(t, t0, t0 + .3) * 3));
+  el("rect", { x: 90, y: -10, width: 900, height: 300, rx: 30, fill: "rgba(10,5,5,.72)", filter: "url(#sh)" }, gg);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+    const op = clamp(r + 1 - thin * 3);          // 위층부터 사라짐
+    const x = 110 + c * 128 + (r % 2 ? 64 : 0), yy = 20 + r * 62;
+    if (x + 120 > 985 || op <= .02) continue;
+    el("rect", { x, y: yy, width: 120, height: 54, rx: 10, fill: mix("#F2C6A8", "#E0312B", thin * .7), stroke: "#7A3B2E", "stroke-width": 4, opacity: op }, gg);
+  }
+}
+function mix(a, b, x) {
+  const h = s => s.startsWith("rgb") ? s.match(/\d+/g).slice(0, 3).map(Number) : [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const A = h(a), B = h(b); return "rgb(" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(x)))).join(",") + ")";
+}
+
+// ── 장면 ──
+const INSET_SC = .5, INSET_FX = 540, INSET_FY = 960;
+const INSET = { cx: 180, cy: 840, r: 145 }, BATH_Y0 = 0;
+// 표지: 피부 얘기임이 바로 보이게 — 팩 하다 빨개진 얼굴을 둥근 컷으로
+function coverInset(t) {
+  const { cx, cy, r } = INSET;
+  const u = outBack(seg(t, .15, .45));
+  const gg = g(stage, `translate(${cx} ${cy}) scale(${u}) translate(${-cx} ${-cy})`);
+  el("circle", { cx, cy: cy + 10, r: r + 10, fill: "#000", opacity: .35, filter: "url(#blur)" }, gg);
+  const cp = el("clipPath", { id: "cv" }, gg); el("circle", { cx, cy, r }, cp);
+  const im = g(gg); im.setAttribute("clip-path", "url(#cv)");
+  const sc = INSET_SC, fx = INSET_FX, fy = INSET_FY;
+  el("use", { href: "#im3", transform: `translate(${cx - fx * sc} ${cy - fy * sc}) scale(${sc})` }, im);
+  el("circle", { cx, cy, r, fill: "none", stroke: "#FBC600", "stroke-width": 12 }, gg);
+}
+// 표지 문구 가독성: 위쪽을 짙은 남색으로 덮어 노란 글자가 밝은 하늘·단풍과 섞이지 않게 (2026-12-06 피드백)
+function coverShade() {
+  if (!document.getElementById("cvShade")) {
+    const lg = el("linearGradient", { id: "cvShade", x1: 0, y1: 0, x2: 0, y2: 1 }, document.querySelector("defs"));
+    for (const [o, a] of [[0, .9], [.45, .82], [.75, .45], [1, 0]]) el("stop", { offset: o, "stop-color": "#0B1024", "stop-opacity": a }, lg);
+  }
+  el("rect", { x: 0, y: 0, width: W, height: 1000, fill: "url(#cvShade)" });
+}
+// 피부 맨 바깥층 단면: 벽돌 층이 물에 불어 커지고(창백·틈), 작은 자극(빨간 화살표)에 빨개짐
+function layer(p, t, t0, y) {
+  if (t < t0) return;
+  const tw = Wd("퉁퉁"), ta = Wd("작은");
+  const sw = ease(seg(t, tw, tw + .6));
+  const gg = g(p, `translate(0 ${y})`, clamp(seg(t, t0, t0 + .3) * 3));
+  el("rect", { x: 70, y: -40, width: 940, height: 470, rx: 34, fill: "rgba(8,10,20,.78)", filter: "url(#sh)" }, gg);
+  txt(gg, 540, 395, "피부 맨 바깥층", 44, "#CFD8E6", { sw: 0 });
+  const hit = t >= ta ? clamp(seg(t, ta + .25, ta + .55)) : 0;
+  let yy = 0;
+  for (let r = 0; r < 4; r++) {
+    const k = sw * (1 - r * .28);                       // 위층일수록 많이 불음
+    const h = 54 * (1 + .55 * k), wob = Math.sin(t * 5 + r) * 3 * k;
+    for (let c = -1; c < 8; c++) {
+      const bw = 118 * (1 + .12 * k), x = 100 + c * 130 + (r % 2 ? 65 : 0) + wob;
+      if (x < 90 || x + bw > 995) continue;
+      let col = mix("#F2C6A8", "#EAF1F6", k * .85);
+      if (r < 2) col = mix(col, "#E0312B", hit * (r ? .45 : .75));
+      el("rect", { x, y: yy, width: bw, height: h, rx: 12 + 10 * k, fill: col, stroke: mix("#7A3B2E", "#7FA2BD", k), "stroke-width": 4 }, gg);
+    }
+    yy += h + 8 + 10 * k;
+  }
+  // 물방울 (불었을 때)
+  if (sw > .2) for (let i = 0; i < 7; i++) {
+    const ph = (t * .7 + i / 7) % 1;
+    el("ellipse", { cx: 150 + i * 120, cy: lerp(-20, 120, ph), rx: 11, ry: 15, fill: "#7CC4F2", opacity: sw * (1 - ph) }, gg);
+  }
+  // 작은 자극: 빨간 화살표 3개가 위에서 꽂힘
+  if (t >= ta) for (let i = 0; i < 3; i++) {
+    const t1 = ta + i * .1, u = ease(seg(t, t1, t1 + .25)), x = 280 + i * 260;
+    if (t < t1) continue;
+    const ay = lerp(-260, -30, u);
+    el("path", { d: `M${x} ${ay - 90} L${x} ${ay}`, stroke: RED, "stroke-width": 14, "stroke-linecap": "round" }, gg);
+    el("path", { d: `M${x - 26} ${ay - 30} L${x} ${ay + 8} L${x + 26} ${ay - 30}`, stroke: RED, "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  }
+}
+// 0: 목욕 한 시간 — 손가락이 쭈글쭈글 (표지 + 역설 훅)
+function sceneBath(t) {
+  const tk = Wd("쭈글쭈글해져");
+  const [dx, dy] = shakeAt(t, tk, 14, 6);
+  ill("im1", t, 0, L(2), { dx, dy, y0: BATH_Y0, y1: BATH_Y0 + 70 });
+  if (t < C().cover_end + .05) {
+    coverShade();
+    coverInset(t);
+  } else pill(stage, t, L(0) + .01, 320, 300, "목욕 1시간", 66, "rgba(20,10,5,.82)", { rot: -4 });
+  if (t >= tk) { burst(stage, t, tk, 540, 1250, "쭈글쭈글!", "#E8590C", -5, 92); flash(t, tk); }
+}
+// 1: 물에 오래 닿으면 오히려 약해진다
+function sceneWeak(t) {
+  ill("im1", t, 0, L(2), { y0: BATH_Y0, y1: BATH_Y0 + 70, dim: .45 });
+  pop(stage, t, L(1), 540, 330, "물에 오래 닿으면", 96, "#FFFFFF", { sw: 13 });
+  const tb = Wd("약해지거든요.");
+  pop(stage, t, tb, 540, 500, "오히려 약해짐", 104, YEL, { sw: 14 });
+  pen(stage, t, tb + .15, "M190 600 C420 630 660 620 890 605", RED, 14, .3);
+}
+// 2: 마스크팩도 비슷하다
+function sceneSame(t) {
+  ill("im3", t, L(2), L(3), { y0: 0, y1: 40 });
+  el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" });
+  pop(stage, t, L(2), 540, 260, "마스크팩도", 120, "#FFFFFF", { sw: 14 });
+  pop(stage, t, Wd("비슷합니다."), 540, 420, "비슷합니다", 120, YEL, { sw: 14 });
+  flash(t, L(2), "#fff", .1);
+}
+// 3: 매일 밤 촉촉하게 — 좋을 것 같지만
+function sceneNight(t) {
+  ill("im2", t, L(3), L(4), { y0: 0, y1: 70 });
+  el("rect", { x: 0, y: 0, width: W, height: 700, fill: "url(#topShade)" });
+  pill(stage, t, L(3), 540, 230, "매일 밤 마스크팩", 70, "#3B5BA9", { rot: -3 });
+  const tg = Wd("좋을");
+  if (t >= tg) {
+    const u = seg(t, tg, tg + .3);
+    const gg = g(stage, `translate(540 1240) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -320, y: -72, width: 640, height: 144, rx: 72, fill: "#fff", filter: "url(#sh)" }, gg);
+    txt(gg, 0, 3, "좋을 것 같지만…", 60, "#103B33", { sw: 0 });
+  }
+  flash(t, L(3), "#cfe3ff", .1);
+}
+// 4: 맨 바깥층이 퉁퉁 불어서 작은 자극에도 약해짐 — 단면
+function sceneLayer(t) {
+  ill("im3", t, L(4), L(5), { y0: 40, y1: 80, dim: .55 });
+  el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" });
+  pop(stage, t, L(4), 540, 270, "맨 바깥층이", 100, "#FFFFFF", { sw: 13 });
+  pop(stage, t, Wd("퉁퉁"), 540, 420, "퉁퉁 불어서", 116, "#7CC4F2", { sw: 15 });
+  layer(stage, t, L(4), 690);
+  const tw = Wd("약해지죠.");
+  if (t >= tw) burst(stage, t, tw, 540, 1230, "약해짐", "#C2410C", -3, 80);
+}
+// 5: 팩을 매일 하는데도 더 따갑고 붉어짐
+function scenePeel(t) {
+  const tr = Wd("붉어집니다.");
+  const [dx, dy] = shakeAt(t, tr, 9, 6);
+  ill("im4", t, L(5), L(6), { dx, dy, y0: 0, y1: 60 });
+  el("rect", { x: 0, y: 0, width: W, height: 600, fill: "url(#topShade)" });
+  pop(stage, t, L(5), 540, 270, "매일 하는데도", 104, "#FFFFFF", { sw: 14 });
+  pill(stage, t, Wd("따갑고"), 300, 450, "따가움", 76, "#C2410C", { rot: -4 });
+  pill(stage, t, tr, 770, 450, "붉어짐", 76, RED, { rot: 4 });
+  circleAt(stage, t, tr + .05, FACE.l[0], FACE.l[1], 95);
+  circleAt(stage, t, tr + .15, FACE.r[0], FACE.r[1], 95);
+  flash(t, tr, "#ffb3a8", .14);
+}
+const FACE = { l: [505, 930], r: [828, 930] };
+// 6: 예민해졌다면 마스크팩부터 쉬기
+function sceneDrawer(t) {
+  ill("im5", t, L(6), L(7), { y0: 0, y1: 60 });
+  el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" });
+  pop(stage, t, L(6), 540, 260, "예민해졌다면", 100, "#FFFFFF", { sw: 13 });
+  pop(stage, t, Wd("마스크팩부터"), 540, 410, "마스크팩부터", 116, YEL, { sw: 15 });
+  const tz = Wd("쉬어");
+  if (t >= tz) {
+    const u = seg(t, tz, tz + .3);
+    const gg = g(stage, `translate(540 1230) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -250, y: -72, width: 500, height: 144, rx: 72, fill: "#fff", filter: "url(#sh)" }, gg);
+    el("circle", { cx: -175, cy: 0, r: 42, fill: "#12B886" }, gg);
+    el("path", { d: "M-195 0 l15 17 l30 -34", stroke: "#fff", "stroke-width": 12, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+    txt(gg, 40, 3, "쉬어 보기", 60, "#103B33", { sw: 0 });
+  }
+  flash(t, L(6), "#fff", .1);
+}
+// 7 앞부분: 가만히 둘 때 단단해짐 (사진이 곧 덮음)
+function sceneCalm(t) {
+  ill("im6", t, L(7), C().photo[0] + .1, { y0: 0, y1: 50 });
+  el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" });
+  pop(stage, t, L(7), 540, 290, "가만히 둘 때", 104, YEL, { sw: 14 });
+}
+function scenePhoto() {
+  el("use", { href: "#baBg" });
+  el("use", { href: "#baCard" });
+}
+// 8: 공유 CTA
+function sceneEnd(t) {
+  ill("im6", t, L(8), C().total, { y0: 30, y1: 70 });
+  el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" });
+  pop(stage, t, L(8), 540, 280, "마스크팩 매일", 104, "#FFFFFF", { from: 1.3 });
+  pop(stage, t, W2("붙이는") ?? L(8) + .5, 540, 430, "붙이는 분께", 108, YEL, { from: 1.3 });
+  if (t >= Wd("보내")) {
+    const u = seg(t, Wd("보내"), Wd("보내") + .3);
+    const gg = g(stage, `translate(540 1180) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -300, y: -78, width: 600, height: 156, rx: 78, fill: YEL, filter: "url(#sh)" }, gg);
+    txt(gg, -20, 4, "보내 주세요", 70, "#1A1714", { sw: 0 });
+    el("path", { d: "M175 -30 l40 30 l-40 30 M120 0 h92", stroke: "#1A1714", "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  }
+  flash(t, L(8), "#fff", .1);
+}
+
+function render(t) {
+  stage.innerHTML = "";
+  const ph = C().photo;
+  if (t >= ph[0] && t < ph[1]) { scenePhoto(); return; }
+  if (t < L(1)) sceneBath(t);
+  else if (t < L(2)) sceneWeak(t);
+  else if (t < L(3)) sceneSame(t);
+  else if (t < L(4)) sceneNight(t);
+  else if (t < L(5)) sceneLayer(t);
+  else if (t < L(6)) scenePeel(t);
+  else if (t < L(7)) sceneDrawer(t);
+  else if (t < ph[0]) sceneCalm(t);
+  else sceneEnd(t);
+  finish();
+}
+window.render = render;
+
+</script>
+</body></html>
