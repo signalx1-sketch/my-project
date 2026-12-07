@@ -238,14 +238,21 @@ BEAUTY_VF = ("[0:v]format=yuv444p,split=3[o][s][m];"
              "colorbalance=rm=0.02:bm=-0.01,format=yuv420p[v]")
 
 
-def beautify_source(src: Path, work: Path) -> Path:
-    """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다)."""
-    out = work / f"beauty_{int(BEAUTY_MIX * 100)}_g{int(BEAUTY_GLOW * 100)}.mp4"
+# 최대로 뽀얗게 (2026-12-07 사용자: 직접 찍은 원본, '최대한 뽀얗게'): 흐림·밝기·빛 번짐·중간톤 들기를 모두 더 세게
+BEAUTY_MAX_VF = (BEAUTY_VF.replace("sigmaS=18:sigmaR=0.10", "sigmaS=24:sigmaR=0.13")
+                 .replace("gblur=sigma=1.2,eq=brightness=0.045:saturation=0.93", "gblur=sigma=1.8,eq=brightness=0.075:saturation=0.90")
+                 .replace("curves=all='0/0.02 0.5/0.53 1/1'", "curves=all='0/0.03 0.5/0.57 1/1'"))
+
+
+def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
+    """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다). strong: 최대 세기."""
+    out = work / (f"beauty_max.mp4" if strong else f"beauty_{int(BEAUTY_MIX * 100)}_g{int(BEAUTY_GLOW * 100)}.mp4")
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
         return out
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", BEAUTY_VF.format(a=int(255 * BEAUTY_MIX), g=BEAUTY_GLOW),
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex",
+         BEAUTY_MAX_VF.format(a=255, g=0.32) if strong else BEAUTY_VF.format(a=int(255 * BEAUTY_MIX), g=BEAUTY_GLOW),
          "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
     tmp.replace(out)
     return out

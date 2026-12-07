@@ -57,6 +57,7 @@ def main():
     p.add_argument("--channel", default="더마허브", help="우상단 로고 글자")
     p.add_argument("--keep-squint", action="store_true", help="실눈 얼굴 구간도 그대로 얼굴로 둔다 (눈 크기 측정 안 함)")
     p.add_argument("--no-beauty", action="store_true", help="얼굴 피부 보정(뽀샤시)을 하지 않는다")
+    p.add_argument("--beauty-max", action="store_true", help="얼굴 보정을 최대로 (더 밝고 매끈하게)")
     p.add_argument("--no-ai", action="store_true", help="Claude API를 쓰지 않는다")
     p.add_argument("--model", default="large-v3-turbo", help="음성 인식 모델")
     p.add_argument("--jobs", type=int, default=4, help="동시에 자를 클립 수")
@@ -230,7 +231,7 @@ def main():
 
     print("4/4 렌더링")
     if not args.no_beauty:  # 얼굴 피부만 부드럽고 밝게 (눈·안경·머리카락 경계는 그대로)
-        src = render.beautify_source(src, work)
+        src = render.beautify_source(src, work, strong=args.beauty_max)
     user_plan = json.loads(Path(args.plan).read_text(encoding="utf-8")) if args.plan else {}
     if user_plan.get("interviews") and args.interviews:
         # 환자 인터뷰 클립은 본편을 다 만든 뒤 문장 사이에 끼워 넣는다 (목소리째 들어가서 본편이 뒤로 밀린다)
