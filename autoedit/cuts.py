@@ -11,6 +11,8 @@ FILLERS = {"어", "음", "으", "흠", "어어", "음음", "어음", "그니까"
 GAP_SPLIT = 0.25   # 단어 사이 공백이 이보다 길면 잘라낸다 (초). 컷은 바짝
 PAD_START = 0.06   # 잘린 구간 앞쪽 여유
 PAD_END = 0.14     # 잘린 구간 뒤쪽 여유 (말끝 잘림 방지)
+ONSET_BACK = 0.6   # 클립 시작을 앞 무음 끝까지 넓히는 최대 길이 (인식이 첫 낱말 시각을 잘못 잡아 첫머리가 잘리는 것 방지)
+TAIL_FWD = 0.3     # 클립 끝을 다음 무음 시작까지 넓히는 최대 길이
 MIN_CLIP = 0.35    # 이보다 짧은 조각은 버린다
 SILENCE_DB = -42   # 이보다 작은 소리는 무음으로 본다
 SILENCE_MIN = 0.25  # 이보다 긴 무음만 잘라낸다
@@ -284,4 +286,16 @@ def keep_ranges(words: list[dict], start: float, end: float,
         else:
             ranges.append([s, e])
     ranges = _subtract(ranges, silences)
+    # 음성 인식이 문장 첫 낱말을 앞의 쉼 쪽에 잘못 놓으면('그래서', '그럼', '이번') 실제 소리 첫머리가 잘린다 (2026-12-07:
+    # '이번 영상은'이 '영상은'으로 나옴). 시작은 바로 앞 무음(잘라 낼 구간)이 끝나는 곳까지, 끝은 다음 무음이 시작하는 곳까지 넓힌다
+    holes = sorted(silences)
+    for k, r in enumerate(ranges):
+        hb = max((b for a, b in holes if b <= r[0] + 1e-6), default=None)
+        if hb is not None and 0 < r[0] - hb <= ONSET_BACK and (k == 0 or ranges[k - 1][1] <= hb) \
+                and not any(hb < w["e"] < r[0] - 0.05 for w in words if not w.get("drop")):  # 앞 문장 말끝을 끌어오지 않게
+            r[0] = hb
+        ha = min((a for a, b in holes if a >= r[1] - 1e-6), default=None)
+        if ha is not None and 0 < ha - r[1] <= TAIL_FWD and (k == len(ranges) - 1 or ranges[k + 1][0] >= ha) \
+                and not any(r[1] + 0.05 < w["s"] < ha for w in words if not w.get("drop")):
+            r[1] = ha
     return [(round(s, 3), round(e, 3)) for s, e in ranges if e - s >= MIN_CLIP]
