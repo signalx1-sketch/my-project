@@ -1,22 +1,22 @@
 {
  "bg": {
-  "src": "deliverables/피부장벽_신호/썸네일_배경2.jpg",
-  "scale": 1.15,
+  "src": "deliverables/피부장벽_신호/썸네일_생성_2.jpg",
+  "scale": 0.68,
   "anchor": [
-   600,
-   260
+   615,
+   410
   ],
   "at": [
-   500,
-   230
+   400,
+   216
   ],
   "blur": 0,
-  "dark": 1.02,
+  "dark": 1.0,
   "left_dark": 0
  },
  "shade_bottom": [
-  0.55,
-  280
+  0.6,
+  320
  ],
  "frame": {
   "color": "#2F9E6E",
@@ -24,8 +24,8 @@
   "radius": 36
  },
  "x": 40,
- "y": 420,
- "gap": 1.2,
+ "y": 392,
+ "gap": 1.12,
  "stroke": 12,
  "stroke_color": "#111111",
  "align": "center",
@@ -38,7 +38,7 @@
      "white"
     ]
    ],
-   "size": 124
+   "size": 140
   },
   {
    "parts": [
@@ -51,7 +51,7 @@
      "#FFE600"
     ]
    ],
-   "size": 124
+   "size": 140
   }
  ],
  "doc": {
