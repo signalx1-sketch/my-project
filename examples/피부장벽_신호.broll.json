@@ -132,5 +132,75 @@
   "asset": "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4",
   "mode": "full",
   "keep": true
+ },
+ {
+  "at": 1,
+  "offset": 2.05,
+  "asset": "영상_손거울_보며_홍조_걱정하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 23,
+  "offset": 0.0,
+  "asset": "영상_피부과_대기실_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 26,
+  "offset": 1.74,
+  "asset": "자료-ai클립/영상_화장대_여러제품_겹겹이_바르는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 26,
+  "offset": 6.14,
+  "asset": "자료-ai클립/영상_소파_휴대폰_검색하며_읽는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 51,
+  "offset": 1.05,
+  "asset": "영상_미지근한물_문지르지않고_세안하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 72,
+  "offset": 0.0,
+  "asset": "영상_흰_연고통_성분표_읽고_노란통과_비교.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 107,
+  "offset": 1.97,
+  "asset": "자료-ai클립/영상_밝은욕실_수건으로_세게_문질러_붉어진_볼_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 111,
+  "offset": 0.0,
+  "asset": "영상_벽달력_짚어보고_옅어진_얼굴에_안도하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 128,
+  "offset": 3.31,
+  "asset": "자료-ai클립/영상_창가_볼_만지며_안도_미소_새틴셔츠_grok.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 129,
+  "offset": 0.89,
+  "asset": "영상_거울앞_붉은볼_눌러보며_가라앉는_여성.mp4",
+  "mode": "full",
+  "keep": true
  }
 ]

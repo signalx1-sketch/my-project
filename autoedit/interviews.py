@@ -51,7 +51,7 @@ def _out_time(src_t: float, clips: list[dict]) -> float | None:
     for c in clips:
         if c["kind"] == "body" and c["src_start"] - 0.05 <= src_t < c["src_end"]:
             return c["out_start"] + (max(src_t, c["src_start"]) - c["src_start"]) / c.get("speed", 1.0)
-    nxt = [c for c in clips if c["kind"] == "body" and src_t < c["src_start"] < src_t + 1.5]
+    nxt = [c for c in clips if c["kind"] == "body" and src_t < c["src_start"] < src_t + 3.0]
     return min(nxt, key=lambda c: c["src_start"])["out_start"] if nxt else None
 
 
