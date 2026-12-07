@@ -186,8 +186,7 @@ def main(pptx, words_json):
         "title": "스킨룩스 진료 전 안내",
         "hooks": [], "keywords": [], "skip": [], "cut": [],
         "speed": [{"from": 0, "to": len(sents) - 1, "rate": 1.25}],
-        "chapters": chapters,
-        "progress": {"labels": [l for _, l in parts[1:]], "chapters": list(range(1, len(parts)))},
+        "chapters": [],  # 원본 슬라이드에 섹션 제목이 있어 위쪽 탭·라벨은 겹친다 (v1 검수)
         "hook_text": "스킨룩스 진료 전\n**이것만 보고 오세요**",
         "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": hide,
     }
