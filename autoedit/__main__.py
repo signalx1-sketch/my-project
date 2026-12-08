@@ -60,6 +60,7 @@ def main():
     p.add_argument("--beauty-max", action="store_true", help="얼굴 보정을 최대로 (더 밝고 매끈하게)")
     p.add_argument("--no-ai", action="store_true", help="Claude API를 쓰지 않는다")
     p.add_argument("--model", default="large-v3-turbo", help="음성 인식 모델")
+    p.add_argument("--dry-run", action="store_true", help="화면 배치까지만 하고 렌더링하지 않는다 (얼굴 비율 확인용)")
     p.add_argument("--jobs", type=int, default=4, help="동시에 자를 클립 수")
     args = p.parse_args()
 
@@ -84,6 +85,10 @@ def main():
     plan = plan_mod.make_plan(sentences, args.plan, work / "plan.json", use_ai=not args.no_ai)
 
     print("3/4 타임라인과 자막")
+    # 계획 "cut_tuning": 이 영상만 무음·공백 컷을 더 바짝 (예: {"SILENCE_DB": -38, "SILENCE_MIN": 0.18, "GAP_SPLIT": 0.18})
+    for k, v in (plan.get("cut_tuning") or {}).items():
+        if hasattr(cuts, k):
+            setattr(cuts, k, v)
     silences = cuts.detect_silences(src, work / "silences.json")
     # 숨소리, 쩝 소리, 잡음처럼 소리는 있지만 말이 아닌 구간도 잘라낸다
     nonspeech = cuts.detect_nonspeech(src, work / "nonspeech.json")
@@ -127,6 +132,9 @@ def main():
         cards = None
         specs = json.loads(args.cards.read_text(encoding="utf-8")) if args.cards else {}
         card_kind = motion_hf.card_kinds(args.slides.resolve(), specs)
+        # 계획 "card_min": 카드 영상 최소 길이 (얼굴을 거의 안 보이는 편은 카드가 오래 떠 있어 더 길게, 2026-12-08)
+        if plan.get("card_min"):
+            motion_hf.AMBIENT_MIN = float(plan["card_min"])
         if not args.no_motion:
             try:  # 카드 글자가 한두 글자만 넘어가거나 낱말 가운데서 끊기는 곳 (2026-11-14)
                 import importlib.util
@@ -187,7 +195,8 @@ def main():
             if squint:
                 print(f"  실눈 구간 {len(squint)}곳 {sum(b - a for a, b in squint):.0f}초 → 얼굴로 두지 않음")
         placements = broll.place(items, sentences, assets, tl, slide_items, args.face, squint,
-                                 slide_max=plan.get("slide_max"))
+                                 slide_max=plan.get("slide_max"), face_intro=plan.get("face_intro"),
+                                 keep_src=plan.get("keep_src"))
         for pl in placements:
             if pl.mode == "slide":
                 pl.card = card_kind.get(int(pl.asset.id.split("/")[-1]), "")
@@ -206,6 +215,11 @@ def main():
         [{"start": p.start, "dur": p.dur, "mode": p.mode, "asset": p.asset.id, "tin": p.tin, "tout": p.tout,
           "extend": p.extend, "card": p.card} for p in placements],
         ensure_ascii=False, indent=0), encoding="utf-8")
+    if args.dry_run:
+        (work / "timeline.json").write_text(
+            json.dumps([c.__dict__ for c in tl.clips], ensure_ascii=False, indent=0), encoding="utf-8")
+        print(f"  {tl.duration / 60:.1f}분. --dry-run: 렌더링하지 않고 끝냅니다")
+        return
     hide = [(p.start, p.start + p.dur) for p in placements if p.mode == "slide"]
     ass, sfx = subtitles.build_ass(words, tl, plan, args.channel, fonts.caption_fonts(), hide,
                                    args.caption_style)

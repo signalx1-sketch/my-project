@@ -301,7 +301,8 @@ def video_twin(a: Asset, videos: list[Asset]) -> Asset | None:
 
 def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset], tl: Timeline,
           slides: list[dict] = (), face_target: float = FACE_TARGET,
-          squint: list[tuple[float, float]] = (), slide_max: dict | None = None) -> list[Placement]:
+          squint: list[tuple[float, float]] = (), slide_max: dict | None = None,
+          face_intro: float | None = None, keep_src: list | None = None) -> list[Placement]:
     """자료 화면을 출력 시간에 배치한다.
 
     1. 슬라이드: 그 내용을 말하는 순간부터 다음 슬라이드 전까지 (최대 SLIDE_MAX초)
@@ -377,10 +378,20 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
             bd.add(a, "slide", t, dur)
             bd.placed[-1].card = cd
 
+    # 얼굴 최소 모드 (목표 5% 미만, 2026-12-08 사용자: 맨 앞만 빼고 얼굴 3% 이내, 전부 카드·자료로):
+    # 얼굴 쉼(6단계)을 끼우지 않고, 남은 얼굴 구간은 앞뒤 화면을 늘리거나 채움 자료로 끝까지 덮는다
+    minimal = face_target < 0.05
     # 챕터 시작은 얼굴로 (큰 챕터 제목이 뜬다). 슬라이드가 이미 덮은 챕터는 제외
     keep_face = [(c, c + AVOID_AFTER_CHAPTER) for c in bd.chapters if bd.free_at(c)]
     if START_FACE > 0:
         keep_face.append((bd.start, bd.start + START_FACE))
+    if face_intro:  # 맨 앞 얼굴로 둘 길이 (출력 초)
+        keep_face.append((bd.start, bd.start + face_intro))
+    # 계획 "keep_src": 원본 화면을 그대로 둘 구간 (원본 초. 원본에 이미 인터뷰·자료 화면이 꽉 찬 곳)
+    for a0, b0 in keep_src or []:
+        a, b = _out_time(a0, tl), _out_time(b0, tl)
+        if a is not None and b is not None and b > a:
+            keep_face.append((a, b))
     # 구독/좋아요/하이프 같은 끝인사는 얼굴로 (엉뚱한 자료가 붙지 않게)
     for snt in sentences:
         if any(w in snt.text for w in OUTRO_WORDS):
@@ -458,7 +469,7 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
         if not spots or (face <= body_len * face_target and max(e - s for s, e in spots) <= FACE_LONG):
             break
         s, e = max(spots, key=lambda w: w[1] - w[0])
-        t = s if s <= bd.start + 0.01 or after_keep(s) else s + FACE_KEEP
+        t = s if minimal or s <= bd.start + 0.01 or after_keep(s) else s + FACE_KEEP
         dur = min(FULL_SEC, e - t)
         if 0 < e - (t + dur) < FACE_MIN:
             dur = min(FULL_MAX, e - t)
@@ -499,7 +510,7 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
                 bd.placed.remove(nxt)
     # 6. 얼굴이 너무 오래 안 나오면 (카드와 자료가 max_run초 넘게 이어지면) 가운데쯤의 자료 화면 하나를 뺀다.
     #    얼굴 목표가 낮을수록 얼굴 없이 이어지는 구간을 길게 허용한다 (15%면 30초, 10%면 45초)
-    max_run = MAX_NO_FACE * max(1.0, 0.15 / max(face_target, 0.05))
+    max_run = 1e9 if minimal else MAX_NO_FACE * max(1.0, 0.15 / max(face_target, 0.05))
 
     def no_face_runs() -> list[list[Placement]]:
         full = sorted((p for p in bd.placed if p.mode != "side"), key=lambda p: p.start)
@@ -585,6 +596,9 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
             bd.used.discard(a.id)
         elif item.get("keep"):
             bd.placed[-1].keep = True
+    # 8. 얼굴 최소 모드: 맨 앞·끝인사 말고 남은 얼굴 구간을 모두 덮는다
+    if minimal:
+        _cover_all_faces(bd, hard_keep, fillers, by_id, sentences, tl)
     # 하이라이트(콜드 오픈) 위 자료는 본편 밖이라 맨 앞 얼굴·최소 길이 규칙에서 뺀다 (안 빼면 '맨 앞은 얼굴' 규칙에 지워진다)
     pre = [p for p in bd.placed if p.mode != "side" and p.start + p.dur <= bd.start + 0.01]
     placed = [p for p in bd.placed if p.mode == "side"] + pre + enforce_min_show(
@@ -669,6 +683,46 @@ def _cover_squint(bd: "_Board", sq: list[tuple[float, float]], keep_face, filler
             cover(s, o0)
         elif not trim_only:  # trim_only: 얼굴을 보여 주려고 연 자리는 통째로 덮지 않고 실눈 부분만 줄인다
             cover(s, e)
+
+
+MINIMAL_HOLD = 10.0  # 얼굴 최소 모드에서 카드·사진을 늘릴 수 있는 최대 길이
+
+
+def _cover_all_faces(bd: "_Board", keep_face, fillers, by_id, sentences, tl):
+    """얼굴 구간(keep_face 제외)을 채움 자료 → 앞 화면 늘리기 → 뒤 화면 당기기 → 반씩 순으로 덮는다."""
+    def adj(t, end=True):
+        for p in bd.placed:
+            if p.mode != "side" and abs((p.start + p.dur if end else p.start) - t) < 0.05:
+                return p
+        return None
+
+    def hold_ok(p, dur):
+        if p.mode == "slide" or p.asset.kind == "image":
+            return dur <= (PAPER_MAX + 2 if p.card == "paper" else MINIMAL_HOLD)
+        return dur <= p.asset.duration - 0.2
+
+    for _ in range(3):
+        for s, e in list(bd.face_windows()):
+            for a, b in _subtract(s, e, keep_face):
+                if b - a < 0.05:
+                    continue
+                if b - a >= MIN_SHOW:
+                    pick = _pick_filler(fillers, by_id, bd, sentences, tl, a)
+                    if pick:
+                        d = b - a if pick.kind != "video" else min(b - a, pick.duration - 0.2, FULL_MAX)
+                        if d >= MIN_SHOW and (b - a - d < 0.05 or b - a - d >= MIN_SHOW):
+                            bd.add(pick, "full", a, d)
+                            continue
+                prev, nxt = adj(a, True), adj(b, False)
+                if prev and hold_ok(prev, b - prev.start):
+                    prev.dur = round(snap(b) - prev.start, 4)
+                elif nxt and hold_ok(nxt, nxt.start + nxt.dur - a):
+                    nxt.dur, nxt.start = round(nxt.start + nxt.dur - snap(a), 4), snap(a)
+                elif prev and nxt:
+                    m = (a + b) / 2
+                    if hold_ok(prev, m - prev.start) and hold_ok(nxt, nxt.start + nxt.dur - m):
+                        prev.dur = round(snap(m) - prev.start, 4)
+                        nxt.dur, nxt.start = round(nxt.start + nxt.dur - snap(m), 4), snap(m)
 
 
 def _can_hold(p: Placement, dur: float) -> bool:

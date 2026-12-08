@@ -4,13 +4,24 @@
  "keywords": [],
  "skip": [],
  "cut": [],
- "speed": [
-  {
-   "from": 0,
-   "to": 273,
-   "rate": 1.25
-  }
+ "face_intro": 19.0,
+ "card_min": 10.2,
+ "keep_src": [
+  [
+   934.3,
+   966.5
+  ],
+  [
+   1112.6,
+   1148.0
+  ]
  ],
+ "cut_tuning": {
+  "SILENCE_DB": -38,
+  "SILENCE_MIN": 0.18,
+  "SILENCE_KEEP": 0.06,
+  "GAP_SPLIT": 0.18
+ },
  "chapters": [],
  "hook_text": "스킨룩스 진료 전\n**이것만 보고 오세요**",
  "fix": {
