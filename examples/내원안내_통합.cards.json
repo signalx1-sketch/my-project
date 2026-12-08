@@ -1,5 +1,23 @@
 {
  "1": {
+  "kind": "icons",
+  "items": [
+   [
+    "치료율",
+    "target"
+   ],
+   [
+    "치료 기간",
+    "hourglass"
+   ],
+   [
+    "비용",
+    "wallet"
+   ]
+  ],
+  "caption": "진료 때 묻기 어려웠던 것들"
+ },
+ "2": {
   "kind": "icontext",
   "icon": "clipboard-check",
   "text": [
@@ -8,7 +26,74 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
  },
- "2": {
+ "3": {
+  "kind": "image",
+  "src": "deliverables/내원안내_통합/img/naver.png",
+  "title": "원장 소개"
+ },
+ "4": {
+  "kind": "image",
+  "src": "deliverables/내원안내_통합/img/bio.png",
+  "title": "선우유정 대표원장"
+ },
+ "5": {
+  "kind": "icontext",
+  "big": "16년",
+  "text": [
+   "2008년부터",
+   "**스킨룩스 한의원**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
+ },
+ "6": {
+  "kind": "icontext",
+  "icon": "flask-conical",
+  "text": [
+   "진료 노하우를 담은",
+   "**더마허브** (2015~)"
+  ]
+ },
+ "7": {
+  "kind": "icontext",
+  "big": "2015",
+  "text": [
+   "더마허브",
+   "**화장품으로 생산**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
+ },
+ "8": {
+  "kind": "icons",
+  "items": [
+   [
+    "더마허브TV · 피부 정보",
+    "smartphone"
+   ],
+   [
+    "코메닥TV · 환자 후기",
+    "users"
+   ]
+  ],
+  "caption": "유튜브 채널 두 곳"
+ },
+ "9": {
+  "kind": "icontext",
+  "icon": "users",
+  "text": [
+   "환자 치료 후기",
+   "**코메닥TV**"
+  ]
+ },
+ "10": {
+  "kind": "icontext",
+  "icon": "users-round",
+  "text": [
+   "환자 후기 인터뷰도",
+   "**같이 보고 오세요**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
+ },
+ "11": {
   "kind": "checklist",
   "items": [
    "다른 피부과·대학병원·한의원에서 효과 없던 분",
@@ -18,7 +103,102 @@
   ],
   "caption": "이런 분이 오시면 좋습니다"
  },
- "3": {
+ "12": {
+  "kind": "icons",
+  "items": [
+   [
+    "한의원",
+    "leaf"
+   ],
+   [
+    "피부과",
+    "stethoscope"
+   ],
+   [
+    "대학병원",
+    "hospital"
+   ]
+  ],
+  "caption": "여러 곳을 거쳐 오십니다"
+ },
+ "13": {
+  "kind": "icontext",
+  "icon": "hospital",
+  "text": [
+   "아산·한림대·성모병원",
+   "**대학병원도 거쳐 오십니다**"
+  ]
+ },
+ "14": {
+  "kind": "tags",
+  "title": "겨우 버티게 해 주는 약",
+  "cards": [
+   {
+    "head": "스테로이드",
+    "text": "연고·주사",
+    "icon": "syringe"
+   },
+   {
+    "head": "엘리델·프로토픽",
+    "text": "면역 억제 연고",
+    "icon": "pill-bottle"
+   },
+   {
+    "head": "사이폴·이소티논",
+    "text": "먹는 약",
+    "icon": "pill"
+   }
+  ]
+ },
+ "15": {
+  "kind": "icontext",
+  "icon": "pill",
+  "text": [
+   "평생 먹을 순 없으니",
+   "**이제 끊고 싶다**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
+ },
+ "16": {
+  "kind": "bubble",
+  "tone": "bad",
+  "text": [
+   "완치는 없으니",
+   "평생 이대로 지내세요"
+  ],
+  "note": "이런 진단을 받으셨다면"
+ },
+ "17": {
+  "kind": "punch",
+  "lines": [
+   [
+    "이런 분들은"
+   ],
+   [
+    "치료가",
+    "잘 됩니다"
+   ]
+  ],
+  "box": "잘 됩니다"
+ },
+ "18": {
+  "kind": "compare2",
+  "title": "아토피",
+  "mid": "vs",
+  "left": {
+   "title": "10대 이전",
+   "sub": "피부과부터",
+   "bar": 0.35,
+   "color": "#8A8A8A"
+  },
+  "right": {
+   "title": "10대 이후 안 낫는 분",
+   "sub": "오시면 좋습니다",
+   "bar": 0.8,
+   "color": "#52B788"
+  }
+ },
+ "19": {
   "kind": "iconlist",
   "rows": [
    [
@@ -36,7 +216,68 @@
   ],
   "foot": "이런 분은 안 오셔도 됩니다"
  },
- "4": {
+ "20": {
+  "kind": "tags",
+  "title": "대학병원 신약",
+  "cards": [
+   {
+    "head": "사이폴",
+    "text": "면역 억제제",
+    "icon": "pill"
+   },
+   {
+    "head": "듀피젠트",
+    "text": "주사제",
+    "icon": "syringe"
+   },
+   {
+    "head": "린버크",
+    "text": "먹는 약",
+    "icon": "tablets"
+   }
+  ]
+ },
+ "21": {
+  "kind": "bubble",
+  "tone": "good",
+  "text": [
+   "대학병원 먼저",
+   "가 보세요"
+  ],
+  "note": "안 나으면 그때 오셔도 됩니다"
+ },
+ "22": {
+  "kind": "icontext",
+  "icon": "wallet",
+  "text": [
+   "초기라면",
+   "**집 앞 피부과로 충분**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
+ },
+ "23": {
+  "kind": "icontext",
+  "icon": "smartphone",
+  "text": [
+   "일상 관리로 나을 정도면",
+   "**유튜브만 보셔도 됩니다**"
+  ]
+ },
+ "24": {
+  "kind": "icontext",
+  "icon": "sparkles",
+  "text": [
+   "일상 관리로 낫는 건",
+   "**아주 가벼운 초기**"
+  ]
+ },
+ "25": {
+  "kind": "prompt",
+  "title": "자주 받는 질문",
+  "label": "환자분",
+  "text": "다른 데선 안 됐는데 여기선 어떻게 낫나요?"
+ },
+ "26": {
   "kind": "punch",
   "lines": [
    [
@@ -49,7 +290,46 @@
   ],
   "box": "않습니다"
  },
- "5": {
+ "27": {
+  "kind": "icontext",
+  "icon": "thermometer",
+  "text": [
+   "열 내리는 치료로는",
+   "**잘 안 낫는 경우가 많습니다**"
+  ]
+ },
+ "28": {
+  "kind": "icontext",
+  "icon": "activity",
+  "text": [
+   "얼굴이 빨갛다면",
+   "먼저 **혈관을 줄여야**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
+ },
+ "29": {
+  "kind": "icontext",
+  "icon": "flame",
+  "text": [
+   "주사·안면홍조엔",
+   "피부과도 **혈관 레이저**"
+  ]
+ },
+ "30": {
+  "kind": "warning",
+  "tag": "레이저만 하면",
+  "text": [
+   "열에너지로 **화상**",
+   "경과가 좋지 않습니다"
+  ]
+ },
+ "31": {
+  "kind": "prompt",
+  "title": "그다음 질문",
+  "label": "환자분",
+  "text": "그럼 한약으로 어떻게요?"
+ },
+ "32": {
   "kind": "icontext",
   "icon": "shield-check",
   "text": [
@@ -58,7 +338,33 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
  },
- "6": {
+ "33": {
+  "kind": "compare2",
+  "title": "자극",
+  "mid": "vs",
+  "left": {
+   "title": "관리실",
+   "sub": "화장품 사용",
+   "bar": 0.75,
+   "color": "#E63946"
+  },
+  "right": {
+   "title": "스킨룩스",
+   "sub": "화장품 없이",
+   "bar": 0.08,
+   "color": "#52B788"
+  }
+ },
+ "34": {
+  "kind": "bubble",
+  "tone": "bad",
+  "text": [
+   "화장품은",
+   "웬만하면 쓰지 마세요"
+  ],
+  "note": "완전 무자극을 위해서"
+ },
+ "35": {
   "kind": "icons",
   "items": [
    [
@@ -80,7 +386,105 @@
   ],
   "caption": "치료에 쓰는 천연물의 네 가지 효과"
  },
- "7": {
+ "36": {
+  "kind": "image",
+  "src": "deliverables/내원안내_통합/img/paper_shikonin.jpg",
+  "title": "혈관 억제 천연물 연구"
+ },
+ "37": {
+  "kind": "icontext",
+  "icon": "layers",
+  "text": [
+   "자극에 덜 빨개지게",
+   "**피부층을 두껍게**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
+ },
+ "38": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "flame",
+    "금방 빨개지지 않고"
+   ],
+   [
+    "shield",
+    "자극도 덜하고"
+   ],
+   [
+    "sprout",
+    "주름도 덜, 재생은 빠르게"
+   ]
+  ],
+  "foot": "피부층이 두꺼워지면"
+ },
+ "39": {
+  "kind": "icontext",
+  "icon": "sprout",
+  "text": [
+   "콜라겐 합성을 돕는",
+   "**천연물로 재생**"
+  ]
+ },
+ "40": {
+  "kind": "icons",
+  "items": [
+   [
+    "미백",
+    "sun"
+   ],
+   [
+    "면역 조절",
+    "shield-plus"
+   ]
+  ],
+  "caption": "논문이 너무 많은 두 가지"
+ },
+ "41": {
+  "kind": "icontext",
+  "big": "PIH",
+  "text": [
+   "염증 후 색소침착",
+   "**함께 좋아집니다**"
+  ]
+ },
+ "42": {
+  "kind": "icontext",
+  "icon": "thermometer-sun",
+  "text": [
+   "얼굴이 까매지는 것까지",
+   "**함께 치료**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
+ },
+ "43": {
+  "kind": "image",
+  "src": "deliverables/내원안내_통합/img/paper_licochalcone.jpg",
+  "title": "아토피 면역 조절 연구"
+ },
+ "44": {
+  "kind": "icontext",
+  "icon": "scan-search",
+  "text": [
+   "무자극 · 알레르기 없는 것만",
+   "**골라서 씁니다**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
+ },
+ "45": {
+  "kind": "punch",
+  "lines": [
+   [
+    "무조건 열 내리는"
+   ],
+   [
+    "치료가",
+    "아닙니다"
+   ]
+  ],
+  "box": "아닙니다"
+ },
+ "46": {
   "kind": "icons",
   "items": [
    [
@@ -98,15 +502,62 @@
   ],
   "caption": "치료는 세 갈래"
  },
- "8": {
+ "47": {
+  "kind": "image",
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case_strip.jpg",
+  "title": "내원 치료 사례"
+ },
+ "48": {
+  "kind": "compare2",
+  "title": "먹는 약",
+  "mid": "or",
+  "left": {
+   "title": "한약",
+   "sub": "기본",
+   "bar": 0.8,
+   "color": "#52B788"
+  },
+  "right": {
+   "title": "환제",
+   "sub": "물약이 부담되면",
+   "bar": 0.35,
+   "color": "#d9822b"
+  }
+ },
+ "49": {
+  "kind": "icontext",
+  "icon": "spray-can",
+  "text": [
+   "뿌리는 약 **자윤수액**",
+   "성분·효능별 4종"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
+ },
+ "50": {
   "kind": "warning",
   "tag": "치료 시작 전",
   "text": [
-   "스테로이드는 **끊고** 시작합니다",
-   "환자 셋 중 한 명이 스테로이드 부작용"
+   "스테로이드는 **끊고** 시작합니다"
   ]
  },
- "9": {
+ "51": {
+  "kind": "icontext",
+  "big": "1/3",
+  "text": [
+   "저희 환자 셋 중 한 명은",
+   "**스테로이드 부작용**"
+  ]
+ },
+ "52": {
+  "kind": "bubble",
+  "tone": "good",
+  "text": [
+   "바로 끊기 어렵다면",
+   "줄여 가며 치료해도 됩니다"
+  ],
+  "note": "테이퍼링"
+ },
+ "53": {
   "kind": "compare2",
   "title": "테이퍼링",
   "mid": "vs",
@@ -123,7 +574,24 @@
    "color": "#8A8A8A"
   }
  },
- "10": {
+ "54": {
+  "kind": "icontext",
+  "icon": "sun",
+  "text": [
+   "광선 치료",
+   "약 없이 **염증 줄이기**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
+ },
+ "55": {
+  "kind": "icontext",
+  "icon": "wind",
+  "text": [
+   "산소 치료",
+   "약 없이 **피부 재생**"
+  ]
+ },
+ "56": {
   "kind": "icontext",
   "big": "30~50배",
   "text": [
@@ -132,7 +600,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
  },
- "11": {
+ "57": {
   "kind": "timer",
   "big": "40~50분",
   "text": [
@@ -140,7 +608,75 @@
    "**전신·압출·흉터까지**"
   ]
  },
- "12": {
+ "58": {
+  "kind": "icons",
+  "items": [
+   [
+    "전신 치료",
+    "users"
+   ],
+   [
+    "여드름 압출",
+    "pipette"
+   ],
+   [
+    "흉터 치료",
+    "bandage"
+   ]
+  ],
+  "caption": "추가 비용 없이 함께"
+ },
+ "59": {
+  "kind": "icontext",
+  "icon": "bandage",
+  "text": [
+   "흉터 치료도",
+   "**별도 비용 없이**"
+  ]
+ },
+ "60": {
+  "kind": "timeline",
+  "title": "내원 주기",
+  "nodes": [
+   [
+    "매일",
+    "증상이 심할 때"
+   ],
+   [
+    "주 1~2회",
+    "대전 정도"
+   ],
+   [
+    "월 1회",
+    "부산·대구·광주"
+   ]
+  ],
+  "accent": 0
+ },
+ "61": {
+  "kind": "icontext",
+  "icon": "car",
+  "text": [
+   "멀리서 오시면",
+   "**월 1회 내원도 가능**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
+ },
+ "62": {
+  "kind": "prompt",
+  "title": "가장 많이 묻는 질문",
+  "label": "환자분",
+  "text": "치료 기간은 얼마나 걸리나요?"
+ },
+ "63": {
+  "kind": "graph",
+  "title": "약을 끊은 뒤",
+  "lines": [
+   "서서히 회복",
+   "리바운드"
+  ]
+ },
+ "64": {
   "kind": "timeline",
   "title": "약을 끊으면",
   "nodes": [
@@ -159,7 +695,138 @@
   ],
   "accent": 1
  },
- "13": {
+ "65": {
+  "kind": "icontext",
+  "big": "6~8주",
+  "text": [
+   "넓게 잡으면",
+   "**리바운드 기간**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
+ },
+ "66": {
+  "kind": "icontext",
+  "icon": "hospital",
+  "text": [
+   "이 시기를 잘 넘기려면",
+   "**내원 치료 집중**"
+  ]
+ },
+ "67": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_before.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "68": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_raw_before.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "69": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_raw_after.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "70": {
+  "kind": "icontext",
+  "big": "100일",
+  "text": [
+   "약 3개월이면",
+   "**이만큼 좋아집니다**"
+  ]
+ },
+ "71": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "72": {
+  "kind": "icontext",
+  "big": "3개월",
+  "text": [
+   "빠르면",
+   "**최소 3개월 ± 2개월**"
+  ]
+ },
+ "73": {
+  "kind": "compare2",
+  "title": "증상에 따라",
+  "mid": "vs",
+  "left": {
+   "title": "가벼운 증상",
+   "sub": "3~6개월",
+   "bar": 0.3,
+   "color": "#52B788"
+  },
+  "right": {
+   "title": "중증 · 약 5~10년",
+   "sub": "앓은 기간의 10~20%",
+   "bar": 0.8,
+   "color": "#d9822b"
+  }
+ },
+ "74": {
+  "kind": "icontext",
+  "icon": "hourglass",
+  "text": [
+   "중증이거나 오래 썼다면",
+   "**앓은 기간 기준으로**"
+  ]
+ },
+ "75": {
+  "kind": "icontext",
+  "big": "6개월~1년",
+  "text": [
+   "스테로이드 5년 쓴 지루성",
+   "**앓은 기간의 10~20%**"
+  ]
+ },
+ "76": {
+  "kind": "icontext",
+  "big": "1~2년",
+  "text": [
+   "아토피 10~20년이면",
+   "**1~2년은 잡아야**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
+ },
+ "77": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "78": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2_raw_before.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "79": {
+  "kind": "image",
+  "full": true,
+  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2_raw_after.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "80": {
   "kind": "icontext",
   "big": "10~20%",
   "text": [
@@ -168,7 +835,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
  },
- "14": {
+ "81": {
   "kind": "bubble",
   "tone": "good",
   "text": [
@@ -177,7 +844,50 @@
   ],
   "note": "그래도 안 나으면 연락 주세요"
  },
- "15": {
+ "82": {
+  "kind": "icontext",
+  "icon": "hospital",
+  "text": [
+   "오시는 분 대부분",
+   "**반년 넘게, 다른 곳에서 실패**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
+ },
+ "83": {
+  "kind": "icontext",
+  "icon": "calendar",
+  "text": [
+   "한 달 된 증상이면",
+   "**집 앞 피부과 먼저**"
+  ]
+ },
+ "84": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "calendar",
+    "습진·지루성 · 3~6개월"
+   ],
+   [
+    "flame",
+    "주사·심한 홍조 · 6개월~2년"
+   ],
+   [
+    "hourglass",
+    "아토피 · 3개월~2년"
+   ]
+  ],
+  "foot": "증상 50~80% 개선 기준"
+ },
+ "85": {
+  "kind": "icontext",
+  "big": "2년",
+  "text": [
+   "자주 악화되는 아토피는",
+   "**2년씩 잡기도**"
+  ]
+ },
+ "86": {
   "kind": "segments",
   "title": "치료 방식별 기간",
   "segs": [
@@ -202,7 +912,87 @@
    }
   ]
  },
- "16": {
+ "87": {
+  "kind": "icontext",
+  "big": "40~50%",
+  "text": [
+   "전체 치료 효과 중",
+   "**내원 관리 치료 몫**"
+  ]
+ },
+ "88": {
+  "kind": "icontext",
+  "icon": "pill",
+  "text": [
+   "한약이 부담되면",
+   "**환제로도 처방**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
+ },
+ "89": {
+  "kind": "icontext",
+  "big": "1/4~1/5",
+  "text": [
+   "환제는 한약보다 용량이 적어",
+   "**기간 3~4배**"
+  ]
+ },
+ "90": {
+  "kind": "prompt",
+  "title": "이런 분도 계십니다",
+  "label": "환자분",
+  "text": "자윤수액만 써 보면 안 될까요?"
+ },
+ "91": {
+  "kind": "icontext",
+  "big": "5배+",
+  "text": [
+   "자윤수액만 쓰면",
+   "**기간 5배 이상**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
+ },
+ "92": {
+  "kind": "icontext",
+  "icon": "spray-can",
+  "text": [
+   "같은 자윤수액도 주입하면",
+   "**5배 이상 들어갑니다**"
+  ]
+ },
+ "93": {
+  "kind": "icontext",
+  "icon": "droplets",
+  "text": [
+   "유효 성분이",
+   "**피부에 직접 들어갑니다**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
+ },
+ "94": {
+  "kind": "compare2",
+  "title": "피부에 들어가는 자윤수액",
+  "mid": "vs",
+  "left": {
+   "title": "집에서 뿌리기만",
+   "sub": "1",
+   "bar": 0.15,
+   "color": "#8A8A8A"
+  },
+  "right": {
+   "title": "먹는 약 + 주입",
+   "sub": "5배 이상",
+   "bar": 0.8,
+   "color": "#52B788"
+  }
+ },
+ "95": {
+  "kind": "prompt",
+  "title": "솔직한 질문",
+  "label": "환자분",
+  "text": "치료가 과연 되나요?"
+ },
+ "96": {
   "kind": "icontext",
   "big": "92~95%",
   "text": [
@@ -211,7 +1001,41 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
  },
- "17": {
+ "97": {
+  "kind": "icontext",
+  "icon": "target",
+  "text": [
+   "다른 병원에서 낫지 않은",
+   "**난치 환자 기준**"
+  ]
+ },
+ "98": {
+  "kind": "iconlist",
+  "rows": [
+   [
+    "flame",
+    "아토피 · 가장 오래"
+   ],
+   [
+    "thermometer-sun",
+    "심한 홍조 · 주사"
+   ],
+   [
+    "thumbs-up",
+    "지루성 · 스테로이드 부작용"
+   ]
+  ],
+  "foot": "치료 난이도 순서"
+ },
+ "99": {
+  "kind": "icontext",
+  "icon": "hourglass",
+  "text": [
+   "아토피·심한 홍조는 오래",
+   "**지루성은 빠른 편**"
+  ]
+ },
+ "100": {
   "kind": "warning",
   "tag": "한계",
   "text": [
@@ -219,7 +1043,21 @@
    "완치가 **어렵습니다**"
   ]
  },
- "18": {
+ "101": {
+  "kind": "icontext",
+  "icon": "octagon-x",
+  "text": [
+   "건선은 좋아져도",
+   "**완치는 어렵습니다**"
+  ]
+ },
+ "102": {
+  "kind": "prompt",
+  "title": "또 많이 묻는 질문",
+  "label": "환자분",
+  "text": "완치는 되나요? 재발은요?"
+ },
+ "103": {
   "kind": "punch",
   "lines": [
    [
@@ -232,25 +1070,131 @@
   ],
   "box": "가능합니다"
  },
- "19": {
+ "104": {
+  "kind": "icontext",
+  "icon": "shield-check",
+  "text": [
+   "자연 재발은",
+   "**거의 없습니다**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
+ },
+ "105": {
+  "kind": "warning",
+  "tag": "부득이한 경우",
+  "text": [
+   "암 치료 등으로",
+   "스테로이드를 **써야 할 때**"
+  ]
+ },
+ "106": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "재발은 대부분",
+   "**자극·스테로이드 재사용**"
+  ]
+ },
+ "107": {
   "kind": "iconlist",
   "rows": [
    [
-    "zap",
-    "레이저·필러·윤곽주사"
+    "spray-can",
+    "자윤수액 1팩 1만 원"
+   ],
+   [
+    "droplet",
+    "크림·클렌저 2.49만 원"
    ],
    [
     "pill",
-    "생각 없이 다시 쓴 연고"
+    "자윤수환 14일분 8만 원"
    ],
    [
-    "sparkles",
-    "화장품 바꾸기·관리샵"
+    "hospital",
+    "피부 치료 1회 18만 원"
+   ],
+   [
+    "leaf",
+    "한약 30일분 60만 원"
    ]
   ],
-  "foot": "재발은 대부분 이럴 때"
+  "foot": "치료 비용"
  },
- "20": {
+ "108": {
+  "kind": "icontext",
+  "big": "1.5만 원",
+  "text": [
+   "크림 대량 구매 시",
+   "**1개 15,000원**"
+  ]
+ },
+ "109": {
+  "kind": "icontext",
+  "icon": "pill",
+  "text": [
+   "자윤수환",
+   "한약 **반 이하 용량**, 비용도 낮게"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
+ },
+ "110": {
+  "kind": "icontext",
+  "big": "18만 원",
+  "text": [
+   "피부 치료 1회",
+   "수십 회면 **10만 원 이하**"
+  ]
+ },
+ "111": {
+  "kind": "compare2",
+  "title": "1회 비용",
+  "mid": "vs",
+  "left": {
+   "title": "동네 PT",
+   "sub": "1회 약 10만 원",
+   "bar": 0.6,
+   "color": "#8A8A8A"
+  },
+  "right": {
+   "title": "피부 치료",
+   "sub": "10만 원 이하",
+   "bar": 0.55,
+   "color": "#52B788"
+  }
+ },
+ "112": {
+  "kind": "icontext",
+  "big": "100%",
+  "text": [
+   "2년 프로그램",
+   "효과 없으면 **전액 환불**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
+ },
+ "113": {
+  "kind": "icons",
+  "items": [
+   [
+    "3개월",
+    "calendar"
+   ],
+   [
+    "6개월",
+    "calendar-range"
+   ],
+   [
+    "1년",
+    "calendar-clock"
+   ],
+   [
+    "2년",
+    "award"
+   ]
+  ],
+  "caption": "치료 프로그램"
+ },
+ "114": {
   "kind": "icontext",
   "icon": "infinity",
   "text": [
@@ -259,7 +1203,20 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
  },
- "21": {
+ "115": {
+  "kind": "punch",
+  "lines": [
+   [
+    "나을 때까지"
+   ],
+   [
+    "추가 비용",
+    "없이"
+   ]
+  ],
+  "box": "없이"
+ },
+ "116": {
   "kind": "icontext",
   "big": "500회",
   "text": [
@@ -267,7 +1224,67 @@
    "**추가 비용 없이** 내원 중"
   ]
  },
- "22": {
+ "117": {
+  "kind": "icontext",
+  "icon": "shield-check",
+  "text": [
+   "완치까지",
+   "**책임지는 프로그램**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
+ },
+ "118": {
+  "kind": "icontext",
+  "big": "무제한",
+  "text": [
+   "내원 횟수",
+   "**별도 치료비 없음**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
+ },
+ "119": {
+  "kind": "icontext",
+  "big": "400회",
+  "text": [
+   "중증 홍조 환자",
+   "**90%까지 무제한 내원**"
+  ]
+ },
+ "120": {
+  "kind": "compare2",
+  "title": "비용 비교",
+  "mid": "vs",
+  "left": {
+   "title": "브이빔 5회",
+   "sub": "수백만 원",
+   "bar": 0.8,
+   "color": "#8A8A8A"
+  },
+  "right": {
+   "title": "책임 지원제",
+   "sub": "나을 때까지 무제한",
+   "bar": 0.45,
+   "color": "#52B788"
+  }
+ },
+ "121": {
+  "kind": "icontext",
+  "big": "10회",
+  "text": [
+   "10년 된 지루성도",
+   "**10번 만에 거의 완치**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
+ },
+ "122": {
+  "kind": "icontext",
+  "icon": "heart-handshake",
+  "text": [
+   "스킨룩스는",
+   "**완치까지 함께합니다**"
+  ]
+ },
+ "123": {
   "kind": "icontext",
   "icon": "heart-handshake",
   "text": [
@@ -276,7 +1293,55 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
  },
- "23": {
+ "124": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "한 번, 두 번, 열 번…",
+   "**완치까지 멀게 느껴집니다**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
+ },
+ "125": {
+  "kind": "bubble",
+  "tone": "bad",
+  "text": [
+   "좋아지긴 하는데",
+   "완치까지 너무 멀다"
+  ],
+  "note": "그래서 중단하십니다"
+ },
+ "126": {
+  "kind": "icontext",
+  "icon": "infinity",
+  "text": [
+   "2년 프로그램",
+   "나을 때까지 **무제한**"
+  ]
+ },
+ "127": {
+  "kind": "icontext",
+  "big": "6개월+30회",
+  "text": [
+   "비용은 여기까지만",
+   "**상한 설정**"
+  ],
+  "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
+ },
+ "128": {
+  "kind": "punch",
+  "lines": [
+   [
+    "일상 관리로는"
+   ],
+   [
+    "낫지",
+    "않습니다"
+   ]
+  ],
+  "box": "않습니다"
+ },
+ "129": {
   "kind": "checklist",
   "items": [
    "설탕 많은 음식",
@@ -286,7 +1351,46 @@
   ],
   "caption": "피하면 악화를 막습니다"
  },
- "24": {
+ "130": {
+  "kind": "image",
+  "src": "deliverables/내원안내_통합/img/paper_nutrition.jpg",
+  "title": "피부 질환과 식단 리뷰 논문"
+ },
+ "131": {
+  "kind": "icontext",
+  "icon": "egg",
+  "text": [
+   "아토피라면",
+   "**알레르기 음식만 주의**"
+  ]
+ },
+ "132": {
+  "kind": "compare2",
+  "title": "화장품",
+  "mid": "vs",
+  "left": {
+   "title": "가벼운 증상",
+   "sub": "더마허브 사용 OK",
+   "bar": 0.4,
+   "color": "#52B788"
+  },
+  "right": {
+   "title": "심한 증상",
+   "sub": "화장품 줄이기",
+   "bar": 0.8,
+   "color": "#E63946"
+  }
+ },
+ "133": {
+  "kind": "bubble",
+  "tone": "bad",
+  "text": [
+   "화장품으로",
+   "심한 증상을 고친다?"
+  ],
+  "note": "맞지 않습니다"
+ },
+ "134": {
   "kind": "bubble",
   "tone": "bad",
   "text": [
@@ -295,5 +1399,13 @@
   ],
   "note": "가벼우면 써도 괜찮습니다",
   "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
+ },
+ "135": {
+  "kind": "warning",
+  "tag": "심한 증상이라면",
+  "text": [
+   "화장품은 증상에",
+   "**마이너스**입니다"
+  ]
  }
 }

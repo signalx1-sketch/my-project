@@ -70,13 +70,6 @@
   "keep": true
  },
  {
-  "at": 174,
-  "offset": 0.0,
-  "asset": "영상_깨끗한피부_현관문_나서며_웃는_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
   "at": 176,
   "offset": 2.71,
   "asset": "영상_시술후_얼굴_붉어져_손거울보며_굳는_여성.mp4",
@@ -87,34 +80,6 @@
   "at": 177,
   "offset": 5.01,
   "asset": "영상_더붉어진얼굴_뾰루지_연고_다시꺼내는_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 211,
-  "offset": 0.79,
-  "asset": "영상_병원_상담실_상담_실장과_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 215,
-  "offset": 0.17,
-  "asset": "영상_피부과_대기실_처방전_보는_홍조_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 218,
-  "offset": 5.57,
-  "asset": "영상_병원_수납_카드_내고_영수증_받는_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 233,
-  "offset": 2.97,
-  "asset": "영상_지친_홍조_여성_소파.mp4",
   "mode": "full",
   "keep": true
  },
