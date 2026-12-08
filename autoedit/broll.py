@@ -945,10 +945,11 @@ def _mask_chain(n: int, p: Placement, d: float, masks: dict[str, Path]) -> str |
 
 
 def overlay_filters(placements: list[Placement], first_input: int, base: str,
-                    masks: dict[str, Path] | None = None) -> tuple[str, str]:
-    """기존 영상 [base] 위에 자료 화면을 얹는 filter_complex 조각과 결과 라벨을 돌려준다."""
+                    masks: dict[str, Path] | None = None, all_placements: list[Placement] | None = None) -> tuple[str, str]:
+    """기존 영상 [base] 위에 자료 화면을 얹는 filter_complex 조각과 결과 라벨을 돌려준다.
+    all_placements: 나눠서 얹을 때 이웃 화면 판단에 쓸 전체 목록"""
     parts, cur = [], base
-    covers = [(p.start, p.start + p.dur) for p in placements if p.mode != "side"]
+    covers = [(p.start, p.start + p.dur) for p in (all_placements or placements) if p.mode != "side"]
     for n, p in enumerate(placements):
         i = first_input + n
         d = round(p.dur + p.extend, 4)

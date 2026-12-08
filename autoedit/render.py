@@ -13,6 +13,7 @@ from .timeline import FPS, Clip, Timeline
 
 W, H = 1920, 1080
 SR = 48000
+OVERLAY_BATCH = 40  # 한 번에 얹는 자료·카드 수 (많으면 메모리 부족)
 FONTS_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 
 # 효과음 (ffmpeg 필터로 직접 합성한다). 같은 소리가 반복되면 귀에 거슬려서 종류마다 변형을 여러 개 두고 돌려 쓴다.
@@ -300,6 +301,23 @@ def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]
 
     # 자료 화면을 먼저 얹고 그 위에 자막을 입힌다 (자료 화면 위에서도 자막이 보이게)
     base = "0:v"
+    if placements and len(placements) > OVERLAY_BATCH:
+        # 자료·카드가 많으면 입력마다 디코더가 떠서 메모리가 넘친다 (2026-12-08: 160개 겹치기에 13GB로 OOM).
+        # 몇십 개씩 나눠 미리 얹어 두고, 마지막에 자막과 소리만 입힌다
+        masks = broll.transition_masks(work / "masks") if any(p.tin or p.tout for p in placements) else None
+        cur = video
+        for k in range(0, len(placements), OVERLAY_BATCH):
+            part = placements[k:k + OVERLAY_BATCH]
+            nxt = work / f"video_ov{k // OVERLAY_BATCH}.mp4"
+            ov, b = broll.overlay_filters(part, 1, "0:v", masks, placements)
+            print(f"  자료·카드 얹기 {k + 1}~{k + len(part)} / {len(placements)}")
+            run(["ffmpeg", "-v", "error", "-y", "-i", str(cur), *broll.ffmpeg_inputs(part), "-filter_complex", ov,
+                 "-map", f"[{b}]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", str(nxt)])
+            if cur != video:
+                cur.unlink()
+            cur = nxt
+        inputs[1] = str(cur)
+        placements = []
     if placements:
         first = 4 if bgm else 3  # 영상, 대사, 효과음, (배경음악) 다음 입력부터
         inputs += broll.ffmpeg_inputs(placements)
