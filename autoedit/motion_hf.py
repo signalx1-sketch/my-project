@@ -544,7 +544,8 @@ def render(pptx: Path, work: Path, specs: dict | None = None, skip: set | None =
             return None
         total = spans[-1][1] + spans[-1][2] if spans else 0
         print(f"  HyperFrames로 모션 그래픽 카드 {len(cards)}장 렌더링 중 ({total:.0f}초 분량)...")
-        r = _hf(["render", "--quality", "delivery", "--output", str(allmp4)], folder)
+        # 카드가 많으면 한 시간 넘게 걸린다 (2026-12-08: 135장 878초가 3600초 제한에 걸림). 분량에 맞춰 늘린다
+        r = _hf(["render", "--quality", "delivery", "--output", str(allmp4)], folder, timeout=max(3600, int(total * 12)))
         if r.returncode != 0 or not allmp4.exists():
             print(f"  HyperFrames 렌더 실패, 기본 모션 카드로 대신합니다:\n{(r.stdout + r.stderr)[-1500:]}")
             return None

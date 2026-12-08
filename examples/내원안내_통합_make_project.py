@@ -55,7 +55,7 @@ C = [
                                "caption": "여러 곳을 거쳐 오십니다"}, None),
     ("피부과는 워낙 많고", {"kind": "icontext", "icon": "hospital", "text": ["아산·한림대·성모병원", "**대학병원도 거쳐 오십니다**"]}, None),
     ("그리고 스테로이드, 엘리델", {"kind": "tags", "title": "겨우 버티게 해 주는 약", "cards": [
-        {"head": "스테로이드", "text": "연고·주사", "icon": "syringe"}, {"head": "엘리델·프로토픽", "text": "면역 억제 연고", "icon": "pill-bottle"},
+        {"head": "스테로이드", "text": "연고·주사", "icon": "syringe"}, {"head": "엘리델·프로토픽", "text": "바르는 연고", "icon": "pill-bottle"},
         {"head": "사이폴·이소티논", "text": "먹는 약", "icon": "pill"}]}, None),
     ("이제 약을 좀 끊고 싶다", {"kind": "icontext", "icon": "pill", "text": ["평생 먹을 순 없으니", "**이제 끊고 싶다**"]}, 4),
     ("당신은 요거대로", {"kind": "bubble", "tone": "bad", "text": ["완치는 없으니", "평생 이대로 지내세요"],
@@ -69,7 +69,7 @@ C = [
         ["hospital", "대학병원 신약을 더 써 보고 싶다"], ["calendar", "생긴 지 한두 달 된 초기"],
         ["sparkles", "화장품·일상 관리로 나을 것 같다"]], "foot": "이런 분은 안 오셔도 됩니다"}, None),
     ("혹은 대학병원에서 신약", {"kind": "tags", "title": "대학병원 신약", "cards": [
-        {"head": "사이폴", "text": "면역 억제제", "icon": "pill"}, {"head": "듀피젠트", "text": "주사제", "icon": "syringe"},
+        {"head": "사이폴", "text": "면역억제제", "icon": "pill"}, {"head": "듀피젠트", "text": "주사제", "icon": "syringe"},
         {"head": "린버크", "text": "먹는 약", "icon": "tablets"}]}, None),
     ("그냥 저희 치료하지 말고", {"kind": "bubble", "tone": "good", "text": ["대학병원 먼저", "가 보세요"],
                            "note": "안 나으면 그때 오셔도 됩니다"}, None),
