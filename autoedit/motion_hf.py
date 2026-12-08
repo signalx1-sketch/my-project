@@ -558,7 +558,10 @@ def render(pptx: Path, work: Path, specs: dict | None = None, skip: set | None =
             # 편집기가 마지막 프레임을 늘릴 때 그 빈 화면이 슬라이드 내내 보인다
             # 첫 몇 프레임은 글자가 아직 투명해서 빈 화면처럼 보인다: 애니메이션이 조금 진행된 시점부터 쓴다
             f0, f1 = round(start * FPS) + PREROLL, round((start + dur) * FPS) - 1
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(allmp4),
+            # 긴 묶음 영상을 처음부터 디코드하면 카드가 많을 때 아주 느리다 (2026-12-08: 135장): 2초 앞에서 찾아 들어가 프레임 번호를 그만큼 뺀다
+            base = max(0, f0 - 2 * FPS)
+            f0, f1 = f0 - base, f1 - base
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{base / FPS:.6f}", "-i", str(allmp4),
                             "-vf", f"trim=start_frame={f0}:end_frame={f1},setpts=PTS-STARTPTS",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-an",
                             str(mp4)], check=True)
