@@ -109,6 +109,7 @@ def main():
     for w in words:  # 통째로 잘린 군말 단어는 자막에도 안 나오게
         if any(a <= w["s"] + 0.05 and w["e"] - 0.06 <= b for a, b in drawls):
             w["drop"] = True
+    cuts.HARD_HOLES = sorted(drawls)
     silences = sorted(set(silences) | set(nonspeech) | set(drawls))
     retakes = cuts.find_retakes(sentences, words)
     if retakes:

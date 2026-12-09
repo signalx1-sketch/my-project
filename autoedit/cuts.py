@@ -14,6 +14,7 @@ PAD_END = 0.14     # 잘린 구간 뒤쪽 여유 (말끝 잘림 방지)
 ONSET_BACK = 0.6   # 클립 시작을 앞 무음 끝까지 넓히는 최대 길이 (인식이 첫 낱말 시각을 잘못 잡아 첫머리가 잘리는 것 방지)
 TAIL_FWD = 0.3     # 클립 끝을 다음 무음 시작까지 넓히는 최대 길이
 MIN_CLIP = 0.35    # 이보다 짧은 조각은 버린다
+HARD_HOLES: list = []  # 단어를 되살리지 않는 컷 (군말·끈 모음·계획 컷). __main__이 채운다
 SILENCE_DB = -42   # 이보다 작은 소리는 무음으로 본다
 SILENCE_MIN = 0.25  # 이보다 긴 무음만 잘라낸다
 SILENCE_KEEP = 0.07  # 무음을 자를 때 앞뒤로 남기는 여유
@@ -298,4 +299,21 @@ def keep_ranges(words: list[dict], start: float, end: float,
         if ha is not None and 0 < ha - r[1] <= TAIL_FWD and (k == len(ranges) - 1 or ranges[k + 1][0] >= ha) \
                 and not any(r[1] + 0.05 < w["s"] < ha for w in words if not w.get("drop")):
             r[1] = ha
-    return [(round(s, 3), round(e, 3)) for s, e in ranges if e - s >= MIN_CLIP]
+    # 무음 컷이 작게 말한 단어를 반 넘게 먹거나 남은 조각이 MIN_CLIP보다 짧아 버려지면 문장 끝('거고요', '아토피죠')이 사라진다
+    # (2026-12-09, 무음 -38dB). 그런 단어는 단어 자리째 되살린다. 군말·끈 모음·계획 컷(HARD_HOLES)이 덮은 단어는 그대로 둔다
+    ranges = [r for r in ranges if r[1] - r[0] >= MIN_CLIP]
+    for w in spoken:
+        d = w["e"] - w["s"]
+        if d < 0.08 or any(a < w["e"] and w["s"] < b for a, b in HARD_HOLES):
+            continue
+        kept = sum(max(0.0, min(e, w["e"]) - max(s, w["s"])) for s, e in ranges)
+        if kept < 0.5 * d:
+            ranges.append([max(start, w["s"] - 0.03), min(end, w["e"] + 0.06)])
+    ranges.sort()
+    merged: list[list[float]] = []
+    for r in ranges:
+        if merged and r[0] <= merged[-1][1] + 0.02:
+            merged[-1][1] = max(merged[-1][1], r[1])
+        else:
+            merged.append(list(r))
+    return [(round(s, 3), round(e, 3)) for s, e in merged if e - s >= 0.12]
