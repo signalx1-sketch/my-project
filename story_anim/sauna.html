@@ -151,7 +151,7 @@ function circleAt(p, t, t0, cx, cy, r, col = RED, w = 16) {
     transform: `rotate(-100 ${cx} ${cy})`, filter: "url(#rough)" }, p);
 }
 // ── 장면 ──
-const INSET_SC = .7, INSET_FX = 432, INSET_FY = 690;
+const INSET_SC = .6, INSET_FX = 540, INSET_FY = 840;
 const INSET = { cx: 880, cy: 800, r: 140 };
 // 표지: 피부 얘기임이 바로 보이게 — 찜질방에서 빨개진 얼굴을 둥근 컷으로
 function coverInset(t) {
@@ -207,8 +207,8 @@ function thermo(p, x, y, h, v, op = 1) {
   const fh = (h - 30) * clamp(v);
   el("rect", { x: x - 18, y: y - fh, width: 36, height: fh + 20, rx: 18, fill: RED }, gg);
 }
-const LY1 = 1020, LY2 = 1180;   // 얼굴이 위쪽에 있는 그림이라 라벨은 아래쪽(스웨터 위)에
-function bottomShade() { el("rect", { x: 0, y: 860, width: W, height: 560, fill: "rgba(0,0,0,.28)" }); }
+const LY1 = 260, LY2 = 420;   // 얼굴이 화면 가운데라 라벨은 위쪽(머리 위)에
+function bottomShade() { el("rect", { x: 0, y: 0, width: W, height: 640, fill: "url(#topShade)" }); }
 
 // 0~1: 질문 → 불 끈 프라이팬에 데었다 (표지 + 역설 훅)
 const PAN = [560, 1180];
@@ -241,23 +241,23 @@ function sceneSame(t) {
   pop(stage, t, Wd("비슷합니다."), 540, LY2, "비슷합니다", 116, YEL, { sw: 14 });
 }
 // 4: 사우나·찜질방 → 얼굴 속까지 열이 차오름 (온도계)
-const SC = { l: [205, 760], r: [643, 760] };
+const SC = { l: [330, 930], r: [800, 930] };
 function sceneSauna(t) {
   const tc = Wd("차오르죠.");
   ill("im3", t, L(3), L(5), { y0: 0, y1: 70 });
   bottomShade();
   pill(stage, t, L(4) + .05, 540, LY1 - 40, "사우나·찜질방", 70, "rgba(90,20,5,.85)", { rot: -3 });
   const v = ease(seg(t, L(4) + .2, tc + .3));
-  thermo(stage, 950, 1330, 420, .15 + .85 * v, clamp(seg(t, L(4), L(4) + .3) * 3));
-  heat(stage, t, L(4) + .3, 420, 560, 3, "#FF6A3D", 180, 160);
+  thermo(stage, 960, 1300, 420, .15 + .85 * v, clamp(seg(t, L(4), L(4) + .3) * 3));
+  heat(stage, t, L(4) + .3, 540, 700, 3, "#FF6A3D", 200, 160);
   if (t >= tc) {
-    pop(stage, t, tc, 470, LY2 + 10, "얼굴 속까지 열", 96, "#FF7A6B", { sw: 13 });
+    pop(stage, t, tc, 540, LY2 + 10, "얼굴 속까지 열", 96, "#FF7A6B", { sw: 13 });
     circleAt(stage, t, tc + .05, SC.l[0], SC.l[1], 85);
     circleAt(stage, t, tc + .15, SC.r[0], SC.r[1], 85);
   }
 }
 // 5: 찬바람을 쐬어도 안쪽 열은 안 빠짐
-const CC = { l: [200, 690], r: [610, 665] };
+const CC = { l: [435, 975], r: [645, 975] };
 function sceneCold(t) {
   const tw = Wd("찬바람을") - .1, ti = Wd("안쪽");
   ill("im4", t, L(5), L(6), { y0: 0, y1: 60 });
@@ -271,23 +271,23 @@ function sceneCold(t) {
   pill(stage, t, tw, 540, LY1 - 40, "찬바람 쐬어도", 68, "rgba(15,40,90,.88)", { rot: -3 });
   if (t >= ti) {
     heat(stage, t, ti, CC.r[0], CC.r[1] - 70, 2, "#FF6A3D", 60, 130);
-    circleAt(stage, t, ti, CC.r[0], CC.r[1], 80);
+    circleAt(stage, t, ti, CC.r[0], CC.r[1], 70);
     pop(stage, t, ti + .05, 540, LY2 + 10, "안쪽 열은 그대로", 100, "#FF7A6B", { sw: 13 });
   }
 }
 // 6: 저녁까지 얼굴이 빨갛게 남아 있다
-const MC = { l: [540, 875], r: [945, 875] };
+const MC = { l: [510, 975], r: [795, 990] };
 function sceneEvening(t) {
   const tr = Wd("빨갛게");
   ill("im5", t, L(6), L(7), { y0: 0, y1: 50 });
   bottomShade();
   flash(t, L(6), "#fff", .1);
-  pop(stage, t, Wd("저녁까지", L(6) + .3), 540, LY1 + 40, "밤 9시에도", 104, "#FFFFFF", { sw: 13 });
+  pop(stage, t, Wd("저녁까지", L(6) + .3), 400, LY1 + 20, "밤 9시에도", 104, "#FFFFFF", { sw: 13 });
   if (t >= tr) {
-    pop(stage, t, tr, 540, LY2 + 40, "빨갛게 남음", 112, "#FF7A6B", { sw: 14 });
-    circleAt(stage, t, tr + .05, MC.l[0], MC.l[1], 80);
-    circleAt(stage, t, tr + .15, MC.r[0], MC.r[1], 80);
-    circleAt(stage, t, tr + .3, 868, 310, 150, YEL, 12);   // 시계
+    pop(stage, t, tr, 420, LY2 + 20, "빨갛게 남음", 112, "#FF7A6B", { sw: 14 });
+    circleAt(stage, t, tr + .05, MC.l[0], MC.l[1], 70);
+    circleAt(stage, t, tr + .15, MC.r[0], MC.r[1], 70);
+    circleAt(stage, t, tr + .3, 900, 150, 130, YEL, 12);   // 시계
   }
 }
 // 7: 자주 반복되면 가라앉는 데 점점 더 오래 걸림 (막대그래프)
@@ -343,11 +343,11 @@ function sceneRule(t) {
 function sceneEnd(t) {
   ill("im8", t, L(11), C().total, { y0: 30, y1: 70 });
   bottomShade();
-  pop(stage, t, L(11), 540, LY1 - 40, "찜질방만 다녀오면", 92, "#FFFFFF", { from: 1.3 });
-  pop(stage, t, Wd("안", L(11) + .6) > L(11) ? Wd("가라앉는", L(11) + .6) : L(11) + .6, 540, LY1 + 100, "얼굴 빨개지는 분께", 92, YEL, { from: 1.3 });
+  pop(stage, t, L(11), 540, LY1, "찜질방만 다녀오면", 92, "#FFFFFF", { from: 1.3 });
+  pop(stage, t, Wd("안", L(11) + .6) > L(11) ? Wd("가라앉는", L(11) + .6) : L(11) + .6, 540, LY2, "얼굴 빨개지는 분께", 92, YEL, { from: 1.3 });
   if (t >= Wd("보내")) {
     const u = seg(t, Wd("보내"), Wd("보내") + .3);
-    const gg = g(stage, `translate(540 1290) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    const gg = g(stage, `translate(540 1250) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
     el("rect", { x: -300, y: -78, width: 600, height: 156, rx: 78, fill: YEL, filter: "url(#sh)" }, gg);
     txt(gg, -20, 4, "보내 주세요", 70, "#1A1714", { sw: 0 });
     el("path", { d: "M175 -30 l40 30 l-40 30 M120 0 h92", stroke: "#1A1714", "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
