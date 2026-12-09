@@ -20,7 +20,9 @@ BG = "deliverables/내원안내_통합/card_bg/"
 GREEN, RED, GRAY, ORANGE = "#52B788", "#E63946", "#8A8A8A", "#d9822b"
 
 IMG = "deliverables/내원안내_통합/img/"
-CASE = "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/"  # 환자 사례 사진은 레포에 올리지 않는다
+# 환자 사례 사진은 레포에 올리지 않는다. 원본 캡처 두 장은 드라이브 비공개 폴더 '작업백업_내원안내통합'에 있다 (2026-12-09).
+# 크롭: case1(2010년 5월→9월) = 사례_2010_5월_9월.jpg, case2(2017년 2월→2018년 1월 아토피) = 사례_아토피_2017_2018.jpg
+CASE = os.environ.get("NAEWON_CASE", "/tmp/claude-0/s/803802698624/scratchpad/nw/case/")
 
 
 def full(src, bg=5):
