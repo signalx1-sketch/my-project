@@ -504,7 +504,7 @@
  },
  "47": {
   "kind": "image",
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case_strip.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case_strip.jpg",
   "title": "내원 치료 사례"
  },
  "48": {
@@ -715,7 +715,7 @@
  "67": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_before.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_before.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -723,7 +723,7 @@
  "68": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_raw_before.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_raw_before.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -731,7 +731,7 @@
  "69": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1_raw_after.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_raw_after.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -747,7 +747,7 @@
  "71": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case1.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -805,7 +805,7 @@
  "77": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -813,7 +813,7 @@
  "78": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2_raw_before.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2_raw_before.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
@@ -821,7 +821,7 @@
  "79": {
   "kind": "image",
   "full": true,
-  "src": "/tmp/claude-0/-home-user-my-project/cdf7cb7b-c330-5dbc-b6f2-45320596bd58/scratchpad/p17/case2_raw_after.jpg",
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2_raw_after.jpg",
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
   "bg_blur": 9,
   "bg_bright": 0.6
