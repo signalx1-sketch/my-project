@@ -203,6 +203,20 @@
   "keep": true
  },
  {
+  "at": 234,
+  "offset": 0.0,
+  "asset": "영상_지친_홍조_여성_소파.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 236,
+  "offset": 3.75,
+  "asset": "영상_밤책상_병원영수증_한약봉지_한숨쉬는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 72,
   "offset": 2.09,
   "asset": "영상_현미경_피부_조직_단면_흑백_400배.mp4",
