@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: G; src: url("../fonts/GmarketSansBold.otf"); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+svg { display: block; font-family: G, sans-serif; }
+text { paint-order: stroke; stroke-linejoin: round; }
+</style></head>
+<body>
+<!-- 대본 46 「빨리 대답해 보세요」 뒤집힌 날 하나 더 바르기 — 참여 퀴즈형(틀 D) 첫 편. chin.html 앞부분을 가져옴. 전체 화면 1080x1920.
+     장면 조명: 밤 욕실 거울(표지) → 보라 퀴즈 무대 → 붉은 클로즈업 → 정답 카드 → 밤 화장대 → 휴대폰 불빛 → 스탠드 침실 → 아침 창가. -->
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="45%" r="78%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/>
+    </radialGradient>
+    <linearGradient id="topShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d1d22"/><stop offset=".35" stop-color="#55555f"/><stop offset=".6" stop-color="#3a3a42"/><stop offset="1" stop-color="#141418"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+    </filter>
+    <image id="im1" href="../data/story/quiz/img/1_cover.jpg" width="1080" height="1920"/>
+    <image id="im2" href="../data/story/quiz/img/2_quiz.jpg" width="1080" height="1920"/>
+    <image id="im3" href="../data/story/quiz/img/3_red.jpg" width="1080" height="1920"/>
+    <image id="im4" href="../data/story/quiz/img/4_vanity.jpg" width="1080" height="1920"/>
+    <image id="im5" href="../data/story/quiz/img/5_phone.jpg" width="1080" height="1920"/>
+    <image id="im6" href="../data/story/quiz/img/6_down.jpg" width="1080" height="1920"/>
+    <image id="im7" href="../data/story/quiz/img/7_clear.jpg" width="1080" height="1920"/>
+    <image id="baBg" href="../data/story/quiz/img/ba_bg.jpg" width="1080" height="1920"/>
+    <image id="baCard" href="../data/story/quiz/img/ba_card.png" width="1080" height="1920"/>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+    <filter id="bigBlur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <g id="stage"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg", W = 1080, H = 1920;
+const stage = document.getElementById("stage");
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeIn = x => { x = clamp(x); return x * x * x; };
+const outBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function el(tag, at, parent = stage) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in at) if (at[k] !== undefined) e.setAttribute(k, at[k]);
+  parent.appendChild(e); return e;
+}
+function g(parent, tr = "", op = 1) { return el("g", { transform: tr, opacity: op }, parent); }
+function txt(p, x, y, s, size, fill, o = {}) {
+  const e = el("text", { x, y, "font-size": size, fill, "text-anchor": o.anchor || "middle", "dominant-baseline": "central",
+    stroke: o.stroke || "rgba(0,0,0,.55)", "stroke-width": o.sw ?? Math.round(size * .09), "letter-spacing": o.ls || 0 }, p);
+  e.textContent = s; return e;
+}
+// 글자 팝인: 크게 → 제자리 (한 번만)
+function pop(p, t, t0, x, y, s, size, fill, o = {}) {
+  if (t < t0) return null;
+  const u = seg(t, t0, t0 + .28), sc = lerp(o.from ?? 1.8, 1, outBack(u)), op = clamp(u * 4);
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${o.rot || 0})`, op * (o.op ?? 1));
+  txt(gg, 0, 0, s, size, fill, o); return gg;
+}
+const C = () => window.CUES;
+const L = i => C().line[i];
+const Wd = (k, alt) => (C().word[k] ?? C().word[alt] ?? 0);
+const W2 = k => (C().word2[k] ?? C().word[k]);
+
+function bg(top, bot, glowCol, gy = 900, glowOp = .5) {
+  const id = "bgG" + top.replace("#", "") + bot.replace("#", "");
+  if (!document.getElementById(id)) {
+    const d = document.querySelector("defs");
+    const lg = el("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": top }, lg); el("stop", { offset: 1, "stop-color": bot }, lg);
+  }
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: `url(#${id})` });
+  if (glowCol) {
+    const gl = g(stage, "", glowOp);
+    el("ellipse", { cx: 540, cy: gy, rx: 640, ry: 560, fill: glowCol, filter: "url(#blur)", opacity: .55 }, gl);
+    el("ellipse", { cx: 540, cy: gy, rx: 760, ry: 700, fill: "url(#glow)" }, gl);
+  }
+}
+function finish() {
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#vig)" });
+  el("rect", { x: 0, y: 0, width: W, height: H, filter: "url(#grain)" });
+}
+
+// 일러스트: 화면보다 살짝 크게(고정) 깔고 천천히 위아래로 흐름 (줌 없음), 흔들림은 dx/dy
+function ill(id, t, t0, t1, o = {}) {
+  const u = seg(t, t0, t1), S = 1.08, ox = (W * S - W) / 2;
+  const y = -lerp(o.y0 ?? 0, o.y1 ?? (H * S - H), u) + (o.dy || 0);
+  const gg = g(stage, `translate(${-ox + (o.dx || 0)} ${y}) scale(${S})`, o.op ?? 1);
+  el("use", { href: "#" + id, filter: o.blur ? "url(#bigBlur)" : undefined }, gg);
+  if (o.dim) el("rect", { x: 0, y: 0, width: W, height: H, fill: "#000", opacity: o.dim });
+}
+function shakeAt(t, t0, amp = 22, k = 6) {
+  if (t < t0) return [0, 0];
+  const e = amp * Math.exp(-k * (t - t0));
+  return [Math.sin(t * 61) * e, Math.cos(t * 47) * e];
+}
+function flash(t, t0, col = "#fff", d = .14) {
+  if (t >= t0 && t < t0 + d) el("rect", { x: 0, y: 0, width: W, height: H, fill: col, opacity: .55 * (1 - (t - t0) / d) });
+}
+// 「퉤!」 같은 터지는 말풍선
+function burst(p, t, t0, x, y, s, col, rot, size = 86) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .28), sc = lerp(1.7, 1, outBack(u));
+  const gg = g(p, `translate(${x} ${y}) scale(${sc}) rotate(${rot})`, clamp(u * 4));
+  let d = "";
+  const R = size / 86;
+  for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, r = (i % 2 ? 150 : 200) * R; d += (i ? "L" : "M") + (Math.cos(a) * r * 1.5) + " " + (Math.sin(a) * r * .75); }
+  el("path", { d: d + "Z", fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 0, s, size, "#fff", { sw: 10 });
+}
+// 둥근 라벨(알약 모양)
+function pill(p, t, t0, x, y, s, size, col, o = {}) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .3);
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(1.5, 1, outBack(u))}) rotate(${o.rot || 0})`, clamp(u * 4));
+  const w = s.length * size * .95 + 90;
+  el("rect", { x: -w / 2, y: -size * .9, width: w, height: size * 1.8, rx: size * .9, fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 3, s, size, o.fg || "#fff", { sw: 0 });
+}
+
+// ── 펜 연출 (유리컵 편에서 가져옴) ─────────────────────
+const RED = "#FF3B30", YEL = "#FBC600";
+function pen(p, t, t0, d, col = RED, w = 14, dur = .35) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + dur));
+  el("path", { d, stroke: col, "stroke-width": w, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round",
+    pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 - u, filter: "url(#rough)" }, p);
+}
+function circleAt(p, t, t0, cx, cy, r, col = RED, w = 16) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + .4)), c = 2 * Math.PI * r;
+  el("circle", { cx, cy, r, fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": c, "stroke-dashoffset": c * (1 - u),
+    transform: `rotate(-100 ${cx} ${cy})`, filter: "url(#rough)" }, p);
+}
+// ── 장면 ──
+// 좌표는 1080 기준 일러스트 px → 화면 ≈ x*1.08-43, y*1.08-(흐름)
+const INSET_SC = .9, INSET_FX = 540, INSET_FY = 1000;
+const INSET = { cx: 860, cy: 1230, r: 160 };
+// 표지: 피부 얘기임이 바로 보이게 — 빨갛게 뒤집힌 볼을 둥근 컷으로
+function coverInset(t) {
+  const { cx, cy, r } = INSET;
+  const u = outBack(seg(t, .25, .55));
+  const gg = g(stage, `translate(${cx} ${cy}) scale(${u}) translate(${-cx} ${-cy})`);
+  el("circle", { cx, cy: cy + 10, r: r + 10, fill: "#000", opacity: .35, filter: "url(#blur)" }, gg);
+  const cp = el("clipPath", { id: "cv" }, gg); el("circle", { cx, cy, r }, cp);
+  const im = g(gg); im.setAttribute("clip-path", "url(#cv)");
+  const sc = INSET_SC, fx = INSET_FX, fy = INSET_FY;
+  el("use", { href: "#im3", transform: `translate(${cx - fx * sc} ${cy - fy * sc}) scale(${sc})` }, im);
+  el("circle", { cx, cy, r, fill: "none", stroke: "#FBC600", "stroke-width": 12 }, gg);
+}
+function coverShade() {
+  if (!document.getElementById("cvShade")) {
+    const lg = el("linearGradient", { id: "cvShade", x1: 0, y1: 0, x2: 0, y2: 1 }, document.querySelector("defs"));
+    for (const [o, a] of [[0, .9], [.45, .82], [.75, .45], [1, 0]]) el("stop", { offset: o, "stop-color": "#0B1024", "stop-opacity": a }, lg);
+  }
+  el("rect", { x: 0, y: 0, width: W, height: 1000, fill: "url(#cvShade)" });
+}
+function xMark(p, t, t0, x, y, w = 200, h = 90) {
+  if (t < t0) return;
+  pen(p, t, t0, `M${x - w} ${y - h} L${x + w} ${y + h}`, RED, 22, .18);
+  pen(p, t, t0 + .12, `M${x + w} ${y - h} L${x - w} ${y + h}`, RED, 22, .18);
+}
+function check(p, t, t0, x, y, s, size = 58) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .3), w = s.length * size * .95 + 150;
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+  el("rect", { x: -w / 2, y: -70, width: w, height: 140, rx: 70, fill: "#fff", filter: "url(#sh)" }, gg);
+  el("circle", { cx: -w / 2 + 75, cy: 0, r: 40, fill: "#12B886" }, gg);
+  el("path", { d: `M${-w / 2 + 55} 0 l15 17 l30 -34`, stroke: "#fff", "stroke-width": 12, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  txt(gg, 45, 3, s, size, "#103B33", { sw: 0 });
+}
+// 화살표 (x1,y1)→(x2,y2), 그려지듯
+function arrow(p, t, t0, x1, y1, x2, y2, col = RED, w = 16) {
+  if (t < t0) return;
+  const u = ease(seg(t, t0, t0 + .3)), x = lerp(x1, x2, u), y = lerp(y1, y2, u);
+  const a = Math.atan2(y - y1, x - x1), h = 34;
+  el("path", { d: `M${x1} ${y1} L${x} ${y} M${x - h * Math.cos(a - .5)} ${y - h * Math.sin(a - .5)} L${x} ${y} L${x - h * Math.cos(a + .5)} ${y - h * Math.sin(a + .5)}`,
+    stroke: col, "stroke-width": w, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round", filter: "url(#sh)" }, p);
+}
+// 아지랑이(열기): x 둘레에서 위로 피어오르는 물결선
+function heat(p, t, t0, x, y, n = 3, col = "#FF8A3D", span = 120, len = 170) {
+  if (t < t0) return;
+  const op = clamp(seg(t, t0, t0 + .3));
+  for (let i = 0; i < n; i++) {
+    const ph = ((t - t0) * .9 + i / n) % 1, xx = x + (i - (n - 1) / 2) * span / Math.max(1, n - 1) * 2, yy = y - ph * 60;
+    const d = [];
+    for (let k = 0; k <= 8; k++) d.push(`${xx + Math.sin(k * 1.1 + t * 7 + i) * 14} ${yy - k * len / 8}`);
+    el("path", { d: "M" + d.join(" L"), stroke: col, "stroke-width": 10, fill: "none", "stroke-linecap": "round",
+      opacity: op * Math.sin(ph * Math.PI) * .9, filter: "url(#sh)" }, p);
+  }
+}
+const LY1 = 260, LY2 = 420;   // 얼굴이 화면 가운데라 라벨은 위쪽(머리 위)에
+function topShade(h = 640) { el("rect", { x: 0, y: 0, width: W, height: h, fill: "url(#topShade)" }); }
+
+const sx = x => x * 1.08 - 43, sy = (y, s = 20) => y * 1.08 - s;   // 일러스트(1080 기준) → 화면
+
+// 번호 배지 (1·2·3)
+function badge(p, t, t0, x, y, n, r = 62, col = YEL) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .28);
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(1.7, 1, outBack(u))})`, clamp(u * 4));
+  el("circle", { cx: 0, cy: 0, r, fill: col, stroke: "#1A1714", "stroke-width": 7, filter: "url(#sh)" }, gg);
+  txt(gg, 0, 4, String(n), r * 1.15, "#1A1714", { sw: 0 });
+}
+// 말풍선 (대사)
+function bubble(p, t, t0, x, y, lines, size = 56) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .3);
+  const w = Math.max(...lines.map(s => s.length)) * size * .98 + 90, h = lines.length * size * 1.35 + 60;
+  const gg = g(p, `translate(${x} ${y}) scale(${lerp(.6, 1, outBack(u))})`, clamp(u * 4));
+  el("path", { d: `M${-w / 2 + 40} ${-h / 2} H${w / 2 - 40} Q${w / 2} ${-h / 2} ${w / 2} ${-h / 2 + 40} V${h / 2 - 40} Q${w / 2} ${h / 2} ${w / 2 - 40} ${h / 2} H${60} L${10} ${h / 2 + 60} L${0} ${h / 2} H${-w / 2 + 40} Q${-w / 2} ${h / 2} ${-w / 2} ${h / 2 - 40} V${-h / 2 + 40} Q${-w / 2} ${-h / 2} ${-w / 2 + 40} ${-h / 2} Z`,
+    fill: "#fff", stroke: "#1A1714", "stroke-width": 6, filter: "url(#sh)" }, gg);
+  lines.forEach((s, i) => txt(gg, 0, (i - (lines.length - 1) / 2) * size * 1.35, s, size, "#1A1714", { sw: 0 }));
+}
+// 세로 칸: 이미지 id의 (fx,fy) 지점을 칸 가운데로
+function column(p, id, cx, y0, w, h, fx, fy, sc, o = {}) {
+  const gg = g(p, "", o.op ?? 1);
+  const cid = "col" + Math.round(cx) + "_" + id;
+  if (!document.getElementById(cid)) { const cp = el("clipPath", { id: cid }, document.querySelector("defs")); el("rect", { x: cx - w / 2, y: y0, width: w, height: h, rx: 28 }, cp); }
+  el("rect", { x: cx - w / 2 - 8, y: y0 - 8, width: w + 16, height: h + 16, rx: 34, fill: o.frame || "#fff", filter: "url(#sh)" }, gg);
+  const im = g(gg); im.setAttribute("clip-path", `url(#${cid})`);
+  el("use", { href: "#" + id, transform: `translate(${cx - fx * sc} ${y0 + h / 2 - fy * sc}) scale(${sc})` }, im);
+  if (o.dim) el("rect", { x: cx - w / 2, y: y0, width: w, height: h, rx: 28, fill: "#000", opacity: o.dim }, gg);
+  return gg;
+}
+
+// 퀴즈 타이머 막대 (화면 아래, 자막 밑) — 질문마다 다시 참
+function timer(t, t0, t1) {
+  if (t < t0 || t > t1 + .1) return;
+  const u = seg(t, t0, t1), w = 800 * (1 - u);
+  const col = u < .5 ? YEL : u < .8 ? "#FF9F1C" : RED;
+  const gg = g(stage, "", clamp(seg(t, t0, t0 + .12)));
+  el("rect", { x: 140, y: 1672, width: 800, height: 40, rx: 20, fill: "rgba(255,255,255,.18)" }, gg);
+  el("rect", { x: 140, y: 1672, width: Math.max(0, w), height: 40, rx: 20, fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 540, 1625, String(Math.max(1, Math.ceil((1 - u) * 3))), 52, "#fff", { sw: 6 });
+}
+// 화장품 병 (상표 없음): kind 0 토너 · 1 에센스(스포이트) · 2 크림 통
+function bottle(p, x, y, kind, sc = 1) {
+  const gg = g(p, `translate(${x} ${y}) scale(${sc})`);
+  const st = { stroke: "#1A1714", "stroke-width": 8, "stroke-linejoin": "round" };
+  if (kind === 0) {
+    el("rect", { x: -110, y: -260, width: 220, height: 420, rx: 40, fill: "#BFE3F2", ...st, filter: "url(#sh)" }, gg);
+    el("rect", { x: -60, y: -340, width: 120, height: 90, rx: 18, fill: "#F4F4F6", ...st }, gg);
+    el("rect", { x: -80, y: -120, width: 160, height: 150, rx: 16, fill: "#fff", opacity: .85 }, gg);
+    el("rect", { x: -80, y: -40, width: 160, height: 10, rx: 5, fill: "#9CC8DA" }, gg);
+  } else if (kind === 1) {
+    el("rect", { x: -100, y: -200, width: 200, height: 360, rx: 50, fill: "#F2C27A", ...st, filter: "url(#sh)" }, gg);
+    el("rect", { x: -48, y: -280, width: 96, height: 90, rx: 14, fill: "#3B3B44", ...st }, gg);
+    el("ellipse", { cx: 0, cy: -310, rx: 46, ry: 50, fill: "#1A1714" }, gg);
+    el("rect", { x: -70, y: -60, width: 140, height: 120, rx: 14, fill: "#fff", opacity: .8 }, gg);
+  } else {
+    el("rect", { x: -190, y: -110, width: 380, height: 220, rx: 50, fill: "#FBEFF4", ...st, filter: "url(#sh)" }, gg);
+    el("rect", { x: -200, y: -170, width: 400, height: 90, rx: 30, fill: "#E9A6BE", ...st }, gg);
+    el("rect", { x: -120, y: -30, width: 240, height: 80, rx: 14, fill: "#fff", opacity: .9 }, gg);
+  }
+  return gg;
+}
+function rule(p, t, t0, y) {
+  pop(p, t, t0, 540, y, "뒤집힌 날엔", 84, "#FFFFFF", { sw: 11 });
+  pop(p, t, t0 + .2, 540, y + 108, "새로 안 바르기", 104, YEL, { sw: 14 });
+}
+
+// 0: 질문 표지 (빨갛게 뒤집힌 얼굴) → 1: 빨리 대답해 보세요 (퀴즈 무대)
+function sceneCover(t) {
+  if (t < L(1)) ill("im1", t, 0, L(1), { y0: 0, y1: 40 });
+  else { ill("im2", t, L(1), L(2), { y0: 40, y1: 80 }); flash(t, L(1), "#c9a8ff", .12); timer(t, L(1), L(2)); }
+  if (t < C().cover_end + .05) coverShade();
+  else pop(stage, t, C().cover_end, 540, LY1, "빨리 대답!", 120, YEL, { sw: 15 });
+}
+// 2: 세안하고 뭐 바르죠? 그다음엔요? 그다음엔요? — 병 3개 하드 컷
+function sceneQuiz(t) {
+  bg("#1B0F3A", "#3A1E6B", "#A77BFF", 900, .5);
+  const ts = [L(2), Wd("그다음엔요?"), W2("그다음엔요?")], labs = ["세안 후엔?", "그다음엔?", "그다음엔?"];
+  let k = 0; for (let i = 0; i < 3; i++) if (t >= ts[i]) k = i;
+  const end = k < 2 ? ts[k + 1] : L(3);
+  flash(t, ts[k], "#fff", .1);
+  const u = outBack(seg(t, ts[k], ts[k] + .3));
+  el("ellipse", { cx: 540, cy: 1230, rx: 300, ry: 50, fill: "#000", opacity: .35, filter: "url(#blur)" });
+  bottle(stage, 540, 1000 + (1 - u) * 80, k, 1.25 * lerp(.7, 1, u));
+  badge(stage, t, ts[k], 140, 160, k + 1);
+  pop(stage, t, ts[k] + .02, 560, LY1 + 20, labs[k], 120, "#FFFFFF", { sw: 15 });
+  pop(stage, t, ts[k] + .15, 830, 640, "?", 200, YEL, { sw: 18, rot: 12 });
+  timer(t, ts[k], end);
+  finish();
+}
+// 3: 자, 얼굴이 빨갛게 뒤집혔습니다. 뭘 해야 할까요? (함정 질문 + 쉼)
+function sceneTrap(t) {
+  const tq = Wd("뭘");
+  const [dx, dy] = shakeAt(t, Wd("뒤집혔습니다."), 16, 6);
+  ill("im3", t, L(3), L(4), { y0: 20, y1: 60, dx, dy });
+  topShade(620);
+  flash(t, L(3), "#ff6b5b", .14);
+  pop(stage, t, L(3) + .05, 540, LY1, "얼굴이 뒤집혔다!", 104, "#FFFFFF", { sw: 13 });
+  if (t >= tq) {
+    pop(stage, t, tq, 540, LY2, "뭘 해야 할까?", 112, YEL, { sw: 15 });
+    bubble(stage, t, tq + .35, 760, 1180, ["진정 크림?"], 60);
+    timer(t, tq, L(4) - .05);
+  }
+  const ts = L(4) - .32;
+  if (t >= ts) pen(stage, t, ts, "M590 1192 L930 1168", RED, 18, .2);
+}
+// 4: 맞아요. 하나 더 바르는 게 아니라, 하나 빼는 거죠. — 정답 카드
+function card(p, t, t0, y, s, col) {
+  if (t < t0) return;
+  const u = seg(t, t0, t0 + .35);
+  const gg = g(p, `translate(540 ${y}) scale(${lerp(0, 1, outBack(u))} 1)`, clamp(u * 3));
+  el("rect", { x: -400, y: -120, width: 800, height: 240, rx: 40, fill: col, filter: "url(#sh)" }, gg);
+  txt(gg, 40, 4, s, 96, "#fff", { sw: 0 });
+  return gg;
+}
+function sceneAnswer(t) {
+  bg("#0E1A2E", "#17324A", "#5FD3B0", 1000, .35);
+  pop(stage, t, L(4) + .02, 540, LY1, "맞아요!", 130, YEL, { sw: 16 });
+  const ta = Wd("하나"), tb = Wd("빼는");
+  card(stage, t, ta, 720, "하나 더 바르기", "#3A3A46");
+  xMark(stage, t, Wd("아니라,", "아니라"), 540, 720, 330, 90);
+  card(stage, t, tb - .1, 1060, "하나 빼기", "#12B886");
+  if (t >= tb) {
+    const gg = g(stage, "", clamp(seg(t, tb, tb + .2)));
+    el("circle", { cx: 220, cy: 1060, r: 56, fill: "#fff" }, gg);
+    pen(gg, t, tb, "M190 1060 l22 26 l44 -52", "#12B886", 16, .25);
+    flash(t, tb, "#bff5e0", .12);
+  }
+  finish();
+}
+// 5: 근데 피부가 급해지면, 아는 것도 틀립니다.
+function sceneRush(t) {
+  const tw = Wd("틀립니다.", "틀립니다");
+  const [dx, dy] = shakeAt(t, tw, 22, 6);
+  ill("im3", t, L(5), L(6), { y0: 60, y1: 90, dim: .45, dx, dy });
+  topShade(620);
+  pop(stage, t, L(5) + .05, 540, LY1, "피부가 급해지면", 100, "#FFFFFF", { sw: 13 });
+  if (t >= tw - .35) pop(stage, t, tw - .35, 540, LY2, "아는 것도 틀린다", 104, "#FF6B5B", { sw: 14 });
+  if (t >= tw) { flash(t, tw, "#ff5a4a", .12); burst(stage, t, tw + .05, 540, 1150, "땡!", "#E03131", -6, 96); }
+}
+// 6: 진정 크림, 앰플, 시트팩까지. 급할수록 손이 먼저 바르거든요. — 쌓이는 화장대
+function sceneVanity(t) {
+  ill("im4", t, L(6), L(7), { y0: 0, y1: 40 });
+  topShade(600);
+  const it = [[Wd("진정"), "진정 크림"], [Wd("앰플,", "앰플"), "앰플"], [Wd("시트팩까지.", "시트팩까지"), "시트팩"]];
+  it.forEach(([t0, s], i) => {
+    if (t < t0) return;
+    const u = seg(t, t0, t0 + .25), yy = 1180 - i * 150;
+    const gg = g(stage, `translate(270 ${lerp(yy - 260, yy, easeIn(u))})`, clamp(u * 4));
+    const w = s.length * 60 + 90;
+    el("rect", { x: -w / 2, y: -55, width: w, height: 110, rx: 55, fill: ["#E9A6BE", "#F2C27A", "#9CD3E6"][i], stroke: "#1A1714", "stroke-width": 6, filter: "url(#sh)" }, gg);
+    txt(gg, 0, 3, s, 60, "#1A1714", { sw: 0 });
+  });
+  const tg = Wd("급할수록");
+  if (t >= tg) {
+    pop(stage, t, tg, 540, LY1, "급할수록", 104, "#FFFFFF", { sw: 13 });
+    pop(stage, t, Wd("손이") || tg + .3, 540, LY2, "손이 먼저 바른다", 100, YEL, { sw: 14 });
+  } else pop(stage, t, L(6) + .05, 540, LY1, "+1  +1  +1", 104, "#FFFFFF", { sw: 13 });
+}
+// 7: 새 제품 결제하려고 해요? 일단 내려놓으세요.
+function scenePhone(t) {
+  const td = Wd("일단");
+  if (t < td) {
+    ill("im5", t, L(7), td, { y0: 0, y1: 30 });
+    topShade(600);
+    pop(stage, t, L(7) + .05, 540, LY1, "급해서", 100, "#FFFFFF", { sw: 13 });
+    const tp = Wd("결제하려고");
+    if (t >= tp) {
+      pop(stage, t, tp, 540, LY2, "새 제품 결제?", 112, YEL, { sw: 15 });
+      circleAt(stage, t, tp + .1, sx(840), sy(1160, 15), 120);
+    }
+  } else {
+    ill("im6", t, td, L(8), { y0: 0, y1: 30 });
+    topShade(600);
+    flash(t, td, "#fff3d6", .12);
+    pop(stage, t, td + .05, 540, LY1, "일단", 110, "#FFFFFF", { sw: 14 });
+    pop(stage, t, td + .2, 540, LY2, "내려놓기", 130, YEL, { sw: 16 });
+    check(stage, t, Wd("내려놓으세요.", "내려놓으세요"), 540, 1240, "결제 멈춤");
+  }
+}
+// 8: 뒤집힌 날엔, 새로 바르지 않는다. — 규칙 + 비포앤애프터
+function scenePhoto(t) {
+  el("use", { href: "#baBg" });
+  el("use", { href: "#baCard" });
+  rule(stage, t, C().photo[0] + .05, 120);
+}
+// 9: 급하면 장바구니부터 여는 분께 보내 주세요
+function sceneEnd(t) {
+  ill("im7", t, L(9), C().total, { y0: 30, y1: 70 });
+  topShade(760); topShade(520);
+  pop(stage, t, L(9) + .05, 540, LY1, "급하면 장바구니부터?", 88, "#FFFFFF", { sw: 12 });
+  pop(stage, t, L(9) + .25, 540, LY2, "그분께 이 영상", 110, YEL, { sw: 15 });
+  const tb = Wd("보내");
+  if (t >= tb) {
+    const u = seg(t, tb, tb + .3);
+    const gg = g(stage, `translate(540 1250) scale(${lerp(1.5, 1, outBack(u))})`, clamp(u * 4));
+    el("rect", { x: -300, y: -78, width: 600, height: 156, rx: 78, fill: YEL, filter: "url(#sh)" }, gg);
+    txt(gg, -20, 4, "보내 주세요", 70, "#1A1714", { sw: 0 });
+    el("path", { d: "M175 -30 l40 30 l-40 30 M120 0 h92", stroke: "#1A1714", "stroke-width": 14, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, gg);
+  }
+  flash(t, L(9), "#fff", .1);
+}
+
+function render(t) {
+  stage.innerHTML = "";
+  const ph = C().photo;
+  if (t >= ph[0] && t < ph[1]) { scenePhoto(t); finish(); return; }
+  if (t < L(2)) sceneCover(t);
+  else if (t < L(3)) { sceneQuiz(t); return; }
+  else if (t < L(4)) sceneTrap(t);
+  else if (t < L(5)) { sceneAnswer(t); return; }
+  else if (t < L(6)) sceneRush(t);
+  else if (t < L(7)) sceneVanity(t);
+  else if (t < L(8)) scenePhone(t);
+  else sceneEnd(t);
+  finish();
+}
+window.render = render;
+
+</script>
+</body></html>
