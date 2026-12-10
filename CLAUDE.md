@@ -122,6 +122,8 @@
   - 비교 측정: `python story_anim/voice_check.py <결과> data/voice_ref/*.mp3` (높이·억양 폭·3~4kHz·8~10kHz).
     실제 녹음은 일레븐랩스 보이스 샘플 API로 받음 (`/v1/voices/<id>/samples/<sample_id>/audio`).
   - 만든 뒤 음성 인식으로 되받아 써서 발음 확인.
+  - **기본 설정 갱신 (2026-12-10 소방관 편, 사용자 "이거는 좋네")**: stability .45, style .1 (similarity .85, speed 1.05 그대로) — tts.py `V2_SETTINGS`에 반영.
+    .5/.05는 억양 폭이 4.1~4.4st로 좁아 "너무 AI스럽다"는 피드백. .4/.2는 과했음. 생성본은 억양 폭 4.9~5.2st + 문장별 높이 고름 + 끝말 내려앉음으로 고를 것.
   - **문장별 높이 확인** (2026-12-10 벽지 편 피드백: "음성이 많이 이상하다"): 전체 평균 높이·억양 폭이 정상이어도 문장끼리 6~7반음씩 튀면(예: 122→167→135Hz) 어색함 → `python story_anim/line_check.py data/story/<이름>/script.txt data/story/<이름>/takes_*/take*.mp3`로 문장 사이 높이가 고르게 이어지는 생성본을 고를 것.
   - **마지막 문장("~보내 주세요") 억양 확인** (2026-12-08 기미 편 피드백: "뒷부분 억양이 이상하다"): 끝말이 다시 올라가면 어색함 → `python story_anim/ending_check.py data/story/<이름>/takes_*/take*.mp3`로 끝이 내려앉는 생성본을 고를 것.
 - 애니메이션: `story_anim/<이름>.html`에 SVG로 직접 그림 (윤곽선·그림자·그라데이션 플랫 일러스트), `window.CUES`의 문장·단어 시각에 맞춰 움직임.

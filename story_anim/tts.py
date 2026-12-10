@@ -67,7 +67,8 @@ def pitch_stats(path: Path) -> tuple[float, float]:
 
 # 2차본 방식 (2026-12-04 사용자 확정 "오디오는 2차본으로"): 대본 전체를 한 번에 생성 → 억양이 이야기처럼 이어지고
 # 문장 사이가 거의 붙음(0.1~0.2초). 쉼은 build에서 반전 지점(⏸)에만 넣는다. 여러 번 만들어 높이가 가장 가까운 것 선택.
-V2_SETTINGS = {"stability": 0.5, "similarity_boost": 0.85, "style": 0.05, "use_speaker_boost": True, "speed": 1.05}
+# 2026-12-10 소방관 편: .5/.05는 억양 폭이 좁아 "AI스럽다" → .45/.1로 기본 변경 (사용자 "이거는 좋네")
+V2_SETTINGS = {"stability": 0.45, "similarity_boost": 0.85, "style": 0.1, "use_speaker_boost": True, "speed": 1.05}
 
 
 def main_whole(a):
