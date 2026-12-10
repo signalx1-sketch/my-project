@@ -1,13 +1,74 @@
 {
-  "_설명": "v8 (2026-12-10 사용자 요청): v7 본편에 환자 인터뷰를 끼운다. at은 work5/sentences.txt 문장 번호(그 문장 바로 앞).",
+  "_설명": "v8~v9 (2026-12-10 사용자 요청): v7 본편에 환자 인터뷰를 끼운다. at은 work5/sentences.txt 문장 번호(그 문장 바로 앞). v9: 항암 사례(hc_STVErqsI, 사용자가 드라이브에 올림)를 '부득이한 경우죠' 뒤에.",
   "interviews": [
-    {"at": 50, "clips": [
-      {"video": "yt_IxqIN-l1T_Y.mp4", "start": 159.35, "end": 162.65, "keep_h": 890, "label": "32세 · 지루성 피부염 진단", "fix": {"피부염의": "피부염에"}},
-      {"video": "yt_IxqIN-l1T_Y.mp4", "start": 179.45, "end": 186.9, "keep_h": 890, "label": "32세 · 지루성 피부염 진단",
-       "fix": {"낯치를": "낫지를"}}]},
-    {"at": 56, "clips": [
-      {"video": "yt_2CxTJmFHb8E.mp4", "start": 111.35, "end": 128.05, "keep_h": 780, "label": "26세 직장인 · 주사피부염 5년"}]},
-    {"at": 181, "clips": [
-      {"video": "yt_GfPQ5nndTpA.mp4", "start": 131.15, "end": 145.05, "keep_h": 770, "label": "10년 만에 다시 온 환자 · 스테로이드 부작용"}]}
+    {
+      "at": 50,
+      "clips": [
+        {
+          "video": "yt_IxqIN-l1T_Y.mp4",
+          "start": 159.35,
+          "end": 162.65,
+          "keep_h": 890,
+          "label": "32세 · 지루성 피부염 진단",
+          "fix": {
+            "피부염의": "피부염에"
+          }
+        },
+        {
+          "video": "yt_IxqIN-l1T_Y.mp4",
+          "start": 179.45,
+          "end": 186.9,
+          "keep_h": 890,
+          "label": "32세 · 지루성 피부염 진단",
+          "fix": {
+            "낯치를": "낫지를"
+          }
+        }
+      ]
+    },
+    {
+      "at": 56,
+      "clips": [
+        {
+          "video": "yt_2CxTJmFHb8E.mp4",
+          "start": 111.35,
+          "end": 128.05,
+          "keep_h": 780,
+          "label": "26세 직장인 · 주사피부염 5년"
+        }
+      ]
+    },
+    {
+      "at": 181,
+      "clips": [
+        {
+          "video": "yt_GfPQ5nndTpA.mp4",
+          "start": 131.15,
+          "end": 145.05,
+          "keep_h": 770,
+          "label": "10년 만에 다시 온 환자 · 스테로이드 부작용"
+        }
+      ]
+    },
+    {
+      "at": 184,
+      "clips": [
+        {
+          "video": "yt_hc_STVErqsI.mp4",
+          "start": 137.2,
+          "vstart": 137.35,
+          "end": 144.78,
+          "keep_h": 800,
+          "label": "47세 · 12년 만에 재내원 · 항암 뒤 스테로이드 부작용"
+        },
+        {
+          "video": "yt_hc_STVErqsI.mp4",
+          "start": 265.9,
+          "end": 274.35,
+          "keep_h": 800,
+          "label": "47세 · 12년 만에 재내원 · 항암 뒤 스테로이드 부작용"
+        }
+      ]
+    }
   ]
 }
