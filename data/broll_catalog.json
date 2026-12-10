@@ -1352,7 +1352,8 @@
   ],
   "mood": "걱정",
   "dur": 10.04,
-  "exclude": false
+  "exclude": true,
+  "exclude_reason": "2026-12-10 사용자: 이상하다(진한 붉은 볼, 젖은 머리, 하품)"
  },
  {
   "file": "영상_욕실_화장품_쓰레기통에_버리는_홍조_여성_2.mp4",
@@ -1363,7 +1364,8 @@
   ],
   "mood": "걱정",
   "dur": 10.04,
-  "exclude": false
+  "exclude": true,
+  "exclude_reason": "2026-12-10 사용자: 이상하다(진한 붉은 볼, 젖은 머리, 하품)"
  },
  {
   "file": "영상_욕조_거품_목욕_홍조_여성_미소.mp4",
@@ -3697,5 +3699,19 @@
   "dur": 8.0,
   "exclude": false,
   "drive_id": "1WqvXbxIZ6jTs26jhlomlV0Nelb7OnBOa"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은창가_화장품병_상자에_정리하는_걱정스러운_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 창가 하얀 화장대, 새틴 셔츠 여성이 걱정스러운 표정으로 흰 화장품 병을 하나씩 하얀 상자에 넣어 치움 (화장품 줄이기·끊기)",
+  "tags": [
+   "화장품",
+   "줄이기",
+   "무자극"
+  ],
+  "mood": "중립",
+  "dur": 10.1,
+  "exclude": false,
+  "drive_id": "1NR6yJDiiSfwUB-uof7ztWkyFLZ08buFi"
  }
 ]
