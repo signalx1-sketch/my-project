@@ -905,7 +905,8 @@ def assign_transitions(placements: list[Placement]):
         prev = full[i - 1] if i and abs(full[i - 1].start + full[i - 1].dur - p.start) < 0.05 else None
         nxt = full[i + 1] if i + 1 < len(full) and abs(p.start + p.dur - full[i + 1].start) < 0.05 else None
         kind = "slide" if p.mode == "slide" else "full"
-        if p.card == "part":
+        if p.card == "part" or p.start < 0.05:
+            # 영상 맨 첫 화면은 전환 없이 바로 띄운다 (2026-12-10: 0초 와이프 사이로 원본이 비쳤다)
             p.tin = "cut"
         elif prev is None:
             p.tin = pick("in-" + kind, IN_FROM_FACE[kind])
@@ -925,7 +926,7 @@ def assign_transitions(placements: list[Placement]):
     cuts = [p for p in full if p.tin == "cut" and p.card != "part" and not card_to_card(p)]
     ts = [p for p in ts if not (p.tin == "cut" and card_to_card(p))]
     over = len(cuts) - int(len(ts) * CUT_MAX)
-    for p in cuts[:max(0, over)]:
+    for p in [q for q in cuts if q.start >= 0.05][:max(0, over)]:
         prv = next((q for q in full if abs(q.start + q.dur - p.start) < 0.05), None)
         p.tin = "push" if p.mode == "slide" or (prv and prv.mode == "slide") else "dissolve"
         if prv:

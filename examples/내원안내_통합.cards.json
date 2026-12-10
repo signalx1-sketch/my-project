@@ -39,8 +39,8 @@
   "kind": "icontext",
   "icon": "clipboard-list",
   "text": [
-   "스킨룩스 치료 안내",
-   "**치료율·기간·비용 FAQ**"
+   "스킨룩스 진료 전",
+   "**이것만 보고 오세요**"
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
  },
@@ -115,7 +115,7 @@
   "kind": "checklist",
   "items": [
    "다른 피부과·대학병원·한의원에서 효과 없던 분",
-   "스테로이드·엘리델·이소티논을 끊고 싶은 분",
+   "스테로이드·Elidel·이소티논을 끊고 싶은 분",
    "'평생 안고 살라'는 진단을 받은 분",
    "30대 이후에도 낫지 않는 아토피"
   ],
@@ -157,8 +157,8 @@
     "icon": "syringe"
    },
    {
-    "head": "엘리델·프로토픽",
-    "text": "바르는 연고",
+    "head": "Elidel·Protopic",
+    "text": "연고",
     "icon": "pill-bottle"
    },
    {
@@ -244,12 +244,12 @@
     "icon": "pill"
    },
    {
-    "head": "듀피젠트",
+    "head": "Dupixent",
     "text": "주사제",
     "icon": "syringe"
    },
    {
-    "head": "린버크",
+    "head": "Rinvoq",
     "text": "먹는 약",
     "icon": "tablets"
    }
@@ -406,10 +406,21 @@
  },
  "38": {
   "kind": "image",
-  "src": "deliverables/내원안내_통합/img/paper_shikonin.jpg",
-  "title": "혈관 억제 천연물 연구"
+  "full": true,
+  "src": "deliverables/내원안내_통합/img/paper_vasoconstrict.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
  },
  "39": {
+  "kind": "image",
+  "full": true,
+  "src": "deliverables/내원안내_통합/img/paper_shikonin.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "40": {
   "kind": "icontext",
   "icon": "layers",
   "text": [
@@ -418,7 +429,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
  },
- "40": {
+ "41": {
   "kind": "iconlist",
   "rows": [
    [
@@ -436,7 +447,15 @@
   ],
   "foot": "피부층이 두꺼워지면"
  },
- "41": {
+ "42": {
+  "kind": "image",
+  "full": true,
+  "src": "deliverables/내원안내_통합/img/paper_woundhealing.jpg",
+  "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
+ },
+ "43": {
   "kind": "icontext",
   "icon": "sprout",
   "text": [
@@ -444,7 +463,7 @@
    "**천연물로 재생**"
   ]
  },
- "42": {
+ "44": {
   "kind": "icons",
   "items": [
    [
@@ -458,7 +477,7 @@
   ],
   "caption": "논문이 너무 많은 두 가지"
  },
- "43": {
+ "45": {
   "kind": "icontext",
   "big": "PIH",
   "text": [
@@ -466,7 +485,7 @@
    "**함께 좋아집니다**"
   ]
  },
- "44": {
+ "46": {
   "kind": "icontext",
   "icon": "thermometer-sun",
   "text": [
@@ -475,12 +494,15 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
  },
- "45": {
+ "47": {
   "kind": "image",
+  "full": true,
   "src": "deliverables/내원안내_통합/img/paper_licochalcone.jpg",
-  "title": "아토피 면역 조절 연구"
+  "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
  },
- "46": {
+ "48": {
   "kind": "icontext",
   "icon": "scan-search",
   "text": [
@@ -489,7 +511,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
  },
- "47": {
+ "49": {
   "kind": "punch",
   "lines": [
    [
@@ -502,7 +524,7 @@
   ],
   "box": "아닙니다"
  },
- "48": {
+ "50": {
   "kind": "icons",
   "items": [
    [
@@ -520,12 +542,12 @@
   ],
   "caption": "치료는 세 갈래"
  },
- "49": {
+ "51": {
   "kind": "image",
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case_strip.jpg",
   "title": "내원 치료 사례"
  },
- "50": {
+ "52": {
   "kind": "compare2",
   "title": "먹는 약",
   "mid": "or",
@@ -542,7 +564,7 @@
    "color": "#d9822b"
   }
  },
- "51": {
+ "53": {
   "kind": "icontext",
   "icon": "pill-bottle",
   "text": [
@@ -550,7 +572,7 @@
    "**환제로 복용**"
   ]
  },
- "52": {
+ "54": {
   "kind": "icontext",
   "icon": "spray-can",
   "text": [
@@ -559,14 +581,14 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
  },
- "53": {
+ "55": {
   "kind": "warning",
   "tag": "치료 시작 전",
   "text": [
    "스테로이드는 **끊고** 시작합니다"
   ]
  },
- "54": {
+ "56": {
   "kind": "icontext",
   "big": "1/3",
   "text": [
@@ -574,18 +596,18 @@
    "**스테로이드 부작용**"
   ]
  },
- "55": {
+ "57": {
   "kind": "bubble",
   "tone": "good",
   "text": [
    "바로 끊기 어렵다면",
    "줄여 가며 치료해도 됩니다"
   ],
-  "note": "테이퍼링"
+  "note": "tapering"
  },
- "56": {
+ "58": {
   "kind": "compare2",
-  "title": "테이퍼링",
+  "title": "Tapering",
   "mid": "vs",
   "left": {
    "title": "바로 끊기",
@@ -600,7 +622,7 @@
    "color": "#8A8A8A"
   }
  },
- "57": {
+ "59": {
   "kind": "icontext",
   "icon": "sun",
   "text": [
@@ -609,7 +631,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
  },
- "58": {
+ "60": {
   "kind": "icontext",
   "icon": "wind",
   "text": [
@@ -617,7 +639,7 @@
    "약 없이 **피부 재생**"
   ]
  },
- "59": {
+ "61": {
   "kind": "icontext",
   "big": "30~50배",
   "text": [
@@ -626,7 +648,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
  },
- "60": {
+ "62": {
   "kind": "timer",
   "big": "40~50분",
   "text": [
@@ -634,7 +656,7 @@
    "**전신·압출·흉터까지**"
   ]
  },
- "61": {
+ "63": {
   "kind": "icons",
   "items": [
    [
@@ -652,7 +674,7 @@
   ],
   "caption": "추가 비용 없이 함께"
  },
- "62": {
+ "64": {
   "kind": "icontext",
   "icon": "bandage",
   "text": [
@@ -660,7 +682,7 @@
    "**별도 비용 없이**"
   ]
  },
- "63": {
+ "65": {
   "kind": "timeline",
   "title": "내원 주기",
   "nodes": [
@@ -679,7 +701,7 @@
   ],
   "accent": 0
  },
- "64": {
+ "66": {
   "kind": "icontext",
   "icon": "car",
   "text": [
@@ -688,13 +710,13 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
  },
- "65": {
+ "67": {
   "kind": "prompt",
   "title": "가장 많이 묻는 질문",
   "label": "환자분",
   "text": "치료 기간은 얼마나 걸리나요?"
  },
- "66": {
+ "68": {
   "kind": "graph",
   "title": "약을 끊은 뒤",
   "lines": [
@@ -702,7 +724,7 @@
    "리바운드"
   ]
  },
- "67": {
+ "69": {
   "kind": "timeline",
   "title": "약을 끊으면",
   "nodes": [
@@ -721,7 +743,7 @@
   ],
   "accent": 1
  },
- "68": {
+ "70": {
   "kind": "icontext",
   "big": "6~8주",
   "text": [
@@ -730,7 +752,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
  },
- "69": {
+ "71": {
   "kind": "icontext",
   "icon": "hospital",
   "text": [
@@ -738,7 +760,7 @@
    "**내원 치료 집중**"
   ]
  },
- "70": {
+ "72": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_before.jpg",
@@ -746,7 +768,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "71": {
+ "73": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_raw_before.jpg",
@@ -754,7 +776,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "72": {
+ "74": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1_raw_after.jpg",
@@ -762,7 +784,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "73": {
+ "75": {
   "kind": "icontext",
   "big": "100일",
   "text": [
@@ -770,7 +792,7 @@
    "**이만큼 좋아집니다**"
   ]
  },
- "74": {
+ "76": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case1.jpg",
@@ -778,7 +800,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "75": {
+ "77": {
   "kind": "icontext",
   "big": "3개월",
   "text": [
@@ -786,7 +808,7 @@
    "**최소 3개월 ± 2개월**"
   ]
  },
- "76": {
+ "78": {
   "kind": "compare2",
   "title": "증상에 따라",
   "mid": "vs",
@@ -803,7 +825,7 @@
    "color": "#d9822b"
   }
  },
- "77": {
+ "79": {
   "kind": "icontext",
   "icon": "hourglass",
   "text": [
@@ -811,7 +833,7 @@
    "**앓은 기간 기준으로**"
   ]
  },
- "78": {
+ "80": {
   "kind": "icontext",
   "big": "6개월~1년",
   "text": [
@@ -819,7 +841,7 @@
    "**앓은 기간의 10~20%**"
   ]
  },
- "79": {
+ "81": {
   "kind": "icontext",
   "big": "1~2년",
   "text": [
@@ -828,7 +850,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
  },
- "80": {
+ "82": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2.jpg",
@@ -836,7 +858,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "81": {
+ "83": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2_raw_before.jpg",
@@ -844,7 +866,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "82": {
+ "84": {
   "kind": "image",
   "full": true,
   "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/case/case2_raw_after.jpg",
@@ -852,7 +874,7 @@
   "bg_blur": 9,
   "bg_bright": 0.6
  },
- "83": {
+ "85": {
   "kind": "icontext",
   "big": "10~20%",
   "text": [
@@ -861,7 +883,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
  },
- "84": {
+ "86": {
   "kind": "bubble",
   "tone": "good",
   "text": [
@@ -870,7 +892,7 @@
   ],
   "note": "그래도 안 나으면 연락 주세요"
  },
- "85": {
+ "87": {
   "kind": "icontext",
   "icon": "hospital",
   "text": [
@@ -879,7 +901,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
  },
- "86": {
+ "88": {
   "kind": "icontext",
   "icon": "calendar",
   "text": [
@@ -887,7 +909,7 @@
    "**집 앞 피부과 먼저**"
   ]
  },
- "87": {
+ "89": {
   "kind": "iconlist",
   "rows": [
    [
@@ -905,7 +927,7 @@
   ],
   "foot": "증상 50~80% 개선 기준"
  },
- "88": {
+ "90": {
   "kind": "icontext",
   "big": "2년",
   "text": [
@@ -913,7 +935,7 @@
    "**2년씩 잡기도**"
   ]
  },
- "89": {
+ "91": {
   "kind": "segments",
   "title": "치료 방식별 기간",
   "segs": [
@@ -938,7 +960,7 @@
    }
   ]
  },
- "90": {
+ "92": {
   "kind": "icontext",
   "big": "40~50%",
   "text": [
@@ -946,7 +968,7 @@
    "**내원 관리 치료 몫**"
   ]
  },
- "91": {
+ "93": {
   "kind": "icontext",
   "icon": "pill",
   "text": [
@@ -955,7 +977,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
  },
- "92": {
+ "94": {
   "kind": "icontext",
   "big": "1/4~1/5",
   "text": [
@@ -963,13 +985,13 @@
    "**기간 3~4배**"
   ]
  },
- "93": {
+ "95": {
   "kind": "prompt",
   "title": "이런 분도 계십니다",
   "label": "환자분",
   "text": "자윤수액만 써 보면 안 될까요?"
  },
- "94": {
+ "96": {
   "kind": "icontext",
   "big": "5배+",
   "text": [
@@ -978,7 +1000,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
  },
- "95": {
+ "97": {
   "kind": "icontext",
   "icon": "spray-can",
   "text": [
@@ -986,7 +1008,7 @@
    "**5배 이상 들어갑니다**"
   ]
  },
- "96": {
+ "98": {
   "kind": "icontext",
   "icon": "droplets",
   "text": [
@@ -995,7 +1017,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg8.jpg"
  },
- "97": {
+ "99": {
   "kind": "compare2",
   "title": "피부에 들어가는 자윤수액",
   "mid": "vs",
@@ -1012,13 +1034,13 @@
    "color": "#52B788"
   }
  },
- "98": {
+ "100": {
   "kind": "prompt",
   "title": "솔직한 질문",
   "label": "환자분",
   "text": "치료가 과연 되나요?"
  },
- "99": {
+ "101": {
   "kind": "icontext",
   "big": "92~95%",
   "text": [
@@ -1027,7 +1049,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
  },
- "100": {
+ "102": {
   "kind": "icontext",
   "icon": "target",
   "text": [
@@ -1035,7 +1057,7 @@
    "**난치 환자 기준**"
   ]
  },
- "101": {
+ "103": {
   "kind": "iconlist",
   "rows": [
    [
@@ -1053,7 +1075,7 @@
   ],
   "foot": "치료 난이도 순서"
  },
- "102": {
+ "104": {
   "kind": "icontext",
   "icon": "hourglass",
   "text": [
@@ -1061,7 +1083,7 @@
    "**지루성은 빠른 편**"
   ]
  },
- "103": {
+ "105": {
   "kind": "warning",
   "tag": "한계",
   "text": [
@@ -1069,7 +1091,7 @@
    "완치가 **어렵습니다**"
   ]
  },
- "104": {
+ "106": {
   "kind": "icontext",
   "icon": "octagon-x",
   "text": [
@@ -1077,13 +1099,13 @@
    "**완치는 어렵습니다**"
   ]
  },
- "105": {
+ "107": {
   "kind": "prompt",
   "title": "또 많이 묻는 질문",
   "label": "환자분",
   "text": "완치는 되나요? 재발은요?"
  },
- "106": {
+ "108": {
   "kind": "punch",
   "lines": [
    [
@@ -1096,7 +1118,7 @@
   ],
   "box": "가능합니다"
  },
- "107": {
+ "109": {
   "kind": "icontext",
   "icon": "shield-check",
   "text": [
@@ -1105,7 +1127,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
  },
- "108": {
+ "110": {
   "kind": "warning",
   "tag": "부득이한 경우",
   "text": [
@@ -1113,7 +1135,7 @@
    "스테로이드를 **써야 할 때**"
   ]
  },
- "109": {
+ "111": {
   "kind": "icontext",
   "big": "10년",
   "text": [
@@ -1122,7 +1144,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
  },
- "110": {
+ "112": {
   "kind": "icontext",
   "big": "12년",
   "text": [
@@ -1131,7 +1153,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
  },
- "111": {
+ "113": {
   "kind": "icontext",
   "icon": "shield-alert",
   "text": [
@@ -1139,7 +1161,7 @@
    "**부득이한 경우**"
   ]
  },
- "112": {
+ "114": {
   "kind": "icontext",
   "icon": "hospital",
   "text": [
@@ -1148,7 +1170,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg9.jpg"
  },
- "113": {
+ "115": {
   "kind": "icontext",
   "icon": "repeat",
   "text": [
@@ -1156,7 +1178,7 @@
    "**자극·스테로이드 재사용**"
   ]
  },
- "114": {
+ "116": {
   "kind": "iconlist",
   "rows": [
    [
@@ -1182,7 +1204,7 @@
   ],
   "foot": "치료 비용"
  },
- "115": {
+ "117": {
   "kind": "icontext",
   "big": "1.5만 원",
   "text": [
@@ -1190,7 +1212,7 @@
    "**1개 15,000원**"
   ]
  },
- "116": {
+ "118": {
   "kind": "icontext",
   "icon": "pill",
   "text": [
@@ -1199,7 +1221,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
  },
- "117": {
+ "119": {
   "kind": "icontext",
   "big": "18만 원",
   "text": [
@@ -1207,7 +1229,7 @@
    "수십 회면 **10만 원 이하**"
   ]
  },
- "118": {
+ "120": {
   "kind": "compare2",
   "title": "1회 비용",
   "mid": "vs",
@@ -1224,7 +1246,7 @@
    "color": "#52B788"
   }
  },
- "119": {
+ "121": {
   "kind": "icontext",
   "big": "100%",
   "text": [
@@ -1233,7 +1255,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
  },
- "120": {
+ "122": {
   "kind": "icons",
   "items": [
    [
@@ -1255,7 +1277,7 @@
   ],
   "caption": "치료 프로그램"
  },
- "121": {
+ "123": {
   "kind": "icontext",
   "icon": "infinity",
   "text": [
@@ -1264,7 +1286,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg1.jpg"
  },
- "122": {
+ "124": {
   "kind": "punch",
   "lines": [
    [
@@ -1277,7 +1299,7 @@
   ],
   "box": "없이"
  },
- "123": {
+ "125": {
   "kind": "icontext",
   "big": "500회",
   "text": [
@@ -1285,7 +1307,7 @@
    "**추가 비용 없이** 내원 중"
   ]
  },
- "124": {
+ "126": {
   "kind": "icontext",
   "icon": "shield-check",
   "text": [
@@ -1294,7 +1316,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
  },
- "125": {
+ "127": {
   "kind": "icontext",
   "big": "무제한",
   "text": [
@@ -1303,7 +1325,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg2.jpg"
  },
- "126": {
+ "128": {
   "kind": "icontext",
   "big": "400회",
   "text": [
@@ -1311,12 +1333,12 @@
    "**90%까지 무제한 내원**"
   ]
  },
- "127": {
+ "129": {
   "kind": "compare2",
   "title": "비용 비교",
   "mid": "vs",
   "left": {
-   "title": "브이빔 5회",
+   "title": "V-beam 5회",
    "sub": "수백만 원",
    "bar": 0.8,
    "color": "#8A8A8A"
@@ -1328,7 +1350,7 @@
    "color": "#52B788"
   }
  },
- "128": {
+ "130": {
   "kind": "icontext",
   "big": "10회",
   "text": [
@@ -1337,7 +1359,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg5.jpg"
  },
- "129": {
+ "131": {
   "kind": "icontext",
   "icon": "heart-handshake",
   "text": [
@@ -1345,7 +1367,7 @@
    "**완치까지 함께합니다**"
   ]
  },
- "130": {
+ "132": {
   "kind": "icontext",
   "icon": "heart-handshake",
   "text": [
@@ -1354,7 +1376,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg7.jpg"
  },
- "131": {
+ "133": {
   "kind": "icontext",
   "icon": "repeat",
   "text": [
@@ -1363,7 +1385,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg4.jpg"
  },
- "132": {
+ "134": {
   "kind": "bubble",
   "tone": "bad",
   "text": [
@@ -1372,7 +1394,7 @@
   ],
   "note": "그래서 중단하십니다"
  },
- "133": {
+ "135": {
   "kind": "icontext",
   "icon": "infinity",
   "text": [
@@ -1380,7 +1402,7 @@
    "나을 때까지 **무제한**"
   ]
  },
- "134": {
+ "136": {
   "kind": "icontext",
   "big": "6개월+30회",
   "text": [
@@ -1389,7 +1411,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
  },
- "135": {
+ "137": {
   "kind": "punch",
   "lines": [
    [
@@ -1402,7 +1424,7 @@
   ],
   "box": "않습니다"
  },
- "136": {
+ "138": {
   "kind": "checklist",
   "items": [
    "설탕 많은 음식",
@@ -1412,12 +1434,15 @@
   ],
   "caption": "피하면 악화를 막습니다"
  },
- "137": {
+ "139": {
   "kind": "image",
+  "full": true,
   "src": "deliverables/내원안내_통합/img/paper_nutrition.jpg",
-  "title": "피부 질환과 식단 리뷰 논문"
+  "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg",
+  "bg_blur": 9,
+  "bg_bright": 0.6
  },
- "138": {
+ "140": {
   "kind": "icontext",
   "icon": "egg",
   "text": [
@@ -1425,7 +1450,7 @@
    "**알레르기 음식만 주의**"
   ]
  },
- "139": {
+ "141": {
   "kind": "compare2",
   "title": "화장품",
   "mid": "vs",
@@ -1442,7 +1467,7 @@
    "color": "#E63946"
   }
  },
- "140": {
+ "142": {
   "kind": "bubble",
   "tone": "bad",
   "text": [
@@ -1451,7 +1476,7 @@
   ],
   "note": "맞지 않습니다"
  },
- "141": {
+ "143": {
   "kind": "bubble",
   "tone": "bad",
   "text": [
@@ -1461,7 +1486,7 @@
   "note": "가벼우면 써도 괜찮습니다",
   "bg": "deliverables/내원안내_통합/card_bg/bg3.jpg"
  },
- "142": {
+ "144": {
   "kind": "warning",
   "tag": "심한 증상이라면",
   "text": [
@@ -1469,7 +1494,7 @@
    "**마이너스**입니다"
   ]
  },
- "143": {
+ "145": {
   "kind": "icontext",
   "icon": "phone",
   "text": [
@@ -1478,7 +1503,7 @@
   ],
   "bg": "deliverables/내원안내_통합/card_bg/bg6.jpg"
  },
- "144": {
+ "146": {
   "kind": "icontext",
   "icon": "heart-handshake",
   "text": [
