@@ -121,6 +121,7 @@
   - 비교 측정: `python story_anim/voice_check.py <결과> data/voice_ref/*.mp3` (높이·억양 폭·3~4kHz·8~10kHz).
     실제 녹음은 일레븐랩스 보이스 샘플 API로 받음 (`/v1/voices/<id>/samples/<sample_id>/audio`).
   - 만든 뒤 음성 인식으로 되받아 써서 발음 확인.
+  - **문장별 높이 확인** (2026-12-10 벽지 편 피드백: "음성이 많이 이상하다"): 전체 평균 높이·억양 폭이 정상이어도 문장끼리 6~7반음씩 튀면(예: 122→167→135Hz) 어색함 → `python story_anim/line_check.py data/story/<이름>/script.txt data/story/<이름>/takes_*/take*.mp3`로 문장 사이 높이가 고르게 이어지는 생성본을 고를 것.
   - **마지막 문장("~보내 주세요") 억양 확인** (2026-12-08 기미 편 피드백: "뒷부분 억양이 이상하다"): 끝말이 다시 올라가면 어색함 → `python story_anim/ending_check.py data/story/<이름>/takes_*/take*.mp3`로 끝이 내려앉는 생성본을 고를 것.
 - 애니메이션: `story_anim/<이름>.html`에 SVG로 직접 그림 (윤곽선·그림자·그라데이션 플랫 일러스트), `window.CUES`의 문장·단어 시각에 맞춰 움직임.
   화면: **전체 화면(1080x1920)**. 상단 노란 문구는 **첫 표지(썸네일 커버) 구간에만** (빨개진 얼굴 일러스트 + 위쪽 어둡게, 2.3초 이상) 보이고 사라짐.
