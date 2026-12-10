@@ -195,6 +195,10 @@ def main():
             squint = eyes.squint_ranges(samples) if samples else []
             if squint:
                 print(f"  실눈 구간 {len(squint)}곳 {sum(b - a for a, b in squint):.0f}초 → 얼굴로 두지 않음")
+        if plan.get("outro_face") is False:
+            broll.OUTRO_FACE = False
+        if plan.get("face_intro") == 0:  # 맨 앞도 얼굴 없이 카드로 연다 (2026-12-10: 원본 얼굴이 자막 가림 흐림에 걸려 덮음)
+            broll.INTRO_FACE = 0.0
         placements = broll.place(items, sentences, assets, tl, slide_items, args.face, squint,
                                  slide_max=plan.get("slide_max"), face_intro=plan.get("face_intro"),
                                  keep_src=plan.get("keep_src"))

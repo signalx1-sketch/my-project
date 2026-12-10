@@ -165,6 +165,7 @@ STOP = {"영상", "사진", "도표", "캡처", "확인필요", "여성", "남�
         "얼굴", "피부", "제품", "설명", "비교", "모습", "장면", "하는", "있는", "바르는", "보는", "든", "들고",
         "3D", "일러스트", "vs", "논문", "기사", "유튜브", "썸네일", "목록",
         "구독", "좋아요", "피켓", "흔들기", "알림"}  # 끝인사 문장에 엉뚱한 자료가 붙지 않게
+OUTRO_FACE = True  # 끝인사를 얼굴로 둔다. 계획 "outro_face": false면 끝인사도 카드로 덮는다 (2026-12-10)
 OUTRO_WORDS = ("구독", "좋아요", "알림", "하이프", "댓글", "영상은 여기까지", "고맙습니다", "감사합니다")
 FILL_EVERY = 6.0  # 긴 문장은 이 간격마다 채움용 전체 화면 후보를 더 낸다
 # 화면 전체보다 얼굴 옆 팝업이 어울리는 자료 (글씨가 있거나 가리키는 대상)
@@ -257,7 +258,7 @@ class _Board:
     def __init__(self, tl: Timeline, assets: list[Asset]):
         body = [c for c in tl.clips if c.kind == "body"]
         self.start = body[0].out_start if body else tl.duration
-        self.end = tl.duration - 6.5  # 마지막 구독 안내 전까지
+        self.end = tl.duration - (6.5 if OUTRO_FACE else 0.0)  # 마지막 구독 안내 전까지 (끝인사도 덮으면 끝까지)
         self.chapters = [c.out_start for c in tl.clips if c.chapter is not None]
         self.placed: list[Placement] = []
         self.used: set[str] = set()
@@ -393,7 +394,7 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
         if a is not None and b is not None and b > a:
             keep_face.append((a, b))
     # 구독/좋아요/하이프 같은 끝인사는 얼굴로 (엉뚱한 자료가 붙지 않게)
-    for snt in sentences:
+    for snt in sentences if OUTRO_FACE else []:
         if any(w in snt.text for w in OUTRO_WORDS):
             a, b = _out_time(snt.start, tl), _out_time(max(snt.start, snt.end - 0.05), tl)
             if a is not None and b is not None and b > a:
