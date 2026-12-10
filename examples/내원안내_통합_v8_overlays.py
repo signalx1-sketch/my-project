@@ -47,7 +47,7 @@ def main(v7: str, lib: str, out: str, ass: str):
     card([lib / "thumb_12y.jpg"], "실제 환자 인터뷰 영상", tmp / "ov12.png")
     card([lib / "thumb_10y.jpg", lib / "thumb_12y.jpg"], "두 분 인터뷰 영상", tmp / "ov2.png")
     # v7 출력 시각 (자막 SRT 기준)
-    ov = [("ov10.png", 901.0, 906.4), ("ov12.png", 911.0, 914.9), ("ov2.png", 927.9, 930.8)]
+    ov = [("ov10.png", 901.0, 907.95), ("ov12.png", 911.0, 914.9), ("ov2.png", 927.9, 930.8)]
     cos = (1218.1, 1227.9)   # 화장품 버리는 클립 자리 (placements.json, dissolve로 들어옴)
     inp = ["-i", v7]
     for f, *_ in ov:
