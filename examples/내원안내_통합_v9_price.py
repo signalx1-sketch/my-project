@@ -60,7 +60,7 @@ def main(main_mp4, pptx, work, tts, out):
         fc.append(f"[{last}][c{k}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[v{k}]")
         last = f"v{k}"
     step1 = tmp / "step1.mp4"
-    run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "0:a",
+    if not step1.exists(): run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "0:a",
          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", str(step1)])
     # 2) '18만 원입니다'를 클론 목소리 '25만 원입니다'로: 길이가 다르면 그 자리 화면을 멈춰 늘린다
     a, b = OLD
@@ -76,12 +76,14 @@ def main(main_mp4, pptx, work, tts, out):
     L = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ttsfit)],
                              capture_output=True, text=True).stdout)
     ext = max(0.0, L - (b - a))
-    fc = (f"[0:v]trim=0:{b},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={ext:.3f}[va];"
-          f"[0:v]trim=start={b},setpts=PTS-STARTPTS[vb];[va][vb]concat=n=2:v=1:a=0[v];"
-          f"[0:a]atrim=0:{a},asetpts=PTS-STARTPTS,afade=t=out:st={a - 0.015}:d=0.015[aa];"
-          f"[1:a]apad=whole_dur={b - a + ext:.3f}[ab];"
-          f"[0:a]atrim=start={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.015[ac];[aa][ab][ac]concat=n=3:v=0:a=1[aout]")
-    run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(step1), "-i", str(ttsfit), "-filter_complex", fc,
+    # 한 입력을 두 번 trim하면 영상이 통째로 메모리에 쌓여 죽는다 (2026-12-10): 앞뒤 조각을 입력으로 따로 연다
+    fc = (f"[0:v]setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={ext:.3f}[va];"
+          f"[1:v]setpts=PTS-STARTPTS[vb];[va][vb]concat=n=2:v=1:a=0[v];"
+          f"[2:a]asetpts=PTS-STARTPTS,afade=t=out:st={a - 0.015}:d=0.015[aa];"
+          f"[3:a]apad=whole_dur={b - a + ext:.3f}[ab];"
+          f"[1:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.015[ac];[aa][ab][ac]concat=n=3:v=0:a=1[aout]")
+    run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-to", f"{b}", "-i", str(step1), "-ss", f"{b}", "-i", str(step1),
+         "-to", f"{a}", "-i", str(step1), "-i", str(ttsfit), "-filter_complex", fc,
          "-map", "[v]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out])
     print(f"가격 카드 2장 교체, 목소리 {L:.2f}초 (원래 {b - a:.2f}초, 화면 {ext:.2f}초 늘림)")
