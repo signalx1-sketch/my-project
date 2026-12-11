@@ -212,6 +212,8 @@ def _pos_gaps(texts: list[str]) -> list[int] | None:
             gaps.append(120)  # 목적어 뒤('돈 / 날리는'), 이음 조사 뒤('주사와 / 홍조')
         elif last == "JKG":
             gaps.append(500)  # '보습의 / 본질은': 관형격 조사 뒤는 꾸밈을 받는 말과 붙인다
+        elif last in ("JKS", "JKC") and first == "MAG":
+            gaps.append(500)  # '목이 / 진짜 아픈': 주어 뒤에 부사가 오면 함께 둔다 (2026-12-11)
         elif last in ("JKS", "JKC"):
             gaps.append(50)   # 주어 뒤('효과가 / 없거나')
         elif last.startswith("J"):
@@ -281,7 +283,7 @@ def _line_end(prev: str, nxt: str) -> bool:
     bare = prev.rstrip(",")
     if bare.endswith(("보다", "마다")):
         return False
-    if len(bare) <= 3 and not bare.endswith("니다") and nxt.rstrip(",.?!").endswith(("는", "던")):
+    if bare.endswith("다") and len(bare) <= 3 and not bare.endswith("니다") and nxt.rstrip(",.?!").endswith(("는", "던")):
         return False
     return True
 
