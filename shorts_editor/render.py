@@ -41,7 +41,8 @@ def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str, mo
 def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, total: float,
                  ass_name: str, progress_bar: bool, has_audio: bool, crop_bottom: int = 0,
                  overlays: list[tuple[int, float, float]] = (),
-                 sfx: list[tuple[int, float]] = (), sfx_volume_db: float = -16, pop_in: bool = False) -> str:
+                 sfx: list[tuple[int, float]] = (), sfx_volume_db: float = -16, pop_in: bool = False,
+                 tail: float = 0.0) -> str:
     """입력 번호: 컷 i → [i] (원본을 그 구간만 따로 읽음).
     overlays: (입력 번호, 시작 초, 길이) — 비포앤애프터 사진 등."""
     chains, concat_in = [], []
@@ -56,7 +57,12 @@ def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, tota
                       f"aformat=sample_rates=48000:channel_layouts=stereo,"
                       f"afade=t=in:d={fade:.3f},afade=t=out:st={max(0, p.dur - fade):.3f}:d={fade:.3f}[a{i}]")
         concat_in.append(f"[v{i}][a{i}]")
-    chains.append(f"{''.join(concat_in)}concat=n={len(parts)}:v=1:a=1[vc][ac]")
+    if tail > 0:  # 마지막 화면을 멈춘 채 늘림 (저장 카드용)
+        chains.append(f"{''.join(concat_in)}concat=n={len(parts)}:v=1:a=1[vc0][ac0]")
+        chains.append(f"[vc0]tpad=stop_mode=clone:stop_duration={tail:.3f}[vc]")
+        chains.append(f"[ac0]apad=pad_dur={tail:.3f}[ac]")
+    else:
+        chains.append(f"{''.join(concat_in)}concat=n={len(parts)}:v=1:a=1[vc][ac]")
     cur = "vc"
     for j, (inp, t0, dur) in enumerate(overlays):
         # 페이드 없이 딱 바뀌게 (반투명으로 겹쳐 보이면 지저분함)
@@ -93,7 +99,7 @@ def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, tota
 def render(src: str, out_path: Path, parts: list[Part], ass_text: str, *, layout: str,
            src_w: int, src_h: int, has_audio: bool, progress_bar: bool, crop_bottom: int = 0,
            images: list[tuple[Path, float, float]] = (), sfx: list[tuple[Path, float]] = (),
-           sfx_volume_db: float = -16, pop_in: bool = False) -> None:
+           sfx_volume_db: float = -16, pop_in: bool = False, tail: float = 0.0) -> None:
     """images: (이미지 파일, 결과 영상 기준 시작 초, 길이). sfx: (효과음 파일, 시작 초).
 
     컷마다 원본을 그 구간만 따로 읽는다(-ss/-t). 한 입력을 trim으로 여러 번 쓰면
@@ -102,14 +108,14 @@ def render(src: str, out_path: Path, parts: list[Part], ass_text: str, *, layout
     stem = out_path.stem
     ass_name = f"{stem}.ass"
     (workdir / ass_name).write_text(ass_text, encoding="utf-8")
-    total = sum(p.dur for p in parts)
+    total = sum(p.dur for p in parts) + tail
     first_img = len(parts)
     filt = build_filter(parts, layout=layout, src_w=src_w, src_h=src_h - crop_bottom, total=total,
                         ass_name=ass_name, progress_bar=progress_bar, has_audio=has_audio,
                         crop_bottom=crop_bottom,
                         overlays=[(first_img + i, t, d) for i, (_, t, d) in enumerate(images)],
                         sfx=[(first_img + len(images) + i, t) for i, (_, t) in enumerate(sfx)],
-                        sfx_volume_db=sfx_volume_db, pop_in=pop_in)
+                        sfx_volume_db=sfx_volume_db, pop_in=pop_in, tail=tail)
     script = workdir / f"{stem}.filter.txt"
     script.write_text(filt, encoding="utf-8")
 

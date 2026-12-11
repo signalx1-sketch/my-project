@@ -89,10 +89,6 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
             elif any(p.start <= t < p.end for t in plan.ig_fill):
                 p.mode = "fill"
     total = sum(p.dur for p in parts)
-    ass = build_ass(plan, parts, words, layout=opts.layout, total=total, font="",
-                    src_w=info["width"], src_h=info["height"] - opts.crop_bottom,
-                    cta_text=opts.cta_text, related_text=opts.related_text,
-                    related_y=opts.related_y, style=opts.text_style(), pop_in=opts.pop_in)
     out = workdir / f"short_{index + 1:02d}.mp4"
     images, used = [], []
     for k, ins in enumerate(plan.inserts):
@@ -115,6 +111,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         used.append({"category": ins.get("category"), "photo": pair["id"] if pair else None,
                      "at": round(t, 2), "duration": dur})
     ding_times = [t for _, t, _ in images]
+    tail = 0.0  # 저장 카드를 사진 뒤에 두느라 끝에 덧붙이는 초 (마지막 화면 정지)
     for k, c in enumerate(plan.ig_cards):
         kind = c.get("kind")
         path = workdir / f"{out.stem}_ig{k + 1}_{kind}.png"
@@ -124,7 +121,9 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         elif kind == "save":
             make_save_card(c["title"], c["items"], path, c.get("footer", "저장해 두고 꺼내 보세요"))
             dur = float(c.get("duration", 2.6))
-            t = max(0.0, total - dur)
+            photo_end = max([pt + pd for _, pt, pd in images if pt > 0] + [0.0])
+            t = min(max(0.0, total - dur, min(photo_end, total)), total + 2.0 - dur)  # 덧붙이는 건 2초까지
+            tail = max(tail, round(t + dur - total, 3))
         elif kind == "comment":
             make_comment(c["text"], path, c.get("sub", "댓글로 알려 주세요"))
             t = to_output_time(parts, float(c["at"]))
@@ -138,16 +137,20 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
             ding_times.append(t)
         used.append({"ig_card": kind, "at": round(t, 2), "duration": round(dur, 2)})
     fx = [(sfx_path(name), t) for name, t in sfx_events(parts, ding_times)] if opts.sfx else []
+    ass = build_ass(plan, parts, words, layout=opts.layout, total=total + tail, font="",
+                    src_w=info["width"], src_h=info["height"] - opts.crop_bottom,
+                    cta_text=opts.cta_text, related_text=opts.related_text,
+                    related_y=opts.related_y, style=opts.text_style(), pop_in=opts.pop_in)
     render(src, out, parts, ass, layout=opts.layout, src_w=info["width"], src_h=info["height"],
            has_audio=info["has_audio"], progress_bar=opts.progress_bar, crop_bottom=opts.crop_bottom,
-           images=images, sfx=fx, sfx_volume_db=opts.sfx_volume_db, pop_in=opts.pop_in)
+           images=images, sfx=fx, sfx_volume_db=opts.sfx_volume_db, pop_in=opts.pop_in, tail=tail)
     cover = out.with_suffix(".jpg")
     cover_image(out, cover, at=min(0.6, total / 2))
     return {
         "index": index,
         "file": out.name,
         "cover": cover.name,
-        "duration": round(total, 2),
+        "duration": round(total + tail, 2),
         "cuts": len(parts),
         "before_after": used,
         "sfx": [(f.stem, round(t, 2)) for f, t in fx],
