@@ -14,6 +14,7 @@
 - warning: 경고 표시 머리표와 빨간 세로선, 줄마다 올라오는 글자
 - graph: 약을 끊은 뒤 증상 곡선 두 개(원래대로 / 더 심해짐)가 그려진다
 - part: 초록 패널이 쓸고 지나간 뒤 파트 번호, 제목, 3단계 진행 막대
+- cycle: 고리(순환). 원이 그려지고 단계 캡슐이 차례로 박힌 뒤, 빛나는 점이 원을 돌며 지나가는 단계를 차례로 밝힌다 (2026-12-11 환절기 가려움 '가려움의 고리')
 """
 import html
 import re
@@ -22,7 +23,7 @@ from pathlib import Path
 ICONS = Path(__file__).resolve().parent.parent / "assets" / "vendor" / "icons"
 GREEN, RED, GREY = "#52B788", "#E63946", "#8A8A8A"
 KINDS = {"punch", "image", "comment", "icons", "phone", "checklist", "compare2", "dots", "fork", "timeline", "bubble", "warning", "graph", "part",
-         "icontext", "diverge", "tags", "prompt", "timer", "segments", "merge", "iconlist"}
+         "icontext", "diverge", "tags", "prompt", "timer", "segments", "merge", "iconlist", "cycle"}
 
 
 def _e(s) -> str:
@@ -538,7 +539,75 @@ def _iconlist(spec, paras, cid, tl):
     return "card tpl", body
 
 
+def _cycle(spec, paras, cid, tl):
+    """고리(순환) 그림: 단계 3~5개가 원 위에 놓이고, 빛나는 점이 원을 돌며 지나가는 단계를 밝힌다.
+    spec: {"items": [[아이콘, 글자], ...] (12시부터 시계 방향), "center": ["가려움의", "**고리**"], "laps": 2, "hot": 단계 번호(빨강)}"""
+    import math
+    items = spec["items"]
+    n = len(items)
+    W, H, R = 1660, 800, 340
+    cx, cy = W / 2, H / 2
+    caps = []
+    for k, (ic, lab) in enumerate(items):
+        a = -math.pi / 2 + 2 * math.pi * k / n
+        x, y = cx + R * math.cos(a), cy + R * math.sin(a)
+        hot = " hot" if spec.get("hot") == k else ""
+        c = math.cos(a)  # 좌우 캡슐은 원 바깥쪽으로 뻗게 해서 가운데 글자와 겹치지 않게 한다
+        pos = (f"right:{W - x - 70:.0f}px;margin-top:-62px" if c < -0.3 else
+               (f"left:{x - 70:.0f}px;margin-top:-62px" if c > 0.3 else f"left:{x:.0f}px;translate:-50% -50%"))
+        caps.append(f'<div class="cyn{hot}" id="{cid}n{k}" style="top:{y:.0f}px;{pos}">'
+                    f'<div class="cyi">{svg(ic)}</div><div class="cyl">{_hl(lab)}</div></div>')
+    arrows = "".join(
+        f'<div class="cya" style="left:{cx + R * math.cos(-math.pi / 2 + 2 * math.pi * (k + .5) / n):.0f}px;'
+        f'top:{cy + R * math.sin(-math.pi / 2 + 2 * math.pi * (k + .5) / n):.0f}px;'
+        f'transform:translate(-50%,-50%) rotate({360 * (k + .5) / n:.0f}deg)"></div>' for k in range(n))
+    center = spec.get("center") or []
+    body = (f'<div class="cyw" style="width:{W}px;height:{H}px">'
+            f'<svg class="cys" viewBox="0 0 {W} {H}"><defs><linearGradient id="{cid}g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#52B788"/><stop offset="1" stop-color="#2d6a4f"/></linearGradient></defs>'
+            f'<circle class="cyr0" cx="{cx}" cy="{cy}" r="{R}"/>'
+            f'<circle class="cyr" pathLength="1" cx="{cx}" cy="{cy}" r="{R}" stroke="url(#{cid}g)" transform="rotate(-90 {cx} {cy})"/></svg>'
+            f'<div class="cyglow" id="{cid}gl" style="left:{cx}px;top:{cy}px"></div>'
+            f'<div class="cyorb" id="{cid}o" style="left:{cx - R}px;top:{cy - R}px;width:{2 * R}px;height:{2 * R}px"><i></i></div>'
+            f'{arrows}<div class="cyc" style="left:{cx}px;top:{cy}px">{_lines(center, "cyct", cid, "t")}</div>{"".join(caps)}</div>')
+    tl.add(f"#{cid} .cyr", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "ease": "power2.inOut"}, 0.0, 1.0)
+    tl.add(f"#{cid} .cya", {"opacity": 0, "scale": 0.4}, {"opacity": 1, "scale": 1, "ease": "back.out(2)", "stagger": 0.18, "_n": n}, 0.7, 0.35)
+    for k in range(n):
+        at = 0.2 + 0.28 * k
+        tl.add(f"#{cid}n{k}", {"scale": 0.5, "opacity": 0, "filter": "blur(8px)"},
+               {"scale": 1, "opacity": 1, "filter": "blur(0px)", "ease": "back.out(1.8)"}, at, 0.5)
+        _draw(tl, f"#{cid}n{k} .ic *", at + 0.1, 0.5)
+    _rise(tl, f"#{cid} .cyct .li", 0.5 + 0.28 * n, len(center))
+    tl.add(f"#{cid}gl", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "ease": "power2.out"}, 0.6, 1.2)
+    # 빛나는 점이 원을 돈다: 한 바퀴 2.4초, 지나가는 단계 캡슐이 초록으로 밝아졌다 돌아온다
+    laps, lap, t0 = spec.get("laps", 2), 2.4, 1.4
+    tl.add(f"#{cid}o", {"rotation": 0, "opacity": 0}, {"rotation": 360 * laps, "opacity": 1, "ease": "none"}, t0, lap * laps)
+    for L in range(laps):
+        for k in range(n):
+            at = t0 + lap * (L + k / n)
+            tl.add(f"#{cid}n{k}", {"boxShadow": "0 0 0px rgba(82,183,136,0)"},
+                   {"boxShadow": "0 0 70px rgba(82,183,136,.9)", "ease": "power2.out", "yoyo": True, "repeat": 1}, at - 0.15, 0.35)
+    return "card tpl cyccard", body
+
+
 CSS = """
+.cyccard .fit{align-items:center!important}
+.cyw{position:relative;margin-top:-10px}
+.cys{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cyr0{fill:none;stroke:#1f1f1f;stroke-width:14}
+.cyr{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 0 14px rgba(82,183,136,.55))}
+.cyglow{position:absolute;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(82,183,136,.20),rgba(82,183,136,0) 65%)}
+.cyorb{position:absolute;border-radius:50%}
+.cyorb i{position:absolute;left:50%;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#eafff3;box-shadow:0 0 18px 6px #52B788,0 0 50px 16px rgba(82,183,136,.6)}
+.cya{position:absolute;width:0;height:0;border-left:22px solid #52B788;border-top:15px solid transparent;border-bottom:15px solid transparent;opacity:.9}
+.cyc{position:absolute;transform:translate(-50%,-50%);text-align:center;width:400px}
+.cyct{font-size:76px;line-height:1.15;justify-content:center}
+.cyc .ln{margin:0 auto}
+.cyn{position:absolute;display:flex;align-items:center;gap:22px;background:rgba(16,16,16,.92);border:4px solid #52B788;border-radius:80px;padding:18px 40px 18px 22px;white-space:nowrap;backdrop-filter:blur(6px)}
+.cyn.hot{border-color:#E63946}.cyn.hot .cyi{background:#3a1518}.cyn.hot .ic{color:#ff6b75}
+.cyi{width:96px;height:96px;border-radius:50%;background:#1b2a22;display:flex;align-items:center;justify-content:center;flex:none}
+.cyi .ic{width:58px;height:58px;color:#52B788}
+.cyl{font-size:58px;font-weight:800}
 .punch{text-align:center;width:100%}
 .prow{font-size:150px;line-height:1.25;letter-spacing:-.01em}
 .pw{display:inline-block}
