@@ -6,8 +6,21 @@ from .captions import Part
 from .config import FONTS_DIR, OUT_FPS, OUT_H, OUT_W
 
 
-def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str) -> str:
+def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str, mode: str = "") -> str:
     """입력 [{tag}in] → 출력 [{tag}] 세로 화면 필터."""
+    if layout == "ig" and src_w > src_h:
+        # 인스타 세로판. 원본 아래쪽에 박힌 자막(높이 약 85% 아래)과 위쪽 목차 탭이 크게 확대되지 않게 잘라 냄
+        if mode == "fill":  # 실사: 세로로 꽉 채움
+            return (f"[{tag}in]crop=iw:ih*0.74:0:ih*0.11,"
+                    f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,"
+                    f"crop={OUT_W}:{OUT_H},setsar=1[{tag}]")
+        # 도표·글자 화면: 글자가 잘리지 않게 원본 그대로, 배경은 자막 줄을 뺀 흐린 원본
+        return (f"[{tag}in]split[{tag}b][{tag}f];"
+                f"[{tag}b]crop=iw:ih*0.8:0:0,scale={OUT_W // 4}:{OUT_H // 4}:force_original_aspect_ratio=increase,"
+                f"crop={OUT_W // 4}:{OUT_H // 4},boxblur=8:2,eq=brightness=-0.12:saturation=1.2,"
+                f"scale={OUT_W}:{OUT_H},setsar=1[{tag}bg];"
+                f"[{tag}f]scale={OUT_W}:-2,setsar=1[{tag}fg];"
+                f"[{tag}bg][{tag}fg]overlay=(W-w)/2:(H-h)/2[{tag}]")
     if layout == "black" and src_w > src_h:  # 검은 배경 + 가운데 원본 (레퍼런스 방식)
         zw = int(OUT_W * zoom) // 2 * 2
         return (f"[{tag}in]scale={zw}:-2,crop={OUT_W}:ih,"
@@ -35,7 +48,7 @@ def build_filter(parts: list[Part], *, layout: str, src_w: int, src_h: int, tota
     for i, p in enumerate(parts):
         chains.append(f"[{i}:v]setpts=PTS-STARTPTS,fps={OUT_FPS}"
                       + (f",crop=iw:ih-{crop_bottom}:0:0" if crop_bottom else "") + f"[v{i}in]")
-        chains.append(_layout_chain(layout, p.zoom, src_w, src_h, f"v{i}"))
+        chains.append(_layout_chain(layout, p.zoom, src_w, src_h, f"v{i}", p.mode))
         fade = min(0.03, p.dur / 4)
         a_src = (f"[{i}:a]atrim=duration={p.dur:.3f}" if has_audio  # 소리 없는 원본이면 무음 생성
                  else f"anullsrc=r=48000:cl=stereo,atrim=duration={p.dur:.3f}")

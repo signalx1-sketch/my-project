@@ -34,6 +34,9 @@ class ShortPlan:
     # 비포앤애프터 끼워 넣기: [{"category": "아토피", "pick": 0, "at": 원본 기준 초, "duration": 3,
     #                          "title": "실제 치료 전·후", "note": "치료 6개월"}]
     inserts: list[dict] = field(default_factory=list)
+    # ig 레이아웃에서 자동 판별을 덮어씀: 이 원본 시각(초)이 들어 있는 컷은 fit/fill로 고정
+    ig_fit: list[float] = field(default_factory=list)
+    ig_fill: list[float] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)

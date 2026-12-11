@@ -1,5 +1,6 @@
 """분석 → 구간 선정 → 렌더링 전체 흐름."""
 import json
+import subprocess
 import logging
 from pathlib import Path
 from typing import Callable
@@ -57,12 +58,35 @@ def all_words(analysis: dict) -> list[dict]:
     return [w for s in analysis.get("transcript", []) for w in s["words"]]
 
 
+def classify_shot(src: str, start: float, end: float) -> str:
+    """ig 레이아웃용: 실사(fill)인지, 어두운 바탕의 도표·글자 화면(fit)인지.
+    컷 안 세 지점이 모두 실사일 때만 꽉 채움 (글자가 잘리는 것보다 덜 채우는 게 나음)."""
+    import numpy as np
+    for t in (start + 0.15, (start + end) / 2, end - 0.15):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1",
+                              "-vf", "scale=96:54,format=gray", "-f", "rawvideo", "-"],
+                             capture_output=True).stdout
+        if len(raw) < 96 * 54:
+            return "fit"
+        dark = (np.frombuffer(raw[:96 * 54], np.uint8) < 40).mean()
+        if dark > 0.5:
+            return "fit"
+    return "fill"
+
+
 def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts: Options,
                  index: int) -> dict:
     info = analysis["probe"]
     words = all_words(analysis)
     parts = build_parts(plan, words, analysis.get("silences", []),
                         cut_silence=opts.cut_silence, zoom_punch=opts.zoom_punch)
+    if opts.layout == "ig":
+        for p in parts:
+            p.mode = classify_shot(src, p.start, p.end)
+            if any(p.start <= t < p.end for t in plan.ig_fit):
+                p.mode = "fit"
+            elif any(p.start <= t < p.end for t in plan.ig_fill):
+                p.mode = "fill"
     total = sum(p.dur for p in parts)
     ass = build_ass(plan, parts, words, layout=opts.layout, total=total, font="",
                     src_w=info["width"], src_h=info["height"] - opts.crop_bottom,

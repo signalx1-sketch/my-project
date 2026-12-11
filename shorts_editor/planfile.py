@@ -39,7 +39,8 @@ def load_plans(plan: dict, analysis: dict) -> list[ShortPlan]:
             start=min(s for s, _ in segs), end=max(e for _, e in segs),
             title=d["title"], hook_text=d["hook_text"],
             highlight_words=d.get("highlight_words", []), segments=segs,
-            inserts=d.get("inserts", []), reason=d.get("reason", "")))
+            inserts=d.get("inserts", []), reason=d.get("reason", ""),
+            ig_fit=d.get("ig_fit", []), ig_fill=d.get("ig_fill", [])))
     return plans
 
 

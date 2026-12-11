@@ -12,6 +12,7 @@ class Part:
     end: float
     zoom: float = 1.0
     teaser: bool = False
+    mode: str = ""      # ig 레이아웃: fill(실사 → 세로 꽉 채움) / fit(도표 → 흐린 배경 위 원본)
 
     @property
     def dur(self) -> float:
@@ -179,6 +180,22 @@ def _hook_line(line: str, default_yellow: bool) -> str:
     return "".join(out)
 
 
+def _ig_shades(total: float) -> list[str]:
+    """위(0~820)·아래(1220~1920) 검은 그라데이션 띠 (ASS 사각형 여러 장, 불투명도를 단계적으로)."""
+    out = []
+    def band(y0, y1, a0, a1, n=24):
+        for k in range(n):
+            ya, yb = y0 + (y1 - y0) * k / n, y0 + (y1 - y0) * (k + 1) / n
+            a = a0 + (a1 - a0) * (k + .5) / n          # 0=투명 … 1=불투명
+            alpha = f"{int(255 * (1 - a)):02X}"
+            out.append(f"Dialogue: 1,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
+                       f"{{\\an7\\pos(0,0)\\bord0\\shad0\\1c&H000000&\\1a&H{alpha}&\\p1}}"
+                       f"m 0 {ya:.0f} l {OUT_W} {ya:.0f} {OUT_W} {yb + 1:.0f} 0 {yb + 1:.0f}{{\\p0}}")
+    band(0, 820, .82, 0)
+    band(1220, 1920, 0, .78)
+    return out
+
+
 def build_ass(plan: ShortPlan, parts: list[Part], words: list[dict], *, layout: str,
               total: float, font: str, src_w: int, src_h: int,
               header_style: str = "bar", cta_text: str = "", related_text: str = "", related_y: float = 0.794,
@@ -198,7 +215,7 @@ def build_ass(plan: ShortPlan, parts: list[Part], words: list[dict], *, layout: 
         ass_color(st.highlight_color)
     slant = "\\fax-0.18" if st.caption_italic else ""
     # 레이아웃별 위치: blur는 영상이 가운데, crop은 화면 전체
-    if layout == "black":  # 레퍼런스(1080×1920 기준 실측): 문구 중심 386, 자막 중심 1449
+    if layout in ("black", "ig"):  # 레퍼런스(1080×1920 기준 실측): 문구 중심 386, 자막 중심 1449
         hook_y, cap_y = 386, 1449
     elif layout == "blur":
         video_h = OUT_W * src_h / src_w
@@ -233,15 +250,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             styled = [_esc(l) for l in hdr_lines]
         else:
             styled = [_hook_line(l, default_yellow=i > 0) for i, l in enumerate(lines)]
-        if layout == "black":
+        if layout == "ig":
+            # 인스타 세로판: 화면 위아래를 어둡게 깔아(그라데이션) 꽉 찬 영상 위에서도 문구·자막이 읽히게
+            events += _ig_shades(total)
+        if layout in ("black", "ig"):
             # 검은 배경 위에 줄마다 따로 배치 (줄 간격 = 글자 크기 × 1.22, 레퍼런스 실측)
             pitch = hdr_px * 1.22
             # 첫 등장 때만 살짝 튀어나옴 (0.26초)
             pop = "\\fscx70\\fscy70\\t(0,170,\\fscx106\\fscy106)\\t(170,260,\\fscx100\\fscy100)" if pop_in else ""
             y0 = hook_y - pitch * (len(styled) - 1) / 2
             for i, line in enumerate(styled):
+                bord = "\\bord6\\shad0" if layout == "ig" else "\\bord0\\shad0"
                 events.append(f"Dialogue: 2,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
-                              f"{{\\q2\\pos({OUT_W // 2},{int(y0 + i * pitch)})\\bord0\\shad0{pop}}}{line}")
+                              f"{{\\q2\\pos({OUT_W // 2},{int(y0 + i * pitch)}){bord}{pop}}}{line}")
         elif st.header_bar:
             # 레퍼런스 채널처럼 화면 폭 전체 검은 바 위에 문구
             bar_h = int(hdr_px * 1.3 * len(lines) + 70)
