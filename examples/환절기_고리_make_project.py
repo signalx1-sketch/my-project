@@ -27,7 +27,7 @@ CARDS = {
     2: ("약이 약해서가", {"kind": "icontext", "icon": "pill", "strike": True, "tone": "red", "text": ["약이", "**약해서가** 아닙니다"]}),
     3: ("약이 겨눈 곳과", {"kind": "icontext", "icon": "target", "variant": "mark", "text": ["약이 겨눈 곳 ≠", "**가려움이 시작되는 곳**"]}),
     6: ("병원에서 처방받은", {"kind": "icons", "title": "들고 오시는 연고", "items": [["병원 처방", "stethoscope"], ["약국에서 산 것", "pill"], ["쓰다 남은 것", "package"]]}),
-    11: ("찬바람이 불면", {"kind": "icons", "title": "찬 바람 불면", "items": [["팔 · 목이 근질", "hand"], ["얼굴이 따끔", "scan-face"], ["긁다가 잠이 깸", "alarm-clock"]]}),
+    11: ("찬바람이 불면", {"kind": "icons", "title": "찬바람 불면", "items": [["팔 · 목이 근질", "hand"], ["얼굴이 따끔", "scan-face"], ["긁다가 잠이 깸", "alarm-clock"]]}),
     13: ("연고를 바르면 며칠은", {"kind": "graph", "title": "연고를 끊으면", "stop": "끊음", "base": "괜찮은 상태", "lines": ["다시 올라오고", "전보다 더 심하게"]}),
     16: ("연고를 많이 쓰는 게", {"kind": "punch", "lines": [["연고를 많이 쓰는 게"], ["잘못된 건", "아닙니다"]], "box": "아닙니다"}),
     19: ("처음부터 다른 곳을", {"kind": "icontext", "icon": "target", "variant": "top", "text": ["그 약들은 처음부터", "**다른 곳**을 겨누고 있었다"]}),
@@ -71,7 +71,7 @@ CARDS = {
     109: ("염증을 눌러주는", {"kind": "iconlist", "rows": [["flame", "염증을 **누르는** 약"], ["brick-wall", "열린 장벽을 막는 약은 아니다"]]}),
     112: ("끊으면 다시 올라오고 그래서", {"kind": "cycle", "items": [["pill", "바르면 가라앉음"], ["rotate-ccw", "끊으면 다시"], ["trending-up", "더 센 약으로"]],
                                      "center": ["연고의", "**고리**"], "hot": 2, "laps": 2}),
-    113: ("연고가 약해서가 아니라", {"kind": "punch", "lines": [["약해서가 아니라"], ["타겟이", "달랐다"]], "box": "달랐다"}),
+    113: ("연고가 약해서가 아니라", {"kind": "punch", "lines": [["약해서가 아니라"], ["타깃이", "달랐다"]], "box": "달랐다"}),
     114: ("어디에서든 끊을", {"kind": "icontext", "icon": "split", "text": ["이 고리는", "**어디서든** 끊을 수 있다"]}),
     117: ("이미 크게 손상된", {"kind": "icontext", "icon": "building", "strike": True, "tone": "red", "variant": "top", "text": ["크게 손상된 장벽은", "**집에서 닫기 어렵다**"]}),
     # 정리 (1.5배속)
@@ -82,7 +82,7 @@ CARDS = {
     129: ("천연 성분의", {"kind": "iconlist", "rows": [["leaf", "장벽 손상을 개선하는 **천연 성분**"], ["shield", "손상된 각질층부터"], ["sparkles", "스테로이드 · 엘리델 없이"]]}),
     132: ("전액을 환불", {"kind": "icontext", "icon": "badge-check", "text": ["충분히 치료하고도 효과가 없으면", "**치료비 전액 환불**"]}),
     133: ("고정 댓글을", {"kind": "iconlist", "rows": [["message-circle", "치료 문의는 **고정 댓글**"], ["send", "인터뷰 · 전후는 **설명란 링크**"]]}),
-    136: ("타겟이 잘못된", {"kind": "punch", "lines": [["약이 약해서가 아니라"], ["타겟이", "잘못됐다"]], "box": "잘못됐다"}),
+    136: ("타겟이 잘못된", {"kind": "punch", "lines": [["약이 약해서가 아니라"], ["타깃이", "잘못됐다"]], "box": "잘못됐다"}),
     137: ("이번 겨울은", {"kind": "icontext", "icon": "brick-wall", "variant": "mark", "text": ["올겨울은 가려운 곳 말고", "**장벽부터**"]}),
 }
 

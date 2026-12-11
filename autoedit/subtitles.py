@@ -195,7 +195,10 @@ def _pos_gaps(texts: list[str]) -> list[int] | None:
             gaps.append(60)
             continue
         last, first = a[-1], b[0]
-        if last in ("ETM", "MM") or first in ("NNB", "VX") or last == "XPN":
+        # '곳이 / 아니라'(VCN), '처음에 / 볼 때'(짧은 관형형 어절은 앞말과 붙인다, 2026-12-11)
+        if first == "VCN" or (b[-1] == "ETM" and len(texts[i + 1]) <= 2):
+            gaps.append(400)
+        elif last in ("ETM", "MM") or first in ("NNB", "VX") or last == "XPN":
             gaps.append(700)
         elif last.startswith("NN") and first in ("VV", "VA"):
             gaps.append(150)  # 조사 없는 명사 + 동사 ('돈 / 날리는')
@@ -268,6 +271,21 @@ def _balanced(seg: list[OutWord], max_chars: int, max_words: int) -> list[list[O
     return out[::-1]
 
 
+def _line_end(prev: str, nxt: str) -> bool:
+    """자막 줄을 끊을 문장 끝인가. '다'로 끝나도 '전보다', '해마다', '긁다 깨는'(뒤에 꾸미는 말)은
+    문장 끝이 아니다 (2026-12-11 환절기: '전보다'·'해마다'·'긁다'만 한 줄로 나옴)."""
+    if not _ends_sentence(prev):
+        return False
+    if prev.endswith((".", "?", "!")):
+        return True
+    bare = prev.rstrip(",")
+    if bare.endswith(("보다", "마다")):
+        return False
+    if len(bare) <= 3 and not bare.endswith("니다") and nxt.rstrip(",.?!").endswith(("는", "던")):
+        return False
+    return True
+
+
 def group_lines(ws: list[OutWord], max_chars: int = MAX_CHARS, max_words: int = MAX_WORDS) -> list[list[OutWord]]:
     """자막 줄 나누기. 문장 끝, 긴 쉼, 구간(콜드 오픈/본편)이 바뀌는 곳에서 먼저 끊고,
     그 안에서 길면 고르게 나눈다."""
@@ -279,7 +297,7 @@ def group_lines(ws: list[OutWord], max_chars: int = MAX_CHARS, max_words: int = 
                          # '왔다 / 갔다 / 해요?': '왔다 갔다 하다'는 한 덩어리 (2026-11-13: '갔다'만 따로 한 줄로 나옴)
                          or (cur[-1].text.endswith("왔다") and w.text.startswith("갔다"))
                          or (cur[-1].text.endswith("갔다") and w.text[:1] in ("해", "하")))
-        if cur and (w.section != cur[-1].section or not glued and (w.s - cur[-1].e > LINE_GAP or _ends_sentence(cur[-1].text))):
+        if cur and (w.section != cur[-1].section or not glued and (w.s - cur[-1].e > LINE_GAP or _line_end(cur[-1].text, w.text))):
             segs.append(cur)
             cur = []
         cur.append(w)
