@@ -80,4 +80,25 @@ if [ ! -f "$TOOLS/mediapipe/face_landmarker.task" ] || [ ! -f "$TOOLS/mediapipe/
     || step "MediaPipe 설치 실패 (실눈 장면도 얼굴로 둔다)"
 fi
 
+# 외부 영상 스킬 (2026-12-11 사용자 요청, 검사한 커밋에 고정):
+# ghost-editor(세로 릴스 편집·19가지 스타일·레퍼런스 따라 하기), claude-shorts(긴 영상→쇼츠 점수·자르기),
+# viral-video-replicator(레퍼런스 영상 구조 분석→재현 프롬프트)
+for spec in "ghost-editor kurbaitaev/ghost-editor 68584c7f4eb73690bb9f5b63c4039149222f16fc" \
+            "claude-shorts AgriciDaniel/claude-shorts a369fad9d84287edbb8fa3ab515f268e770f683b" \
+            "viral-video-replicator dingtom336-gif/viral-video-replicator dde67e034b3dbe681fa31d6ccdb8d7d038b4e8e7"; do
+  set -- $spec
+  if [ ! -d "$HOME/.claude/skills/$1" ]; then
+    step "$1 스킬"
+    (git clone -q https://github.com/$2 "$HOME/.claude/skills/$1" && git -C "$HOME/.claude/skills/$1" checkout -q "$3") >&2 || step "$1 설치 실패"
+  fi
+done
+if [ -d "$HOME/.claude/skills/ghost-editor" ] && ! python3 -c "import whisper, google.genai" 2>/dev/null; then
+  step "ghost-editor 의존성 (whisper, google-genai, 효과음·음악 라이브러리)"
+  (pip install -q openai-whisper google-genai faster-whisper \
+    && python3 "$HOME/.claude/skills/ghost-editor/scripts/library_restore.py") >&2 || step "ghost-editor 의존성 실패"
+fi
+if [ -d "$HOME/.claude/skills/claude-shorts/remotion" ] && [ ! -d "$HOME/.claude/skills/claude-shorts/remotion/node_modules" ]; then
+  (cd "$HOME/.claude/skills/claude-shorts/remotion" && npm install --silent) >&2 || step "claude-shorts Remotion 설치 실패"
+fi
+
 step "끝"
