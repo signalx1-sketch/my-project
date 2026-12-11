@@ -56,32 +56,46 @@ def make_cover(photo: Path, out: Path, box: list[float] | None = None, center_y:
     return out
 
 
-def make_cover_ba(photo: Path, out: Path, box: list[float] | None = None,
-                  top: int = 500, bottom: int = 1400, label: str = "실제 치료 전·후",
-                  gap: float = 0.0) -> Path:
-    """gap: 좌우로 붙은 사진 가운데 화살표를 지우려고 잘라 낼 폭(전체 폭 비율)."""
-    """유튜브판 표지: 전·후가 함께 든 사진을 상단 문구와 자막 사이에 크게, 바탕은 검정 (예전 원장님 쇼츠 표지 형식)."""
+def fill_ba(photo: Path, box: list[float] | None = None, gap: float = 0.0, top: int = 0,
+            focus_y: float = 0.5) -> Image.Image:
+    """좌우로 붙은 전·후 사진을 위(전)·아래(후) 두 칸에 꽉 채운 1080x1920 (top 위는 검정).
+    gap: 가운데 화살표를 지우려고 잘라 낼 폭(전체 폭 비율). 세로로 쌓인 사진은 위아래 반으로 나눔."""
     im = Image.open(photo).convert("RGB")
     if box:
         x0, y0, x1, y1 = box
         im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
-    if im.width > im.height * 1.1:  # 좌우로 붙은 전·후는 반씩 잘라 위(전)·아래(후)로 쌓아 크게
+    if im.width > im.height * 1.1:
         h = int(im.width * (1 - gap) / 2)
-        a, b = im.crop((0, 0, h, im.height)), im.crop((im.width - h, 0, im.width, im.height))
-        st = Image.new("RGB", (h, im.height * 2 + 8), (0, 0, 0))
-        st.paste(a, (0, 0)); st.paste(b, (0, im.height + 8))
-        im = st
-    s = min((W - 20) / im.width, (bottom - top - 60) / im.height)
-    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    bg = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    y = top + 60 + (bottom - top - 60 - im.height) // 2
-    bg.paste(im, ((W - im.width) // 2, y))
-    d = ImageDraw.Draw(bg)
-    f = _font(44)
-    lw = f.getlength(label) + 48
-    d.rounded_rectangle([(W - lw) / 2, y - 66, (W + lw) / 2, y - 12], radius=27, fill=YELLOW)
-    d.text((W / 2, y - 39), label, font=f, fill=NAVY, anchor="mm")
-    bg.save(out)
+        halves = [im.crop((0, 0, h, im.height)), im.crop((im.width - h, 0, im.width, im.height))]
+    else:
+        halves = [im.crop((0, 0, im.width, im.height // 2)), im.crop((0, im.height // 2, im.width, im.height))]
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    sep = 8
+    ch = (H - top - sep) // 2
+    for i, hv in enumerate(halves):
+        s = max(W / hv.width, ch / hv.height)
+        hv = hv.resize((round(hv.width * s), round(hv.height * s)), Image.LANCZOS)
+        l, t = (hv.width - W) // 2, round((hv.height - ch) * focus_y)
+        canvas.paste(hv.crop((l, t, l + W, t + ch)), (0, top + i * (ch + sep)))
+    return canvas
+
+
+def shade_top(img: Image.Image, until: int, strength: float, color=(0, 0, 0)) -> None:
+    g = Image.new("L", (1, H))
+    for y in range(H):
+        g.putpixel((0, y), int(255 * strength * max(0.0, min(1.0, (until - y) / (until * 0.45)))))
+    layer = Image.new("RGBA", (W, H), (*color, 255))
+    layer.putalpha(g.resize((W, H)))
+    img.alpha_composite(layer)
+
+
+def make_cover_ba(photo: Path, out: Path, box: list[float] | None = None, gap: float = 0.0,
+                  focus_y: float = 0.5, **_) -> Path:
+    """유튜브판 표지: 전·후를 화면 가득 위아래로 (2026-12-11 사용자: 검은 부분 안 보이게 최대한 채우고
+    '실제 치료 전·후' 글씨는 빼기). 위쪽은 상단 문구가 읽히게 어둡게."""
+    img = fill_ba(photo, box, gap, 0, focus_y)
+    shade_top(img, 620, 0.75)
+    img.save(out)
     return out
 
 
