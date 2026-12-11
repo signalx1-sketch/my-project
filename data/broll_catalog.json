@@ -3185,7 +3185,8 @@
   ],
   "mood": "걱정",
   "dur": 10.04,
-  "exclude": false
+  "exclude": false,
+  "drive_id": "1vvzqDI7w5btIzJFYUDO1vyvhWdlBzo_h"
  },
  {
   "file": "영상_침대_사진첩_거꾸로_넘기다_볼_짚는_여성.mp4",
@@ -3713,5 +3714,182 @@
   "dur": 10.1,
   "exclude": false,
   "drive_id": "1NR6yJDiiSfwUB-uof7ztWkyFLZ08buFi"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_건조피부_가려움신경_표면으로_자라오름_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 건조하게 갈라진 피부 단면, 아래 신경섬유가 파랗게 빛나며 표면 쪽으로 자라 올라오고 실이 스치면 끝이 반짝임 (가려움 신경, 표피 신경 증가)",
+  "tags": [
+   "3D",
+   "신경",
+   "가려움",
+   "건조"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1D8YAEvEw7zCI-Rq9vLkEG0cikA5fW7WB"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_꽃가루진드기_틈으로_침투_면역세포_공격_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 붉은 피부 벽돌 사이로 꽃가루·집먼지진드기가 내려앉고 면역세포가 달려들어 공격 (알레르기 피부염, 염증)",
+  "tags": [
+   "3D",
+   "면역",
+   "꽃가루",
+   "진드기",
+   "알레르기"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1XQJCmatAa9_0SiZnEnLwqncttZfXYCDn"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_피부장벽_벽돌_지질시멘트_빠져_틈생김_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 주황빛 각질세포가 벽돌처럼 깔린 피부 표면, 사이 금빛 지질이 빠지며 틈이 생기고 물방울이 위로 날아감 (벽돌과 시멘트, 장벽 손상)",
+  "tags": [
+   "3D",
+   "장벽",
+   "각질",
+   "지질"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1Hhl08mXShGZe52hvuHPKDYPP1aNfIz1e"
+ },
+ {
+  "file": "자료-ai클립/영상_거실_온풍기바람_얼굴에서_돌려놓는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 겨울 거실 소파, 캐시미어 라운지웨어 여성 옆 하얀 온풍기 바람, 턱 괴고 편안한 표정 (히터 바람, 직접 닿지 않게)",
+  "tags": [
+   "히터",
+   "온풍기",
+   "겨울"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1z9XqtwpN3ts8eHyrjCLsi5i2x1pD5f0s"
+ },
+ {
+  "file": "자료-ai클립/영상_사무실_목뒤에_파스_붙이는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 사무실, 새틴 블라우스 여성이 하얀 파스를 들고 목에 대어 봄 (목이 아파 파스, 비유)",
+  "tags": [
+   "파스",
+   "목",
+   "비유"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1jiZfnZqEcqdT5thfibfvylmFadkuam0t"
+ },
+ {
+  "file": "자료-ai클립/영상_새벽침실_자다가_팔긁다_깨는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "새벽 푸른빛 침실, 실크 슬립 여성이 베개에 누워 자다 뒤척이며 팔을 만짐 (밤 가려움, 잠 깸)",
+  "tags": [
+   "밤",
+   "새벽",
+   "가려움",
+   "잠"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1I7m8hkFmQ1r8ymiZP4RfrclQONST3te7"
+ },
+ {
+  "file": "자료-ai클립/영상_손바닥으로_팔안쪽_쓸어보기_각질가루_클로즈업_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 창가, 새틴 셔츠 소매 걷은 팔 안쪽을 손바닥으로 천천히 쓸어내림, 얼굴 없음 (손바닥으로 쓸어 보는 자가 확인)",
+  "tags": [
+   "팔",
+   "건조",
+   "자가확인"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1gM7oGBuEDT0hYRoxZOuO-xtNI_LHSSEX"
+ },
+ {
+  "file": "자료-ai클립/영상_식탁_국물_후후_식혀먹는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 집 식탁, 새틴 셔츠 여성이 국을 숟가락으로 떠 후후 불어 식혀 먹고 미소 (국물 식혀 먹기)",
+  "tags": [
+   "음식",
+   "국물",
+   "생활습관"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1gH5QgD_Sd6lH1DOeWEz_S2VIgakG2NuO"
+ },
+ {
+  "file": "자료-ai클립/영상_잠든아이_팔긁는손_살며시_잡아주는_엄마_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "따뜻한 조명 아이 방, 잠든 아이 옆에서 엄마가 팔을 쓰다듬고 손을 살며시 잡아 줌 (밤마다 긁는 아이, 가족)",
+  "tags": [
+   "아이",
+   "가족",
+   "밤",
+   "가려움"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1z0r5QIlUCqBR6cyaPYeMJfiZSHzaz8A-"
+ },
+ {
+  "file": "자료-ai클립/영상_주방식탁_찌개_소주_마시고_볼달아올라_목긁는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 집 주방 식탁, 니트 원피스 여성이 뚝배기 찌개 앞에서 소주잔을 마시고 볼이 달아올라 목을 만짐 (뜨거운 음식과 술, 열감)",
+  "tags": [
+   "음식",
+   "술",
+   "찌개",
+   "홍조",
+   "가려움"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "18sDhSvjzLBLVWuY0zM_sGzs6BpDvUhbb"
+ },
+ {
+  "file": "자료-ai클립/영상_진료실책상_가방에서_연고튜브_네개_꺼내놓는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 진료실 하얀 책상, 가죽 가방에서 하얀 연고 튜브를 하나씩 꺼내 네 개를 나란히 놓는 손 (연고 여러 개 들고 온 환자)",
+  "tags": [
+   "연고",
+   "진료실",
+   "스테로이드"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1Y_MEg7NyTfX2xPfKHb7iymFEXCgft87f"
+ },
+ {
+  "file": "자료-ai클립/영상_침실_전기장판_이불속_팔안쪽_긁는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "따뜻한 조명 하얀 침실, 실크 슬립 여성이 전기장판 침대 이불 속으로 들어가 팔 안쪽을 긁음 (전기장판, 따뜻해지면 가려움)",
+  "tags": [
+   "전기장판",
+   "이불",
+   "밤",
+   "가려움"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1-_Sd6bMJE3McR8FXZFwhZIy64qyI_9ss"
  }
 ]
