@@ -101,4 +101,10 @@ if [ -d "$HOME/.claude/skills/claude-shorts/remotion" ] && [ ! -d "$HOME/.claude
   (cd "$HOME/.claude/skills/claude-shorts/remotion" && npm install --silent) >&2 || step "claude-shorts Remotion 설치 실패"
 fi
 
+# 영상 편집에 안 쓰는 웹·앱 UI 스킬은 꺼 둔다 (매 대화 목록에 들어가 토큰만 쓴다, 2026-12-11). 되살리려면 skills-off에서 다시 옮긴다.
+mkdir -p "$HOME/.claude/skills-off"
+for s in animate animate-expo animation-performance animation-vocabulary apple-design ask-emil ask-sonner awesome-design break-ui choreograph emil-design-eng find-animation-opportunities fix-layout-shift gestures impeccable improve-animations interrupt-ui learn-taste mobile-native pick-ui-library prototype remove-animations review-animations session-start-hook taste-skill write-swift; do
+  [ -d "$HOME/.claude/skills/$s" ] && { rm -rf "$HOME/.claude/skills-off/$s"; mv "$HOME/.claude/skills/$s" "$HOME/.claude/skills-off/$s"; }
+done
+
 step "끝"
