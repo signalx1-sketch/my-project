@@ -247,26 +247,67 @@ BEAUTY_MAX_VF = (BEAUTY_VF.replace("sigmaS=18:sigmaR=0.10", "sigmaS=24:sigmaR=0.
 
 # 피부만 뽀샤시 (2026-12-11 사용자: '화면이 너무 뿌옇다, 나만 뽀샤시하게'): 흐림·밝기·빛 번짐을 모두 피부 마스크 안에서만 한다.
 # 배경·옷·글자는 원본 그대로 (화면 전체 빛 번짐과 어두운 곳 들기를 뺐다)
-BEAUTY_SKIN_VF = ("[0:v]format=yuv444p,split=3[o][s][m];"
+BEAUTY_SKIN_VF = ("[0:v]format=yuv444p,split=2[o][s];"
                   "[s]bilateral=sigmaS={ss}:sigmaR={sr}:planes=7,gblur=sigma={gb},eq=brightness={br}:saturation=0.93,"
                   "format=gbrp,split[sb][sg];[sg]gblur=sigma=14[sgl];"
                   "[sb][sgl]blend=all_mode=screen:all_opacity={g},colorbalance=rm=0.02:bm=-0.01,format=yuv444p[sm];"
-                  "[m]scale=480:-2,geq=lum='{a}*between(cb(X\\,Y)\\,85\\,125)*between(cr(X\\,Y)\\,135\\,170)*gt(lum(X\\,Y)\\,70)'"
-                  ":cb=128:cr=128,format=gray,scale=1920:1080,gblur=sigma=6[mk];"
-                  "[sm][mk]alphamerge[sa];[o][sa]overlay=format=auto,format=yuv420p[v]")
+                  "[1:v]format=gray,scale=iw:ih,lut=y='val*{a}/255'[mk];"
+                  "[sm][mk]alphamerge[sa];[o][sa]overlay=format=auto:shortest=1,format=yuv420p[v]")
 BEAUTY_SKIN = dict(ss=18, sr=0.10, gb=1.2, br=0.045, g=0.25)
-BEAUTY_SKIN_MAX = dict(ss=24, sr=0.13, gb=1.8, br=0.09, g=0.40)
+BEAUTY_SKIN_MAX = dict(ss=20, sr=0.08, gb=0.6, br=0.07, g=0.14)  # 2026-12-11 사용자: 얼굴이 아직 덜 밝다
+
+
+def face_mask(src: Path, work: Path, samples: int = 40) -> Path:
+    """얼굴 자리의 부드러운 타원 마스크 PNG (2026-12-11: 피부색으로 고르면 벽까지 잡혀 얼굴은 11%만 덮였다).
+    카메라가 고정인 강의 영상이라 MediaPipe로 얼굴을 여러 프레임에서 찾아 그 범위를 덮는 타원 하나를 쓴다."""
+    out = work / "face_mask.png"
+    if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
+        return out
+    import cv2
+    import numpy as np
+    import mediapipe as mp
+    from mediapipe.tasks.python import BaseOptions, vision
+    from .eyes import MODEL
+    cap = cv2.VideoCapture(str(src))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    boxes = []
+    opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(MODEL)), num_faces=1)
+    with vision.FaceLandmarker.create_from_options(opts) as lmk:
+        for k in range(samples):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * (k + 0.5) / samples))
+            ok, fr = cap.read()
+            if not ok:
+                continue
+            r = lmk.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)))
+            if r.face_landmarks:
+                xs = [p.x for p in r.face_landmarks[0]]
+                ys = [p.y for p in r.face_landmarks[0]]
+                boxes.append((min(xs) * W, min(ys) * H, max(xs) * W, max(ys) * H))
+    cap.release()
+    m = np.zeros((H, W), np.uint8)
+    if boxes:
+        b = np.array(boxes)
+        x0, y0 = np.percentile(b[:, 0], 10), np.percentile(b[:, 1], 10)
+        x1, y1 = np.percentile(b[:, 2], 90), np.percentile(b[:, 3], 90)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + (y1 - y0) * 0.04
+        ax, ay = (x1 - x0) * 0.56, (y1 - y0) * 0.58
+        cv2.ellipse(m, (int(cx), int(cy)), (int(ax), int(ay)), 0, 0, 360, 255, -1)
+        m = cv2.GaussianBlur(m, (0, 0), max(8.0, ax * 0.18))
+    cv2.imwrite(str(out), m)
+    return out
 
 
 def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
     """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다). strong: 최대 세기."""
-    out = work / ("beauty_skin_max.mp4" if strong else f"beauty_skin_{int(BEAUTY_MIX * 100)}.mp4")
+    out = work / ("beauty_face_max.mp4" if strong else f"beauty_face_{int(BEAUTY_MIX * 100)}.mp4")
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
         return out
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex",
-         BEAUTY_SKIN_VF.format(a=255, **BEAUTY_SKIN_MAX) if strong
+    mask = face_mask(src, work)
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-loop", "1", "-i", str(mask), "-filter_complex",
+         BEAUTY_SKIN_VF.format(a=225, **BEAUTY_SKIN_MAX) if strong
          else BEAUTY_SKIN_VF.format(a=int(255 * BEAUTY_MIX), **BEAUTY_SKIN),
          "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
     tmp.replace(out)

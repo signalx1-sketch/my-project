@@ -1123,7 +1123,8 @@
   ],
   "mood": "중립",
   "dur": 10.04,
-  "exclude": false
+  "exclude": true,
+  "note": "2026-12-11 사용자: 어색해서 교체"
  },
  {
   "file": "영상_연고_튜브_쌓인_선반_볼에_연고_바르는_여성_구진.mp4",
@@ -2148,7 +2149,8 @@
   ],
   "mood": "중립",
   "dur": 6.04,
-  "exclude": false
+  "exclude": true,
+  "note": "2026-12-11 사용자: 어색해서 교체"
  },
  {
   "file": "영상_현미경_피부_조직_단면_모낭.mp4",
@@ -3787,8 +3789,9 @@
   ],
   "mood": "중립",
   "dur": 8.0,
-  "exclude": false,
-  "drive_id": "1jiZfnZqEcqdT5thfibfvylmFadkuam0t"
+  "exclude": true,
+  "drive_id": "1jiZfnZqEcqdT5thfibfvylmFadkuam0t",
+  "note": "2026-12-11 사용자: 어색해서 교체"
  },
  {
   "file": "자료-ai클립/영상_새벽침실_자다가_팔긁다_깨는_여성_minimax.mp4",
@@ -3892,5 +3895,52 @@
   "dur": 8.0,
   "exclude": false,
   "drive_id": "1-_Sd6bMJE3McR8FXZFwhZIy64qyI_9ss"
+ },
+ {
+  "file": "자료-ai클립/영상_욕실거울_볼에_연고_펴바르는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "욕실 거울 앞 여성이 붉은 볼에 연고를 손가락으로 펴 바름 (연고 바르기)",
+  "tags": [
+   "연고",
+   "바르기",
+   "볼",
+   "홍조"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1Lz281z4xU9sx5KA8JLmYCobJ6OIkgjHb"
+ },
+ {
+  "file": "자료-ai클립/영상_사무실_목아파_찡그리며_파스_붙이는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "사무실 여성이 목이 아파 찡그리며 목을 짚고 파스를 붙임 (목 통증, 비유)",
+  "tags": [
+   "파스",
+   "목",
+   "통증",
+   "비유"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1hqgvow3PhI1uMSAJYmyWHhpBlKrEph23"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_신경_염증_서로_도는_고리_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 피부 단면, 파란 신경과 붉은 염증이 서로 맞물려 도는 고리 (가려움 악순환, 과학)",
+  "tags": [
+   "신경",
+   "염증",
+   "고리",
+   "악순환",
+   "3D",
+   "과학"
+  ],
+  "mood": "중립",
+  "dur": 8.0,
+  "exclude": false,
+  "drive_id": "1ICt-SwzinK6L8gPeypiEBBPatnYf9V2r"
  }
 ]
