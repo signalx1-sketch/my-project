@@ -56,6 +56,35 @@ def make_cover(photo: Path, out: Path, box: list[float] | None = None, center_y:
     return out
 
 
+def make_cover_ba(photo: Path, out: Path, box: list[float] | None = None,
+                  top: int = 500, bottom: int = 1400, label: str = "실제 치료 전·후",
+                  gap: float = 0.0) -> Path:
+    """gap: 좌우로 붙은 사진 가운데 화살표를 지우려고 잘라 낼 폭(전체 폭 비율)."""
+    """유튜브판 표지: 전·후가 함께 든 사진을 상단 문구와 자막 사이에 크게, 바탕은 검정 (예전 원장님 쇼츠 표지 형식)."""
+    im = Image.open(photo).convert("RGB")
+    if box:
+        x0, y0, x1, y1 = box
+        im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+    if im.width > im.height * 1.1:  # 좌우로 붙은 전·후는 반씩 잘라 위(전)·아래(후)로 쌓아 크게
+        h = int(im.width * (1 - gap) / 2)
+        a, b = im.crop((0, 0, h, im.height)), im.crop((im.width - h, 0, im.width, im.height))
+        st = Image.new("RGB", (h, im.height * 2 + 8), (0, 0, 0))
+        st.paste(a, (0, 0)); st.paste(b, (0, im.height + 8))
+        im = st
+    s = min((W - 20) / im.width, (bottom - top - 60) / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    bg = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    y = top + 60 + (bottom - top - 60 - im.height) // 2
+    bg.paste(im, ((W - im.width) // 2, y))
+    d = ImageDraw.Draw(bg)
+    f = _font(44)
+    lw = f.getlength(label) + 48
+    d.rounded_rectangle([(W - lw) / 2, y - 66, (W + lw) / 2, y - 12], radius=27, fill=YELLOW)
+    d.text((W / 2, y - 39), label, font=f, fill=NAVY, anchor="mm")
+    bg.save(out)
+    return out
+
+
 def _check(d: ImageDraw.ImageDraw, x: int, y: int, s: int) -> None:
     d.rounded_rectangle([x, y, x + s, y + s], radius=10, fill=YELLOW)
     d.line([(x + s * .22, y + s * .52), (x + s * .43, y + s * .72), (x + s * .80, y + s * .30)],

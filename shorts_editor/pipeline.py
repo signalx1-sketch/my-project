@@ -8,7 +8,7 @@ from typing import Callable
 from . import media
 from .captions import build_ass, build_parts, to_output_time
 from .inserts import find_pairs, make_card, make_photo
-from .igcards import make_comment, make_cover, make_save_card
+from .igcards import make_comment, make_cover, make_cover_ba, make_save_card
 from .config import Options
 from .planner import ShortPlan, plan_shorts
 from .render import cover_image, render
@@ -115,8 +115,11 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
     for k, c in enumerate(plan.ig_cards):
         kind = c.get("kind")
         path = workdir / f"{out.stem}_ig{k + 1}_{kind}.png"
-        if kind == "cover":
-            make_cover(Path(c["photo"]), path, c.get("box"))
+        if kind in ("cover", "cover_ba"):
+            if kind == "cover_ba":
+                make_cover_ba(Path(c["photo"]), path, c.get("box"), gap=float(c.get("gap", 0)))
+            else:
+                make_cover(Path(c["photo"]), path, c.get("box"))
             t, dur = 0.0, float(c.get("duration", 1.0))
         elif kind == "save":
             make_save_card(c["title"], c["items"], path, c.get("footer", "저장해 두고 꺼내 보세요"))
@@ -133,7 +136,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         else:
             continue
         images.append((path, t, dur))
-        if kind != "cover":  # 시작은 이미 "톡"이 있음
+        if not kind.startswith("cover"):  # 시작은 이미 "톡"이 있음
             ding_times.append(t)
         used.append({"ig_card": kind, "at": round(t, 2), "duration": round(dur, 2)})
     fx = [(sfx_path(name), t) for name, t in sfx_events(parts, ding_times)] if opts.sfx else []

@@ -7,6 +7,7 @@
 3) 채널 템플릿(상단 문구·자막·효과음·비포앤애프터)으로 합침.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -21,7 +22,7 @@ from shorts_editor.planner import ShortPlan  # noqa: E402
 from shorts_editor.sfx import sfx_path  # noqa: E402
 
 WORK = ROOT / "data/story/relapse"
-HOOK = "좋아졌던 피부\n왜 또 뒤집혀요?"
+HOOK = "홍조 좋아졌다가\n왜 또 뒤집혀요?"
 # 전체 화면(1080x1920) 애니메이션. 상단 문구는 첫 표지(썸네일 커버) 구간에만 보이고 사라짐 (2026-12-04 피드백)
 COVER_LINES = 2                    # 표지가 덮는 문장 수 (0=질문, 1=벽지)
 COVER_MIN = 0.0                    # 표지(상단 문구)는 첫 문장 동안만 — 표지 때문에 첫 문장 뒤 쉼을 늘리지 않음 (이탈 지점이라는 지적)
@@ -170,8 +171,10 @@ def main():
         (cues["word2"] if w["text"] in cues["word"] else cues["word"]).setdefault(w["text"], w["start"])
     (WORK / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding="utf-8")
     panel = WORK / "panel.mp4"
-    run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/relapse.html", f"{total:.2f}", panel, 1080, 1920,
-        WORK / "cues.json")
+    # 상단 문구만 바꿀 땐 REUSE_PANEL=1 로 애니메이션 렌더를 건너뜀 (상단 문구는 ASS에만 있음)
+    if not (os.environ.get("REUSE_PANEL") and panel.exists()):
+        run("node", ROOT / "story_anim/render.js", ROOT / "story_anim/relapse.html", f"{total:.2f}", panel, 1080, 1920,
+            WORK / "cues.json")
     # 3) 자막·상단 문구 (채널 기본 톤앤매너 그대로, '풀영상확인'은 없음)
     opts = Options()
     cap_words = [{"text": w["text"].rstrip(".,"), "start": w["start"], "end": w["end"],
