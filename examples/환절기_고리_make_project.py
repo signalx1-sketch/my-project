@@ -223,7 +223,9 @@ def main(pptx, words_json):
         "fix": FIX, "slide_at": slide_at,
         "slide_skip": sorted(set(range(1, n + 1)) - set(CARDS)), "slide_hide": [],
         # 구독·좋아요·하이프 CTA(공유 부탁 포함)부터 이탈이 많다 → 끝인사 뒤 맨 끝으로 (2026-12-11 사용자)
-        "move": [{"from": s_end, "to": first("해주시면 너무 고맙겠습니다"), "before": 10**6}],
+        # 공유·구독 CTA를 끝으로, 그 뒤에 끝인사('오늘 영상은 여기까지 / 고맙습니다')를 맨 끝으로 (2026-12-11 사용자)
+        "move": [{"from": s_end, "to": first("해주시면 너무 고맙겠습니다"), "before": 10**6},
+                 {"from": first("오늘 영상은 여기까지"), "to": len(sents) - 1, "before": 10**6}],
         "interviews": [{"at": iv["at"] if iv["at"] == "hook" else first(iv["at"]), "clips": iv["clips"]} for iv in INTERVIEWS],
     }
     broll = []
