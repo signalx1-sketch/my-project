@@ -245,15 +245,29 @@ BEAUTY_MAX_VF = (BEAUTY_VF.replace("sigmaS=18:sigmaR=0.10", "sigmaS=24:sigmaR=0.
                  .replace("curves=all='0/0.02 0.5/0.53 1/1'", "curves=all='0/0.03 0.5/0.57 1/1'"))
 
 
+# 피부만 뽀샤시 (2026-12-11 사용자: '화면이 너무 뿌옇다, 나만 뽀샤시하게'): 흐림·밝기·빛 번짐을 모두 피부 마스크 안에서만 한다.
+# 배경·옷·글자는 원본 그대로 (화면 전체 빛 번짐과 어두운 곳 들기를 뺐다)
+BEAUTY_SKIN_VF = ("[0:v]format=yuv444p,split=3[o][s][m];"
+                  "[s]bilateral=sigmaS={ss}:sigmaR={sr}:planes=7,gblur=sigma={gb},eq=brightness={br}:saturation=0.93,"
+                  "format=gbrp,split[sb][sg];[sg]gblur=sigma=14[sgl];"
+                  "[sb][sgl]blend=all_mode=screen:all_opacity={g},colorbalance=rm=0.02:bm=-0.01,format=yuv444p[sm];"
+                  "[m]scale=480:-2,geq=lum='{a}*between(cb(X\\,Y)\\,85\\,125)*between(cr(X\\,Y)\\,135\\,170)*gt(lum(X\\,Y)\\,70)'"
+                  ":cb=128:cr=128,format=gray,scale=1920:1080,gblur=sigma=6[mk];"
+                  "[sm][mk]alphamerge[sa];[o][sa]overlay=format=auto,format=yuv420p[v]")
+BEAUTY_SKIN = dict(ss=18, sr=0.10, gb=1.2, br=0.045, g=0.25)
+BEAUTY_SKIN_MAX = dict(ss=24, sr=0.13, gb=1.8, br=0.09, g=0.40)
+
+
 def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
     """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다). strong: 최대 세기."""
-    out = work / (f"beauty_max.mp4" if strong else f"beauty_{int(BEAUTY_MIX * 100)}_g{int(BEAUTY_GLOW * 100)}.mp4")
+    out = work / ("beauty_skin_max.mp4" if strong else f"beauty_skin_{int(BEAUTY_MIX * 100)}.mp4")
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
         return out
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
     run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex",
-         BEAUTY_MAX_VF.format(a=255, g=0.32) if strong else BEAUTY_VF.format(a=int(255 * BEAUTY_MIX), g=BEAUTY_GLOW),
+         BEAUTY_SKIN_VF.format(a=255, **BEAUTY_SKIN_MAX) if strong
+         else BEAUTY_SKIN_VF.format(a=int(255 * BEAUTY_MIX), **BEAUTY_SKIN),
          "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
     tmp.replace(out)
     return out
