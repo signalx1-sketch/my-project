@@ -1,5 +1,12 @@
 [
  {
+  "at": 4,
+  "offset": 0.0,
+  "asset": "영상_피부과_대기실_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 5,
   "offset": 0.0,
   "asset": "자료-ai클립/영상_진료실책상_가방에서_연고튜브_네개_꺼내놓는_손_minimax.mp4",
@@ -49,6 +56,13 @@
   "keep": true
  },
  {
+  "at": 30,
+  "offset": 0.0,
+  "asset": "영상_연고_튜브_볼에_바르기_클로즈업_홍조.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 27,
   "offset": 0.92,
   "asset": "영상_깨끗한피부_연고_서랍에_넣고_웃는_여성.mp4",
@@ -94,6 +108,13 @@
   "at": 66,
   "offset": 0.0,
   "asset": "자료-ai클립/영상_주방식탁_찌개_소주_마시고_볼달아올라_목긁는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 69,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_거실_손등으로_달아오른볼_식히는_여성.mp4",
   "mode": "full",
   "keep": true
  },
@@ -154,6 +175,13 @@
   "keep": true
  },
  {
+  "at": 109,
+  "offset": 0.6,
+  "asset": "영상_물_마시는_여성_머리수건.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 111,
   "offset": 0.0,
   "asset": "자료-ai클립/영상_밝은식탁_알약_먹고_팔안쪽_긁는_여성_minimax.mp4",
@@ -168,6 +196,13 @@
   "keep": true
  },
  {
+  "at": 127,
+  "offset": 1.26,
+  "asset": "영상_병원_상담실_상담_실장과_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 131,
   "offset": 1.54,
   "asset": "영상_더붉어진얼굴_뾰루지_연고_다시꺼내는_여성.mp4",
@@ -178,6 +213,13 @@
   "at": 139,
   "offset": 0.0,
   "asset": "영상_연고_튜브_쌓인_선반_볼에_연고_바르는_여성_구진.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 143,
+  "offset": 1.18,
+  "asset": "영상_현미경_피부_단면_물방울_장벽.mp4",
   "mode": "full",
   "keep": true
  },
