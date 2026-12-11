@@ -1,5 +1,6 @@
 """편집기가 만든 자막(subs.ass)을 유튜브에 올릴 SRT로 바꾼다.
 사용법: python scripts/ass2srt.py work/subs.ass 결과.srt
+주의: 환자 인터뷰를 끼운 편은 subs.ass가 인터뷰 전 시각이라 맞지 않는다. 렌더가 같이 쓰는 <출력>.srt를 쓴다 (2026-12-11).
 """
 import re
 import sys

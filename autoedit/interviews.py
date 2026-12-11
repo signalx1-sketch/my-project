@@ -257,6 +257,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         else:
             cuts_at.append((t, group))
     cuts_at.sort(key=lambda x: x[0])
+    real_dur: dict = {}
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         segs, prev = [], 0.0
@@ -267,6 +268,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
                 cp = tmp / f"iv{i}_{j}.mp4"
                 _render_clip(c, lib, words_dir, max(-12, min(12, gain)), cp, tmp, bg_lib)
                 segs.append(("clip", cp))
+                real_dur[(i, j)] = _duration(cp)
             prev = t
         segs.append(("main", prev, None))
         # 본편 조각과 인터뷰 클립을 한 번에 이어 붙인다 (본편은 다시 인코딩)
@@ -292,11 +294,59 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
                         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     placed, shift = [], 0.0
-    for t, group in cuts_at:
-        dur = sum(c["end"] - c["start"] for c in group)
-        placed.append((round(t + shift, 2), "+".join(c["id"] for c in group), round(dur, 2)))
-        shift += dur
+    for i, (t, group) in enumerate(cuts_at):
+        durs = [real_dur.get((i, j), c["end"] - c["start"]) for j, c in enumerate(group)]
+        placed.append((round(t + shift, 2), "+".join(c["id"] for c in group), round(sum(durs), 2)))
+        shift += sum(durs)
+    _write_srt(work, cuts_at, real_dur, out.with_suffix(".srt"))
     return placed
+
+
+def _duration(p: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
+def _write_srt(work: Path, cuts_at: list, real_dur: dict, srt: Path) -> None:
+    """유튜브용 SRT를 최종 영상 시각으로 쓴다 (2026-12-11: subs.ass는 인터뷰를 끼우기 전 시각이라
+    ass2srt로 만든 SRT가 인터뷰 길이만큼(8~24초) 앞당겨져 있었다). 인터뷰 말도 클립 text로 넣는다."""
+    import re
+    def sec(t):
+        h, m, x = t.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(x)
+    def fmt(x):
+        ms = round(x * 1000)
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    ivs = []   # (본편 시각, 이 자리에 들어간 클립들 [(길이, 글)])
+    for i, (t, group) in enumerate(cuts_at):
+        ivs.append((t, [(real_dur.get((i, j), c["end"] - c["start"]), c.get("text", "")) for j, c in enumerate(group)]))
+    def out_t(x):   # 본편 시각 → 최종 시각 (그 앞에 들어간 인터뷰 길이만큼 밀림)
+        return x + sum(sum(d for d, _ in g) for t, g in ivs if t <= x + 1e-6)
+    rows = []
+    for line in (work / "subs.ass").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("Dialogue:"):
+            continue
+        parts = line.split(",", 9)
+        if parts[3] != "Cap":
+            continue
+        text = re.sub(r"\{[^}]*\}", "", parts[9]).replace("\\N", "\n").replace("\\h", " ").strip()
+        if text:
+            a, b = sec(parts[1]), sec(parts[2])
+            rows.append((out_t(a), out_t(a) + (b - a), text))
+    shift = 0.0
+    for t, g in ivs:
+        at = t + shift
+        for d, txt in g:
+            if txt:
+                rows.append((at, at + d, txt))
+            at += d
+        shift += sum(d for d, _ in g)
+    rows.sort()
+    with open(srt, "w", encoding="utf-8") as f:
+        for n, (a, b, txt) in enumerate(rows, 1):
+            f.write(f"{n}\n{fmt(a)} --> {fmt(b)}\n{txt}\n\n")
+    print(f"  유튜브 자막(최종 시각): {srt}")
 
 
 def _item_clips(it: dict, cat: dict) -> list[dict]:
