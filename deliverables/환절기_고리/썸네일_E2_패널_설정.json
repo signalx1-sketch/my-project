@@ -1,0 +1,17 @@
+{
+ "before": "deliverables/환절기_고리/썸네일_생성_팔_비포.jpg",
+ "after": "deliverables/환절기_고리/썸네일_생성_팔_애프터.jpg",
+ "crop": [
+  80,
+  180,
+  1446,
+  1716
+ ],
+ "circle": [
+  790,
+  760,
+  300
+ ],
+ "arrow_y": 272,
+ "after_circle_dx": -120
+}

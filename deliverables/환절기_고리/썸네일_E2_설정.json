@@ -1,6 +1,6 @@
 {
  "bg": {
-  "src": "deliverables/환절기_고리/썸네일_E_패널.jpg",
+  "src": "deliverables/환절기_고리/썸네일_E2_패널.jpg",
   "scale": 1.0,
   "anchor": [
    640,
@@ -24,7 +24,7 @@
   "radius": 36
  },
  "x": 40,
- "y": 440,
+ "y": 430,
  "gap": 1.12,
  "stroke": 12,
  "stroke_color": "#111111",
@@ -46,7 +46,7 @@
      "white"
     ]
    ],
-   "size": 112
+   "size": 132
   },
   {
    "parts": [
@@ -59,16 +59,27 @@
      "#FFE600"
     ]
    ],
-   "size": 112
+   "size": 132
   }
  ],
  "doc": {
   "src": "deliverables/입주위염/썸네일_원장님3_크롭.png",
   "mask": "deliverables/입주위염/썸네일_원장님3_누끼.png",
   "beauty": true,
-  "h": 330,
-  "x": 1000,
-  "y": 150,
+  "h": 440,
+  "x": 800,
+  "y": 100,
   "fade_bottom": 0.22
+ },
+ "hand": {
+  "lines": [
+   "피부과에서 포기한",
+   "환자만 보는 원장"
+  ],
+  "x": 930,
+  "y": 14,
+  "size": 54,
+  "color": "#3BE37A",
+  "angle": 4
  }
 }

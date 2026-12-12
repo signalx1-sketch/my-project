@@ -5,7 +5,7 @@
 
 사용법: python scripts/make_ba_panels.py 설정.json 결과.jpg
 설정: {"before", "after", "crop": [x0, y0, x1, y1] (원본 좌표, 두 사진 같은 크기·구도),
-       "circle": [cx, cy, r] (원본 좌표), "arrow_y", "tint": {"before": "#B3121B", "after": "#0E7A3A"}}
+       "circle": [cx, cy, r] (원본 좌표), "after_circle_dx" (화면 px), "arrow_y", "tint": {"before": "#B3121B", "after": "#0E7A3A"}}
 """
 import json
 import sys
@@ -40,7 +40,8 @@ def main():
     d.line((PW, 0, PW, H), fill="white", width=4)
     cx, cy, r = cfg["circle"]
     cx, cy, r = (cx - x0) * s, (cy - y0) * s, r * s
-    for ox in (0, PW):
+    adx = cfg.get("after_circle_dx", 0)  # 원장님 자리를 비우려 애프터 동그라미만 옮긴다 (나은 피부는 어디나 같다)
+    for ox in (0, PW + adx):
         d.ellipse((ox + cx - r, cy - r, ox + cx + r, cy + r), outline="white", width=14)
         d.ellipse((ox + cx - r + 3, cy - r + 3, ox + cx + r - 3, cy + r - 3), outline="#E8262B", width=8)
     # 노란 화살표 (검은 테두리, 그림자)
