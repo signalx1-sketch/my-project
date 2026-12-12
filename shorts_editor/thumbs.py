@@ -52,24 +52,31 @@ def _tag(d: ImageDraw.ImageDraw, x: int, y: int, text: str, fill, color, size: i
     d.text((x + 20, y + (size + 26) / 2), text, font=f, fill=color, anchor="lm")
 
 
+def _band(img: Image.Image, cy: int, half: int = 330) -> None:
+    band = Image.new("L", (1, H))
+    for y in range(H):
+        band.putpixel((0, y), int(255 * 0.9 * max(0.0, min(1.0, (half - abs(y - cy)) / 110))))
+    layer = Image.new("RGBA", (W, H), (11, 16, 36, 255))
+    layer.putalpha(band.resize((W, H)))
+    img.alpha_composite(layer)
+
+
 def make_thumb(out: Path, kicker: str, lines: list[str], bg: Path | None = None, ba: dict | None = None,
-               text_cy: int | None = None, style: str = "plain") -> Path:
+               text_cy: int | None = None, style: str = "plain", shade: str = "top") -> Path:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if ba:   # 롱폼 컷: 실제 치료 전·후를 화면 가득 (글씨 표시 없음 — 2026-12-11 사용자), 위쪽만 어둡게
         img = fill_ba(Path(ba["photo"]), ba.get("box"), ba.get("gap", 0.0), 0, ba.get("focus_y", 0.5))
         # 문구는 전·후 경계(가운데)에 두고 그 띠만 어둡게 → 위(전)·아래(후) 사진이 둘 다 보이게
-        band = Image.new("L", (1, H))
-        for y in range(H):
-            band.putpixel((0, y), int(255 * 0.9 * max(0.0, min(1.0, (330 - abs(y - 960)) / 110))))
-        layer = Image.new("RGBA", (W, H), (11, 16, 36, 255))
-        layer.putalpha(band.resize((W, H)))
-        img.alpha_composite(layer)
         cy = text_cy or 960
+        _band(img, cy)
     else:    # 스토리 편: 애니메이션 표지 그림 가득 + 위쪽 어둡게
         b = Image.open(bg).convert("RGB").resize((W, H))
         img.paste(b, (0, 0))
-        _shade(img, 1050, 0.93)
         cy = text_cy or 430
+        if shade == "band":   # 실사 배경(인스타 커버): 증상이 보이게 문구 띠만 어둡게
+            _band(img, cy)
+        else:
+            _shade(img, 1050, 0.93)
     d = ImageDraw.Draw(img)
     # 문구 모양은 편마다 돌려 씀 (2026-12-11 사용자: "썸네일은 다양하게 시도") — 편별 CTR로 비교
     #  plain: 노란 글씨 + 검은 테두리 / box: 노란 상자 위 검은 글씨 / num: 숫자 든 줄을 아주 크게
@@ -110,14 +117,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--suffix", default="커버", help="인스타 커버는 인스타커버 (spec에 text_cy를 세로 240~1680 안으로)")
     a = ap.parse_args()
     spec_path = Path(a.spec)
     for s in json.loads(spec_path.read_text(encoding="utf-8")):
         if a.only and s["no"] not in a.only:
             continue
-        out = spec_path.parent / f"{s['no']}_{s['name']}_커버.jpg"
+        out = spec_path.parent / f"{s['no']}_{s['name']}_{a.suffix}.jpg"
         make_thumb(out, s["kicker"], s["lines"], bg=s.get("bg") and Path(s["bg"]), ba=s.get("ba"),
-                   text_cy=s.get("text_cy"), style=s.get("style", "plain"))
+                   text_cy=s.get("text_cy"), style=s.get("style", "plain"), shade=s.get("shade", "top"))
         print(out)
 
 
