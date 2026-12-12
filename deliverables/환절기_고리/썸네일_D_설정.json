@@ -1,0 +1,29 @@
+{
+ "bg": {
+  "src": "deliverables/환절기_고리/썸네일_생성_단풍.jpg",
+  "dark": 1.0
+ },
+ "title": {
+  "text": "또 왔다. 가려운 계절..",
+  "size": 150,
+  "y": 125,
+  "stroke": 11,
+  "shadow": 9
+ },
+ "label": {
+  "lines": [
+   "피부과에서 포기한",
+   "환자만 보는 원장"
+  ],
+  "x": 150,
+  "y": 400,
+  "size": 30
+ },
+ "person": {
+  "src": "deliverables/환절기_고리/썸네일_원장님_프레임.png",
+  "mask": "deliverables/환절기_고리/썸네일_원장님_프레임_누끼.png",
+  "h": 520,
+  "cx": 660,
+  "beauty": true
+ }
+}
