@@ -2,16 +2,38 @@
  "before": "deliverables/환절기_고리/썸네일_생성_팔_비포.jpg",
  "after": "deliverables/환절기_고리/썸네일_생성_팔_애프터.jpg",
  "crop": [
-  80,
-  180,
-  1446,
-  1716
+  290,
+  300,
+  1290,
+  1425
  ],
  "circle": [
   790,
   760,
-  300
+  235
  ],
- "arrow_y": 272,
- "after_circle_dx": -120
+ "arrow_y": 294,
+ "after_circle_dx": -110,
+ "fx": {
+  "before": {
+   "red_gain": 2.3,
+   "sharpen": 120
+  },
+  "after": {
+   "bright": 1.06
+  }
+ },
+ "labels": {
+  "items": [
+   [
+    "치료 전",
+    "#C8141E"
+   ],
+   [
+    "치료 후",
+    "#12924A"
+   ]
+  ],
+  "size": 46
+ }
 }
