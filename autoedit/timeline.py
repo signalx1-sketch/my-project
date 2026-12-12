@@ -152,3 +152,46 @@ def build(words: list[dict], sentences: list[Sentence], plan: dict,
         c.out_start = snap(t)
         t += c.dur
     return tl
+
+
+TAIL_MAX = 0.30   # 말끝 여운을 되살리는 최대 길이 (초)
+
+
+def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list, nonspeech: list) -> int:
+    """말끝 여운 살리기 (2026-12-12 사용자: '말끝이 조금 잘린 것들이 있다').
+    인식기 단어 끝 시각이 이르고 무음 기준(-42dB)보다 작은 '-요/-다' 꼬리는 무음으로 잘렸다.
+    클립 끝 뒤 소리가 바닥 잡음+8dB 위로 남아 있다가 TAIL_MAX 안에 잦아들면 그만큼 늘린다.
+    계속 소리가 이어지는 곳(군말·끈 모음)이나 군말·계획 컷·숨소리 구간, 다음에 쓰는 원본 구간에는 들어가지 않는다."""
+    import numpy as np
+    thr = floor_db + 8
+    starts = sorted(c.src_start for c in tl.clips if c.kind in ("body", "hook"))
+    n = 0
+    for i, c in enumerate(tl.clips):
+        if c.kind not in ("body", "hook"):
+            continue
+        nxt = tl.clips[i + 1] if i + 1 < len(tl.clips) else None
+        if nxt is not None and nxt.joined:
+            continue
+        b = c.src_end
+        later = [x for x in starts if x >= b - 0.01]
+        limit = min(later[0] - 0.03 if later else 1e9, b + TAIL_MAX)
+        for a, z in list(hard_holes) + list(nonspeech):
+            if a >= b - 0.01:
+                limit = min(limit, a)
+        k = int(round(b / hop))
+        t = b
+        decayed = False
+        while t < limit and k < len(env):
+            if env[k] <= thr:
+                decayed = True
+                break
+            k += 1
+            t += hop
+        if decayed and t - b >= 0.04:
+            c.src_end = snap(min(limit, t + 0.04))
+            n += 1
+    t = 0.0
+    for c in tl.clips:
+        c.out_start = snap(t)
+        t += c.dur
+    return n

@@ -317,3 +317,15 @@ def keep_ranges(words: list[dict], start: float, end: float,
         else:
             merged.append(list(r))
     return [(round(s, 3), round(e, 3)) for s, e in merged if e - s >= 0.12]
+
+
+def envelope(src, hop: float = 0.02):
+    """원본 소리 크기(dB)를 hop초 간격으로 (말끝 여운 살리기용)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32)
+    h = int(16000 * hop)
+    n = len(x) // h
+    e = 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(axis=1)) + 1e-9)
+    return e, hop

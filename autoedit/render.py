@@ -141,7 +141,8 @@ def _zoom_filter(z: float) -> str:
 
 def render_clip(src: Path, c: Clip, i: int, work: Path, next_joined: bool) -> tuple[Path, Path]:
     # 파일명에 구간과 줌을 넣어서, 계획을 바꿔 다시 돌리면 바뀐 클립만 새로 만든다
-    key = (f"{i:04d}_{c.kind}_{round(c.src_start * 1000)}_{round(c.src_end * 1000)}_{round(c.zoom * 100)}"
+    # 원본 파일 이름도 넣는다 (2026-12-12: 보정 세기를 바꿔도 예전 클립을 다시 써서 얼굴 보정 톤이 앞뒤로 달랐다)
+    key = (f"{src.stem}_{i:04d}_{c.kind}_{round(c.src_start * 1000)}_{round(c.src_end * 1000)}_{round(c.zoom * 100)}"
            f"_{int(c.joined)}{int(next_joined)}_{round(c.speed * 100)}")
     v, a = work / f"v{key}.mp4", work / f"a{key}.wav"
     if v.exists() and a.exists():
@@ -254,7 +255,9 @@ BEAUTY_SKIN_VF = ("[0:v]format=yuv444p,split=2[o][s];"
                   "[1:v]format=gray,scale=iw:ih,lut=y='val*{a}/255'[mk];"
                   "[sm][mk]alphamerge[sa];[o][sa]overlay=format=auto:shortest=1,format=yuv420p[v]")
 BEAUTY_SKIN = dict(ss=18, sr=0.10, gb=1.2, br=0.045, g=0.25)
-BEAUTY_SKIN_MAX = dict(ss=20, sr=0.08, gb=0.6, br=0.07, g=0.14)  # 2026-12-11 사용자: 얼굴이 아직 덜 밝다
+BEAUTY_SKIN_MAX = dict(ss=20, sr=0.08, gb=0.6, br=0.05, g=0.11)  # 2026-12-11 사용자: 얼굴이 아직 덜 밝다
+# 2026-12-12: br 0.07·g 0.14(얼굴 +25)는 '아주 강하다', 그보다 약간 약하게 → 얼굴 밝기 +18
+BEAUTY_MAX_A = 215
 
 
 def face_mask(src: Path, work: Path, samples: int = 40) -> Path:
@@ -300,14 +303,17 @@ def face_mask(src: Path, work: Path, samples: int = 40) -> Path:
 
 def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
     """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다). strong: 최대 세기."""
-    out = work / ("beauty_face_max.mp4" if strong else f"beauty_face_{int(BEAUTY_MIX * 100)}.mp4")
+    # 세기를 바꾸면 파일 이름도 바뀌게 (예전 세기 파일을 그대로 다시 쓰지 않게)
+    tag = (f"max_b{round(BEAUTY_SKIN_MAX['br'] * 100)}g{round(BEAUTY_SKIN_MAX['g'] * 100)}a{BEAUTY_MAX_A}" if strong
+           else str(int(BEAUTY_MIX * 100)))
+    out = work / f"beauty_face_{tag}.mp4"
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
         return out
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
     mask = face_mask(src, work)
     run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-loop", "1", "-i", str(mask), "-filter_complex",
-         BEAUTY_SKIN_VF.format(a=225, **BEAUTY_SKIN_MAX) if strong
+         BEAUTY_SKIN_VF.format(a=BEAUTY_MAX_A, **BEAUTY_SKIN_MAX) if strong
          else BEAUTY_SKIN_VF.format(a=int(255 * BEAUTY_MIX), **BEAUTY_SKIN),
          "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
     tmp.replace(out)

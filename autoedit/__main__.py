@@ -1,6 +1,7 @@
 """사용법: python -m autoedit 원본.mp4 [-o 결과.mp4] [--plan 계획.json] [--bgm 음악.mp3]"""
 import argparse
 import json
+import numpy as np
 import os
 import time
 from pathlib import Path
@@ -116,6 +117,10 @@ def main():
         plan["skip"] = plan.get("skip", []) + [{"from": i, "to": i} for i in retakes]
         print(f"  다시 찍은 문장 {len(retakes)}개는 앞의 것을 뺍니다: {retakes}")
     tl = timeline.build(words, sentences, plan, silences)
+    env, hop = cuts.envelope(src)
+    n_tail = timeline.extend_tails(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES, nonspeech)
+    if n_tail:
+        print(f"  말끝 여운 되살림 {n_tail}곳")
     placements, slide_items, items, assets = [], [], [], []
     if args.slides:
         sl = slides_mod.load(args.slides.resolve(), work, readable=args.slide_font == "readable")
