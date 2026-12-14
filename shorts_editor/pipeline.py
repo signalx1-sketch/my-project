@@ -8,7 +8,7 @@ from typing import Callable
 from . import media
 from .captions import build_ass, build_parts, to_output_time
 from .inserts import find_pairs, make_card, make_photo
-from .igcards import make_comment, make_cover, make_cover_ba, make_save_card
+from .igcards import make_comment, make_cover, make_cover_ba, make_point_card, make_save_card
 from .config import Options
 from .planner import ShortPlan, plan_shorts
 from .render import cover_image, render
@@ -127,6 +127,12 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
             photo_end = max([pt + pd for _, pt, pd in images if pt > 0] + [0.0])
             t = min(max(0.0, total - dur, min(photo_end, total)), total + 2.0 - dur)  # 덧붙이는 건 2초까지
             tail = max(tail, round(t + dur - total, 3))
+        elif kind == "point":
+            make_point_card(c["title"], c["items"], path, numbered=c.get("numbered", True))
+            t = to_output_time(parts, float(c["at"]))
+            if t is None:
+                continue
+            dur = min(float(c.get("duration", 3.5)), total - t)
         elif kind == "comment":
             make_comment(c["text"], path, c.get("sub", "댓글로 알려 주세요"))
             t = to_output_time(parts, float(c["at"]))

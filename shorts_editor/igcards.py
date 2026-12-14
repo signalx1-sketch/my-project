@@ -4,6 +4,7 @@
 - cover: 첫 1초 증상 접사를 화면 가득 (첫 3초 이탈 줄이기)
 - save: 끝 2~3초 저장용 정리 카드 (저장 신호)
 - comment: 중간에 댓글 유도 말풍선 (댓글 신호)
+- point: 중간에 원장님 말을 세로용으로 다시 그린 요점 카드 (번호 목록, 2026-12-14)
 """
 from __future__ import annotations
 
@@ -171,5 +172,32 @@ def make_comment(text: str, out: Path, sub: str = "댓글로 알려 주세요", 
     d.rounded_rectangle([sx, y0 + 104, sx + 44, y0 + 140], radius=10, fill=(230, 160, 0))
     d.polygon([(sx + 10, y0 + 138), (sx + 24, y0 + 138), (sx + 6, y0 + 152)], fill=(230, 160, 0))
     d.text((sx + 60, y0 + 123), sub, font=sf, fill=(230, 160, 0), anchor="lm")
+    im.save(out)
+    return out
+
+
+def make_point_card(title: str, items: list[str], out: Path, numbered: bool = True,
+                    y0: int = MID_TOP + 60, item_h: int = 150) -> Path:
+    """중간 요점 카드: 남색 카드에 노란 제목 + 번호(또는 체크) 항목. 뒤 영상은 살짝만 누름."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    x0, x1 = 70, W - 70
+    y1 = y0 + 190 + item_h * len(items)
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([x0 + 8, y0 + 14, x1 + 8, y1 + 14], radius=44, fill=(0, 0, 0, 170))
+    im = Image.alpha_composite(im, shadow.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=44, fill=NAVY + (245,), outline=YELLOW, width=5)
+    tf = _fit_font(title, 70, x1 - x0 - 100)
+    d.text((W / 2, y0 + 88), title, font=tf, fill=YELLOW, anchor="mm")
+    d.line([(x0 + 50, y0 + 160), (x1 - 50, y0 + 160)], fill=(255, 255, 255, 60), width=3)
+    for i, it in enumerate(items):
+        cy = y0 + 190 + item_h * (i + .5)
+        if numbered:
+            d.ellipse([x0 + 50, cy - 38, x0 + 126, cy + 38], fill=YELLOW)
+            d.text((x0 + 88, cy + 2), str(i + 1), font=_font(52), fill=NAVY, anchor="mm")
+        else:
+            _check(d, x0 + 54, int(cy - 34), 68)
+        f = _fit_font(it, 60, x1 - x0 - 210)
+        d.text((x0 + 156, cy), it, font=f, fill=(255, 255, 255), anchor="lm")
     im.save(out)
     return out
