@@ -10,6 +10,14 @@ def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str, mo
     """입력 [{tag}in] → 출력 [{tag}] 세로 화면 필터."""
     if layout == "ig" and src_w > src_h:
         # 인스타 세로판. 원본 아래쪽에 박힌 자막(높이 약 85% 아래)과 위쪽 목차 탭이 크게 확대되지 않게 잘라 냄
+        if mode.startswith("mid"):  # 실사를 덜 확대: 높이 h, 위아래 남는 곳은 흐린 원본
+            h = int(mode[3:]) // 2 * 2
+            return (f"[{tag}in]crop=iw:ih*0.8:0:ih*0.06,split[{tag}b][{tag}f];"
+                    f"[{tag}b]scale={OUT_W // 4}:{OUT_H // 4}:force_original_aspect_ratio=increase,"
+                    f"crop={OUT_W // 4}:{OUT_H // 4},boxblur=8:2,eq=brightness=-0.15:saturation=1.1,"
+                    f"scale={OUT_W}:{OUT_H},setsar=1[{tag}bg];"
+                    f"[{tag}f]scale=-2:{h},crop={OUT_W}:{h},setsar=1[{tag}fg];"
+                    f"[{tag}bg][{tag}fg]overlay=0:(H-h)*0.4[{tag}]")  # 얼굴이 자막(y≈1449) 위에 오게 약간 위로
         if mode == "fill":  # 실사: 세로로 꽉 채움
             return (f"[{tag}in]crop=iw:ih*0.74:0:ih*0.11,"
                     f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,"

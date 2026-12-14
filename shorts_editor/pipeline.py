@@ -88,6 +88,8 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
                 p.mode = "fit"
             elif any(p.start <= t < p.end for t in plan.ig_fill):
                 p.mode = "fill"
+            if p.mode == "fill" and opts.ig_talk_h:
+                p.mode = f"mid{opts.ig_talk_h}"
     total = sum(p.dur for p in parts)
     out = workdir / f"short_{index + 1:02d}.mp4"
     images, used = [], []

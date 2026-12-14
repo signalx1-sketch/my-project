@@ -177,7 +177,7 @@ def make_comment(text: str, out: Path, sub: str = "댓글로 알려 주세요", 
 
 
 def make_point_card(title: str, items: list[str], out: Path, numbered: bool = True,
-                    y0: int = MID_TOP + 60, item_h: int = 150) -> Path:
+                    y0: int = 490, item_h: int = 125) -> Path:
     """중간 요점 카드: 남색 카드에 노란 제목 + 번호(또는 체크) 항목. 뒤 영상은 살짝만 누름."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     x0, x1 = 70, W - 70
