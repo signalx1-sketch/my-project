@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI와 한의사 레퍼런스 라이브러리</title>
+<meta name="claude:search" content="유튜브 기획용 레퍼런스 라이브러리. AI 시대 의사·한의사의 미래를 다루는 의견형 영상을 만들기 위해 모은 31편의 영상 카드(썸네일, 제목, 조회수, 구독자, 채널 평소 대비 배수), 썸네일·제목·도입부 공식 코드, 시안 3종, 질문 은행, 논문 근거를 한 페이지에 정리했다. 필터와 정렬이 있는 카드 갤러리 형태의 리서치 노트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 배치: 좌측 정렬 편집형 리서치 노트. 상단 요약 → 카드 갤러리 → 코드표 → 시안 → 질문 → 근거 → 출처. 한의 진료실의 먹색과 약재 녹색. */
+:root{
+  --bg:#f3f5f3; --surface:#ffffff; --ink:#15211d; --muted:#5a6a64; --line:#d9e0dc;
+  --accent:#0d6b53; --accent-soft:#dcefe8; --warn:#a4452a; --warn-soft:#f6e3dc; --gold:#8a6a00; --gold-soft:#f5ecc9;
+  --font-body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif; --font-display:"Noto Serif KR","Noto Sans KR",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101614; --surface:#18211e; --ink:#e7eeea; --muted:#9cb0a8; --line:#2a3833;
+    --accent:#4fc6a1; --accent-soft:#18332b; --warn:#f0997f; --warn-soft:#3a211a; --gold:#e3c15a; --gold-soft:#352c0e; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101614; --surface:#18211e; --ink:#e7eeea; --muted:#9cb0a8; --line:#2a3833;
+  --accent:#4fc6a1; --accent-soft:#18332b; --warn:#f0997f; --warn-soft:#3a211a; --gold:#e3c15a; --gold-soft:#352c0e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;font-size:15px}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:40px 0 20px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em}
+h1{font-family:var(--font-display);font-size:clamp(26px,4vw,38px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.stats li b{font-size:20px;color:var(--ink)}
+.stats li span{color:var(--muted);font-size:13px;margin-left:4px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+nav.toc a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:13px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+section{padding-top:44px;scroll-margin-top:50px}
+h2{font-family:var(--font-display);font-size:24px;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+ol.find{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:f}
+ol.find li{counter-increment:f;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 52px;position:relative;max-width:900px}
+ol.find li::before{content:counter(f);position:absolute;left:16px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:grid;place-items:center}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#08140f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#08140f}}
+.btn:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.catnote{font-size:13px;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card:target,.card.hl{outline:2px solid var(--accent)}
+.thumb{display:block;aspect-ratio:16/9;background:var(--line);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cat{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ttl{font-weight:700;line-height:1.4;margin:0;font-size:15px;overflow-wrap:anywhere}
+.ch{font-size:13px;color:var(--muted)}
+.met{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-variant-numeric:tabular-nums}
+.met div{background:var(--bg);border-radius:8px;padding:6px 8px}
+.met b{display:block;font-size:16px;line-height:1.2}
+.met span{font-size:11px;color:var(--muted)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.row{font-size:13px;display:grid;grid-template-columns:70px 1fr;gap:2px 8px}
+.row dt{color:var(--muted)}
+.row dd{margin:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:inherit;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#08140f}
+.flag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--warn-soft);color:var(--warn)}
+.take{font-size:13.5px;border-left:3px solid var(--accent);padding-left:10px;margin:0}
+details.intro{font-size:13px}
+details.intro summary{cursor:pointer;color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:22px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-weight:700;font-size:12.5px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
+.ex a{margin-right:6px;white-space:nowrap}
+.drafts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.draft{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.draft h3{margin:0;font-family:var(--font-display);font-size:18px;text-wrap:balance}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold-soft);color:var(--gold)}
+.draft ol{margin:0;padding-left:20px}
+.draft li{margin:3px 0}
+.k{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.titlebox{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-weight:700}
+.qgrp{margin:0 0 26px}
+.qgrp h3{font-size:16px;margin:0 0 8px}
+.q{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;max-width:900px}
+.q.adopted{border-color:var(--accent);background:var(--accent-soft)}
+.q b{color:var(--accent)}
+.q small{grid-column:2;color:var(--muted)}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;max-width:960px}
+.ev h3{margin:0 0 4px;font-size:15px}
+.ev .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.say div{border-radius:8px;padding:8px 10px;font-size:13.5px}
+.say .ok{background:var(--accent-soft)}
+.say .no{background:var(--warn-soft)}
+@media (max-width:640px){.say{grid-template-columns:1fr}.met{grid-template-columns:1fr 1fr 1fr}}
+ul.plain{margin:0 0 14px;padding-left:20px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:15px}
+footer{margin-top:50px;color:var(--muted);font-size:13px}
+.copy{align-self:flex-start}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">유튜브 기획용 레퍼런스 · <span id="date"></span> 기준</div>
+  <h1>AI와 한의사 레퍼런스 라이브러리</h1>
+  <p class="lede">AI 시대 의사와 한의사의 미래를 의견형 영상으로 만들기 위한 자료집입니다. 같은 주제는 분석용으로만 보고, 다른 주제의 초고성과 영상에서 구조를 가져와 변형합니다. 시안 문구는 원장님이 확정하기 전까지 모두 후보입니다.</p>
+  <ul class="stats" id="stats"></ul>
+</header>
+<nav class="toc" aria-label="목차">
+  <a href="#finds">핵심 발견</a><a href="#cards">영상 카드</a><a href="#codes">공식 코드</a><a href="#drafts">시안 3종</a><a href="#questions">질문 은행</a><a href="#evidence">근거</a><a href="#sources">데이터 출처</a><a href="#log">업데이트 기록</a>
+</nav>
+
+<section id="finds"><h2>핵심 발견</h2><p class="sub">31편의 수치와 대본, 썸네일, 댓글, 논문에서 나온 결론입니다.</p><ol class="find" id="findList"></ol></section>
+
+<section id="cards">
+  <h2>영상 카드</h2>
+  <p class="sub">카드의 '평소 대비'는 그 채널 최근 영상 15개의 조회수 중앙값 대비 배수입니다. 코드 칩을 누르면 같은 코드를 쓴 영상만 보입니다.</p>
+  <div class="controls">
+    <div class="seg" id="catBtns" role="group" aria-label="분류"></div>
+    <label>정렬 <select id="sortSel"><option value="ratio">평소 대비 배수</option><option value="views">조회수</option><option value="persub">구독 대비 조회수</option><option value="date">최신순</option></select></label>
+    <button class="btn" id="clearCode" hidden>코드 필터 해제</button>
+  </div>
+  <p class="catnote" id="catNote"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="codes">
+  <h2>공식 코드</h2>
+  <p class="sub">이 라이브러리 전용 번호입니다. 영상 카드의 칩과 연결됩니다.</p>
+  <h3>TH 썸네일 구조</h3><div class="tbl" id="tblTH"></div>
+  <h3>TT 제목 구조</h3><div class="tbl" id="tblTT"></div>
+  <h3>IN 도입부 구조</h3><div class="tbl" id="tblIN"></div>
+</section>
+
+<section id="drafts">
+  <h2>이번 기획 시안 3종</h2>
+  <p class="sub">썸네일과 제목은 같은 말을 반복하지 않고, 도입 첫 문장이 썸네일 문구를 받도록 짰습니다. 대괄호는 원장님의 실제 경험이나 촬영 결과로 채웁니다. 수치와 사례는 지어내지 않았습니다.</p>
+  <div class="drafts" id="draftList"></div>
+</section>
+
+<section id="questions">
+  <h2>질문 은행</h2>
+  <p class="sub">흥미와 시청 지속을 위한 질문입니다. 채택한 두 개를 먼저 두고, 후보와 시청자 댓글에서 뽑은 질문을 이어 붙였습니다.</p>
+  <div id="qList"></div>
+</section>
+
+<section id="evidence">
+  <h2>근거(PubMed)</h2>
+  <p class="sub">According to PubMed, 아래 논문을 확인했습니다. 대본에 쓸 수 있는 문장과 쓰면 안 되는 문장을 나눠 두었습니다. 논문 링크는 DOI입니다.</p>
+  <div id="evList"></div>
+  <div class="box" style="max-width:960px"><h3>확인 전에는 쓰지 않을 수치</h3><ul class="plain" id="unv"></ul></div>
+</section>
+
+<section id="sources">
+  <h2>데이터 출처와 읽는 법</h2>
+  <div class="two" id="srcBox"></div>
+  <h3 style="margin-top:22px">키워드 검색량 (vidIQ, 한국)</h3>
+  <div class="tbl" id="kwTbl"></div>
+</section>
+
+<section id="log"><h2>업데이트 기록</h2><ol id="logList" style="max-width:900px;padding-left:20px"></ol></section>
+<footer>영상 링크는 유튜브로 연결됩니다. 썸네일과 제목의 저작권은 각 채널에 있으며 분석 목적으로만 인용했습니다.</footer>
+</div>
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kr = n => n == null ? "비공개" : n >= 100000000 ? (n/100000000).toFixed(1)+"억" : n >= 10000 ? (n/10000).toFixed(n>=1000000?0:1).replace(/\.0$/,"")+"만" : n.toLocaleString("ko-KR");
+const mmss = s => Math.floor(s/60)+"분"+(s%60? " "+String(s%60).padStart(2,"0")+"초":"");
+const state = { cat:"all", code:null, sort:"ratio" };
+const byId = Object.fromEntries(D.cards.map(c => [c.id, c]));
+const CODE_TITLE = {};
+[...D.th, ...D.tt, ...D.inn].forEach(r => CODE_TITLE[r[0]] = r[1]);
+
+$("#date").textContent = D.date;
+const nA = D.cards.filter(c=>c.cat==="A").length, nB = D.cards.filter(c=>c.cat==="B").length, nC = D.cards.filter(c=>c.cat==="C").length;
+$("#stats").innerHTML = [[D.cards.length,"영상 카드"],[D.th.length+D.tt.length+D.inn.length,"공식 코드"],[3,"시안"],[D.questions.adopted.length+D.questions.candidates.length+D.questions.fromComments.length+D.questions.held.length,"질문"],[D.evidence.length,"논문"]].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join("");
+$("#findList").innerHTML = D.findings.map(f=>`<li>${esc(f)}</li>`).join("");
+
+function sortKey(c){ return state.sort==="views"? c.views : state.sort==="persub"? (c.per_sub||0) : state.sort==="date"? Date.parse(c.published) : (c.ratio||0); }
+function cardHtml(c){
+  const ratio = c.ratio, w = ratio ? Math.max(3, Math.min(100, Math.log10(Math.max(ratio,1))/3*100)) : 0;
+  const chips = [...c.th, ...c.tt, ...c.inn].map(k=>`<button class="chip" data-code="${k}" aria-pressed="${state.code===k}" title="${esc(CODE_TITLE[k]||"")}">${k}</button>`).join("");
+  return `<article class="card" id="v-${esc(c.id)}">
+  <a class="thumb" href="https://www.youtube.com/watch?v=${esc(c.id)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} 유튜브에서 열기">
+    <img src="img/${esc(c.id)}.jpg" alt="${esc(c.title)} 썸네일" loading="lazy"><span class="cat">${c.cat}</span><span class="dur">${mmss(c.sec)}</span></a>
+  <div class="body">
+    <h3 class="ttl">${esc(c.title)}</h3>
+    <div class="ch">${esc(c.channel)} · 구독자 ${kr(c.subs)} · ${esc(c.published)}</div>
+    <div class="met">
+      <div><b>${kr(c.views)}</b><span>조회수</span></div>
+      <div><b>${ratio? ratio+"배":"-"}</b><span>평소 대비</span><div class="bar" aria-hidden="true"><i style="width:${w}%"></i></div></div>
+      <div><b>${c.per_sub? c.per_sub+"배":"-"}</b><span>구독 대비</span></div>
+    </div>
+    ${c.flag? `<div><span class="flag">${esc(c.flag)}</span></div>`:""}
+    <dl class="row" style="margin:0"><dt>썸네일</dt><dd>${esc(c.thumb)}</dd><dt>소재</dt><dd>${esc(c.topic)}</dd></dl>
+    <div class="chips">${chips}</div>
+    ${c.intro? `<details class="intro"><summary>도입부 구조</summary><p style="margin:6px 0 0">${esc(c.intro)}</p></details>`:""}
+    <p class="take">${esc(c.take)}</p>
+  </div></article>`;
+}
+function renderCards(){
+  let list = D.cards.filter(c => (state.cat==="all"||c.cat===state.cat) && (!state.code || [...c.th,...c.tt,...c.inn].includes(state.code)));
+  list.sort((a,b)=> sortKey(b)-sortKey(a));
+  $("#grid").innerHTML = list.length ? list.map(cardHtml).join("") : "<p>조건에 맞는 영상이 없습니다.</p>";
+  $("#clearCode").hidden = !state.code;
+  const cat = D.cats.find(x=>x.k===state.cat);
+  $("#catNote").textContent = cat ? `${cat.k}. ${cat.name}: ${cat.note}` : `전체 ${D.cards.length}편. 분류별로 보려면 위 버튼을 누르세요.`;
+}
+function renderCatBtns(){
+  const items = [["all","전체 "+D.cards.length], ...D.cats.map(c=>[c.k, c.k+". "+c.name+" "+D.cards.filter(x=>x.cat===c.k).length])];
+  $("#catBtns").innerHTML = items.map(([k,l])=>`<button class="btn" data-cat="${k}" aria-pressed="${state.cat===k}">${esc(l)}</button>`).join("");
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if (b.dataset.cat){ state.cat=b.dataset.cat; renderCatBtns(); renderCards(); }
+  else if (b.dataset.code){ state.code = state.code===b.dataset.code ? null : b.dataset.code; renderCards(); }
+  else if (b.id==="clearCode"){ state.code=null; renderCards(); }
+  else if (b.dataset.copy){ const t = document.getElementById(b.dataset.copy).innerText; try{ navigator.clipboard.writeText(t).then(()=>{b.textContent="복사됨"}).catch(()=>{b.textContent="복사 실패"}); }catch(_){ b.textContent="복사 실패"; } }
+});
+$("#sortSel").addEventListener("change", e=>{ state.sort=e.target.value; renderCards(); });
+
+function goCard(id){
+  state.cat="all"; state.code=null; renderCatBtns(); renderCards();
+  const el = document.getElementById("v-"+id); if(!el) return;
+  el.classList.add("hl"); el.scrollIntoView({block:"center"}); setTimeout(()=>el.classList.remove("hl"), 2500);
+}
+function codeTable(rows, host){
+  $(host).innerHTML = `<table><thead><tr><th>코드</th><th>구조</th><th>설명</th><th>예시 영상</th><th>쓰는 법·주의</th></tr></thead><tbody>${rows.map(r=>{
+    const ex = r[3].split(" ").map(id=> byId[id] ? `<a href="#v-${id}" data-go="${id}">${esc(byId[id].channel.slice(0,8))}</a>` : "").join("");
+    return `<tr><td class="code">${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="ex">${ex}</td><td>${esc(r[4])}</td></tr>`;}).join("")}</tbody></table>`;
+}
+codeTable(D.th,"#tblTH"); codeTable(D.tt,"#tblTT"); codeTable(D.inn,"#tblIN");
+document.addEventListener("click", e=>{ const a=e.target.closest("a[data-go]"); if(a){ e.preventDefault(); goCard(a.dataset.go); }});
+
+$("#draftList").innerHTML = D.drafts.map(d=>`<article class="draft"><div><span class="tag">후보</span></div><h3>${esc(d.name)}</h3>
+  <div><div class="k">바탕 구조</div>${esc(d.base)}</div><div><div class="k">전제</div>${esc(d.cond)}</div>
+  <div id="dr-${d.id}">
+    <div><div class="k">썸네일</div><ul class="plain" style="margin:0">${d.thumb.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div><div class="k">제목</div><div class="titlebox">${esc(d.title)}</div></div>
+    <div style="margin-top:8px"><div class="k">도입부 첫 6문장</div><ol>${d.intro.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+  </div>
+  <div><div class="k">사용한 코드</div>${esc(d.codes)}</div><div><div class="k">메모</div>${esc(d.note)}</div>
+  <button class="btn copy" data-copy="dr-${d.id}">시안 복사</button></article>`).join("");
+
+const Q = D.questions;
+const qRow = (r,cls="") => `<div class="q ${cls}"><b>${r[0]}</b><span>${esc(r[1])}</span>${r[2]?`<small>${esc(r[2])}</small>`:""}</div>`;
+$("#qList").innerHTML = `<div class="qgrp"><h3>채택 (${Q.adopted.length})</h3>${Q.adopted.map(r=>qRow(r,"adopted")).join("")}</div>
+ <div class="qgrp"><h3>후보 (${Q.candidates.length})</h3>${Q.candidates.map(r=>qRow(r)).join("")}</div>
+ <div class="qgrp"><h3>시청자 댓글에서 뽑은 질문 (${Q.fromComments.length})</h3>${Q.fromComments.map(r=>qRow(r)).join("")}</div>
+ <div class="qgrp"><h3>보류 (${Q.held.length})</h3>${Q.held.map(r=>qRow([r[0],r[1],""])).join("")}</div>`;
+
+$("#evList").innerHTML = D.evidence.map(e=>`<article class="ev"><h3>${esc(e.cite)}</h3>
+  <div class="meta">${esc(e.kind)} · PMID ${e.pmid} · <a href="https://doi.org/${esc(e.doi)}" target="_blank" rel="noopener">DOI ${esc(e.doi)}</a></div>
+  <div>${esc(e.facts)}</div>
+  <div class="say"><div class="ok"><div class="k">말해도 되는 문장</div>${esc(e.ok)}</div><div class="no"><div class="k">쓰면 안 되는 문장</div>${esc(e.no)}</div></div></article>`).join("");
+$("#unv").innerHTML = D.unverified.map(t=>`<li>${esc(t)}</li>`).join("");
+
+const S = D.sources;
+$("#srcBox").innerHTML = `<div class="box"><h3>YouTube Data API로 얻은 것</h3><ul class="plain">${S.api.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="box"><h3>vidIQ로만 가능했던 것</h3><ul class="plain">${S.vidiq.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="box"><h3>수치를 읽을 때</h3><ul class="plain">${S.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+$("#kwTbl").innerHTML = `<table style="min-width:480px"><thead><tr><th>키워드</th><th>월 검색 추정</th><th>경쟁</th><th>수요 증가</th></tr></thead><tbody>${S.keywords.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+$("#logList").innerHTML = D.log.map(l=>`<li><b>${esc(l[0])}</b> ${esc(l[1])}</li>`).join("");
+
+renderCatBtns(); renderCards();
+</script>
+</body>
+</html>
