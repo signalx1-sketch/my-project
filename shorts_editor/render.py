@@ -12,8 +12,9 @@ def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str, mo
         # 인스타 세로판. 원본 아래쪽에 박힌 자막(높이 약 85% 아래)과 위쪽 목차 탭이 크게 확대되지 않게 잘라 냄
         if mode.startswith("mid"):  # 실사를 덜 확대: 높이 h, 위아래 남는 곳은 흐린 원본
             h = int(mode[3:]) // 2 * 2
+            # 배경은 사람이 없는 왼쪽 1/4(책장)만 흐리게 — 전체를 흐리면 아래에 흐린 얼굴이 한 번 더 보임
             return (f"[{tag}in]crop=iw:ih*0.8:0:ih*0.06,split[{tag}b][{tag}f];"
-                    f"[{tag}b]scale={OUT_W // 4}:{OUT_H // 4}:force_original_aspect_ratio=increase,"
+                    f"[{tag}b]crop=iw/4:ih:0:0,scale={OUT_W // 4}:{OUT_H // 4}:force_original_aspect_ratio=increase,"
                     f"crop={OUT_W // 4}:{OUT_H // 4},boxblur=8:2,eq=brightness=-0.15:saturation=1.1,"
                     f"scale={OUT_W}:{OUT_H},setsar=1[{tag}bg];"
                     f"[{tag}f]scale=-2:{h},crop={OUT_W}:{h},setsar=1[{tag}fg];"
