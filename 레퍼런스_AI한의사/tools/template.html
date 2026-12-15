@@ -106,6 +106,10 @@ td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
 .thumbmock .pills{position:absolute;left:4%;top:6%;display:grid;gap:1.4cqw;justify-items:start;max-width:62%}
 .thumbmock .pills span{background:#fff;color:#111c20;font-weight:700;font-size:4.2cqw;padding:1.2cqw 3cqw;border-radius:999px;display:flex;align-items:center;gap:1.6cqw}
 .thumbmock .pills i{font-style:normal;font-size:2.4cqw;background:#0d6b53;color:#fff;border-radius:50%;width:5cqw;height:5cqw;display:grid;place-items:center;flex:none}
+.thumbmock.split .big{font-size:8cqw;max-width:60%;bottom:7%}
+.thumbmock .sp{position:absolute;top:9%;font-weight:900;font-size:8.2cqw;line-height:1.1}
+.thumbmock .sp.l{left:5%;color:#fff}
+.thumbmock .sp.r{right:5%;color:#ffd23f}
 .thumbmock.many .pills{gap:1cqw;top:4.5%}
 .thumbmock.many .pills span{font-size:3.3cqw;padding:.8cqw 2.4cqw}
 .thumbmock.many .pills i{width:4cqw;height:4cqw;font-size:2cqw}
@@ -183,13 +187,12 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
 </nav>
 
 <section id="pick">
-  <h2>채택 시안: AI가 묻는 구조</h2>
+  <h2>채택 시안</h2>
   <p class="sub" id="pickStatus"></p>
   <div class="props" id="pkProps"></div>
   <p class="sub" id="pkAlt"></p>
-  <h3 style="margin-top:22px">AI 질문 순서표</h3><p class="sub">AI가 순서대로 묻고, 원장이 대답합니다. 질문 내용은 질문 은행에서 가져왔습니다.</p><div id="pkFlow"></div>
-  <div class="two" style="margin-top:18px"><div class="box"><h3>AI 인터뷰어 프롬프트 초안</h3><p id="pkPrompt" style="margin:0 0 10px;font-size:13.5px"></p><button class="btn copy" data-copy="pkPrompt">프롬프트 복사</button></div>
-  <div class="box"><h3>촬영 규칙</h3><ul class="plain" id="pkRules"></ul></div></div>
+  <h3 style="margin-top:22px">질문 순서표</h3><p class="sub">원장이 질문을 자막으로 띄워 직접 읽고 바로 답합니다. 질문 내용은 질문 은행에서 가져왔습니다.</p><div id="pkFlow"></div>
+  <div class="box" style="margin-top:18px;max-width:960px"><h3>촬영 규칙</h3><ul class="plain" id="pkRules"></ul></div>
 </section>
 
 <section id="script">
@@ -338,9 +341,9 @@ $("#pickStatus").textContent = SEL.status;
 const hl = t => esc(t).replace(/\[([^\]]+)\]/g, "<mark>[$1]</mark>");
 $("#pkProps").innerHTML = SEL.proposals.map((p,i)=>`<article class="prop${p.pick?" rec":""}">
   <div class="hd"><span class="pid">${p.id}</span>${p.pick?`<span class="pill rec">${esc(p.pick)}</span>`:""}${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
-  <div class="thumbmock${p.pills.length>1?" many":""}" role="img" aria-label="썸네일 시안: ${esc(p.pills.join(" "))} ${esc(p.big.map(b=>b[0]).join(" "))}">
-    <div class="pills">${p.pills.map(t=>`<span><i>AI</i>${esc(t)}</span>`).join("")}</div>
-    <div class="corner">${esc(p.corner)}</div><div class="ph">원장 사진</div>
+  <div class="thumbmock${p.split?" split":""}" role="img" aria-label="썸네일 시안: ${esc(p.pills.join(" "))} ${esc((p.split||[]).join(" "))} ${esc(p.big.map(b=>b[0]).join(" "))}">
+    <div class="pills">${p.pills.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    ${p.corner?`<div class="corner">${esc(p.corner)}</div>`:""}${p.split?`<div class="sp l">${esc(p.split[0])}</div><div class="sp r">${esc(p.split[1])}</div>`:""}<div class="ph">원장 사진</div>
     <div class="big">${p.big.map(b=>b[1]?`<span class="y">${esc(b[0])}</span>`:esc(b[0])).join("<br>")}</div></div>
   <div><div class="lab">제목</div><p class="ttl2">${esc(p.title)}</p></div>
   <div id="pi-${i}"><div class="lab">도입부 첫 6문장</div><ol class="flowol">${p.intro.map(t=>`<li>${hl(t)}</li>`).join("")}</ol></div>
@@ -349,13 +352,12 @@ $("#pkProps").innerHTML = SEL.proposals.map((p,i)=>`<article class="prop${p.pick
 $("#pkAlt").innerHTML = SEL.alt_titles.map(t=>`<b>제목 대안 ${t[0]}.</b> ${esc(t[1])} <span>(${esc(t[2])})</span>`).join("<br>");
 const qText = {}; [...D.questions.adopted, ...D.questions.candidates, ...D.questions.fromComments, ...D.questions.held].forEach(r=>qText[r[0]]=r[1]);
 $("#pkFlow").innerHTML = SEL.flow.map(f=>`<div class="flow"><span class="n">${f[0]}</span><b style="color:var(--accent)">${f[1]}</b><span>${esc(qText[f[1]]||"")}<br><small style="color:var(--muted)">${esc(f[2])}</small></span></div>`).join("");
-$("#pkPrompt").textContent = SEL.prompt;
 $("#pkRules").innerHTML = SEL.rules.map(t=>`<li>${esc(t)}</li>`).join("");
 
 const SC = D.script;
 $("#scTitle").textContent = SC.title; $("#scStatus").textContent = SC.status;
 $("#scBody").innerHTML = SC.sections.map(x=>`<div class="scs"><h3>${esc(x.h)}</h3>
-  <p class="ai"><b>AI</b>${hl(x.ai)}</p>${x.host.map(h=>`<p class="host"><b>원장</b>${hl(h)}</p>`).join("")}
+  ${x.q?`<p class="ai"><b>질문</b>${hl(x.q)}</p>`:""}${x.host.map(h=>`<p class="host"><b>원장</b>${hl(h)}</p>`).join("")}
   ${x.ev.map(k=>`<p class="evl">근거: According to PubMed, ${esc(D.ev[k][0])} · <a href="https://doi.org/${esc(D.ev[k][1])}" target="_blank" rel="noopener">DOI ${esc(D.ev[k][1])}</a></p>`).join("")}
   <p class="nt">메모: ${esc(x.note)}</p></div>`).join("");
 $("#scSlots").innerHTML = SC.slots.map(x=>`<li>${esc(x)}</li>`).join(""); $("#scChecks").innerHTML = SC.checks.map(x=>`<li>${esc(x)}</li>`).join("");
