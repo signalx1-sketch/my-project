@@ -112,8 +112,8 @@ def main():
             w["drop"] = True
     cuts.HARD_HOLES = sorted(drawls)
     silences = sorted(set(silences) | set(nonspeech) | set(drawls))
-    retakes = cuts.find_retakes(sentences, words)
-    if retakes:
+    retakes = [i for i in cuts.find_retakes(sentences, words) if i not in set(plan.get("keep_sentences", []))]
+    if retakes:  # 계획 "keep_sentences": 비슷한 문장이 뒤에 나와도 다시 찍은 게 아닌 문장 (2026-12-15)
         plan["skip"] = plan.get("skip", []) + [{"from": i, "to": i} for i in retakes]
         print(f"  다시 찍은 문장 {len(retakes)}개는 앞의 것을 뺍니다: {retakes}")
     tl = timeline.build(words, sentences, plan, silences)

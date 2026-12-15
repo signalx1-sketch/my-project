@@ -3942,5 +3942,287 @@
   "dur": 8.0,
   "exclude": false,
   "drive_id": "1ICt-SwzinK6L8gPeypiEBBPatnYf9V2r"
+ },
+ {
+  "file": "스톡_pexels/영상_자율주행차_밤_도로_실내.mp4",
+  "source": "pexels",
+  "desc": "자율주행차 실내에서 본 밤 도로 (로보택시, 무인택시, FSD)",
+  "tags": [
+   "자율주행",
+   "택시"
+  ],
+  "mood": "정보",
+  "dur": 51.57,
+  "exclude": false,
+  "author": "Sapol Churanon",
+  "url": "https://www.pexels.com/video/night-drive-from-inside-autonomous-car-34224132/"
+ },
+ {
+  "file": "스톡_pexels/영상_테슬라_자율주행_운전석.mp4",
+  "source": "pexels",
+  "desc": "손 안 대고 달리는 테슬라 자율주행 운전석 화면",
+  "tags": [
+   "자율주행",
+   "택시"
+  ],
+  "mood": "정보",
+  "dur": 40.44,
+  "exclude": false,
+  "author": "mygiguser",
+  "url": "https://www.pexels.com/video/tesla-self-driving-car-interior-view-32024439/"
+ },
+ {
+  "file": "스톡_pexels/영상_의사_MRI_영상_보기.mp4",
+  "source": "pexels",
+  "desc": "의사가 뇌 MRI 영상을 들여다봄 (영상의학과, 판독)",
+  "tags": [
+   "영상의학",
+   "AI"
+  ],
+  "mood": "정보",
+  "dur": 16.72,
+  "exclude": false,
+  "author": "Anna Shvets",
+  "url": "https://www.pexels.com/video/doctor-looking-at-an-mri-4316872/"
+ },
+ {
+  "file": "스톡_pexels/영상_엑스레이_판독_설명.mp4",
+  "source": "pexels",
+  "desc": "엑스레이 사진을 보며 설명하는 의사 (영상의학과)",
+  "tags": [
+   "영상의학"
+  ],
+  "mood": "정보",
+  "dur": 58.2,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/presenting-x-ray-images-5724103/"
+ },
+ {
+  "file": "스톡_pexels/영상_수술실_외과의사_수술.mp4",
+  "source": "pexels",
+  "desc": "수술실에서 두 외과의가 수술 (외과, 정형외과, 성형외과)",
+  "tags": [
+   "수술"
+  ],
+  "mood": "정보",
+  "dur": 18.6,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/two-surgeons-performing-surgery-on-a-patient-7584599/"
+ },
+ {
+  "file": "스톡_pexels/영상_계산기_두드리는_회계사.mp4",
+  "source": "pexels",
+  "desc": "계산기와 서류로 회계 작업 (회계사, 세무사, 엑셀)",
+  "tags": [
+   "회계"
+  ],
+  "mood": "정보",
+  "dur": 11.58,
+  "exclude": false,
+  "author": "Kindel Media",
+  "url": "https://www.pexels.com/video/a-person-using-a-calculator-7687708/"
+ },
+ {
+  "file": "스톡_pexels/영상_사무실_서류_함께_검토.mp4",
+  "source": "pexels",
+  "desc": "사무실에서 서류를 함께 검토하는 직원들 (회계, 사무직)",
+  "tags": [
+   "회계",
+   "사무"
+  ],
+  "mood": "정보",
+  "dur": 11.6,
+  "exclude": false,
+  "author": "Artem Podrez",
+  "url": "https://www.pexels.com/video/people-working-together-6780074/"
+ },
+ {
+  "file": "스톡_pexels/영상_화물차에_짐_싣기.mp4",
+  "source": "pexels",
+  "desc": "화물차에 짐을 싣는 기사 (화물, 트럭, 운송)",
+  "tags": [
+   "운송"
+  ],
+  "mood": "정보",
+  "dur": 9.24,
+  "exclude": false,
+  "author": "Erkan Avanoğlu",
+  "url": "https://www.pexels.com/video/a-man-loading-cargos-in-a-cargo-truck-4855685/"
+ },
+ {
+  "file": "스톡_pexels/영상_콜센터_헤드셋_상담원.mp4",
+  "source": "pexels",
+  "desc": "헤드셋 끼고 전화 받는 상담원 (콜센터, 전화 예약)",
+  "tags": [
+   "전화",
+   "상담"
+  ],
+  "mood": "정보",
+  "dur": 20.56,
+  "exclude": false,
+  "author": "Yan Krukau",
+  "url": "https://www.pexels.com/video/a-male-call-center-agent-talking-on-a-headset-8865918/"
+ },
+ {
+  "file": "스톡_pexels/영상_전화_받는_여성_직원.mp4",
+  "source": "pexels",
+  "desc": "책상에서 전화 통화하는 여성 직원 (전화 응대, 예약)",
+  "tags": [
+   "전화"
+  ],
+  "mood": "정보",
+  "dur": 31.62,
+  "exclude": false,
+  "author": "Mikhail Nilov",
+  "url": "https://www.pexels.com/video/female-talking-over-the-phone-7682733/"
+ },
+ {
+  "file": "스톡_pexels/영상_밤_노트북_코딩_작업.mp4",
+  "source": "pexels",
+  "desc": "어두운 방에서 노트북으로 작업 (AI, 컴퓨터, 코딩)",
+  "tags": [
+   "AI",
+   "컴퓨터"
+  ],
+  "mood": "정보",
+  "dur": 20.89,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/a-person-working-hard-on-a-computer-laptop-5495781/"
+ },
+ {
+  "file": "스톡_pexels/영상_영상편집_타임라인_화면.mp4",
+  "source": "pexels",
+  "desc": "컴퓨터 영상 편집 프로그램 타임라인 (편집자, 유튜브)",
+  "tags": [
+   "편집"
+  ],
+  "mood": "정보",
+  "dur": 14.51,
+  "exclude": false,
+  "author": "Gilmer Diaz Estela",
+  "url": "https://www.pexels.com/video/computer-video-editing-7699548/"
+ },
+ {
+  "file": "스톡_pexels/영상_영상편집자_작업.mp4",
+  "source": "pexels",
+  "desc": "모니터 앞에서 영상을 편집하는 편집자",
+  "tags": [
+   "편집"
+  ],
+  "mood": "정보",
+  "dur": 49.92,
+  "exclude": false,
+  "author": "Ron Lach",
+  "url": "https://www.pexels.com/video/person-editing-a-video-8100337/"
+ },
+ {
+  "file": "스톡_pexels/영상_한약재_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "말린 약초 한약재 클로즈업 (한약, 처방)",
+  "tags": [
+   "한약"
+  ],
+  "mood": "정보",
+  "dur": 13.33,
+  "exclude": false,
+  "author": "Nataliya Vaitkevich",
+  "url": "https://www.pexels.com/video/close-up-shot-of-herbal-medicine-ingredients-7525913/"
+ },
+ {
+  "file": "스톡_pexels/영상_약절구에_약초_빻기.mp4",
+  "source": "pexels",
+  "desc": "절구에 약초를 빻는 손 (한약, 조제)",
+  "tags": [
+   "한약"
+  ],
+  "mood": "정보",
+  "dur": 24.04,
+  "exclude": false,
+  "author": "Yan Krukau",
+  "url": "https://www.pexels.com/video/a-person-using-a-mortar-and-pestle-5480205/"
+ },
+ {
+  "file": "스톡_pexels/영상_채혈관_검사.mp4",
+  "source": "pexels",
+  "desc": "채혈관을 확인하는 검사실 (임상병리, 피검사)",
+  "tags": [
+   "검사"
+  ],
+  "mood": "정보",
+  "dur": 12.98,
+  "exclude": false,
+  "author": "Gustavo Fring",
+  "url": "https://www.pexels.com/video/blood-collection-tubes-being-checked-6290543/"
+ },
+ {
+  "file": "스톡_pexels/영상_검사실_기계에_검체_넣기.mp4",
+  "source": "pexels",
+  "desc": "검사 기계에 검체를 넣는 임상병리사",
+  "tags": [
+   "검사"
+  ],
+  "mood": "정보",
+  "dur": 9.04,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/a-laboratory-technician-putting-samples-in-a-machine-8381255/"
+ },
+ {
+  "file": "스톡_pexels/영상_의사_환자와_대화.mp4",
+  "source": "pexels",
+  "desc": "진료실에서 환자와 이야기하는 의사 (상담, 들어 주기)",
+  "tags": [
+   "진료",
+   "상담"
+  ],
+  "mood": "정보",
+  "dur": 10.37,
+  "exclude": false,
+  "author": "olia danilevich",
+  "url": "https://www.pexels.com/video/a-doctor-talking-to-his-patient-4352136/"
+ },
+ {
+  "file": "스톡_pexels/영상_의사_환자_이야기_듣기.mp4",
+  "source": "pexels",
+  "desc": "환자 말을 들어 주는 의사 (상담, 근황 토크)",
+  "tags": [
+   "진료",
+   "상담"
+  ],
+  "mood": "정보",
+  "dur": 26.44,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/a-doctor-talking-to-a-patient-6998077/"
+ },
+ {
+  "file": "스톡_pexels/영상_밤에_공부하는_학생.mp4",
+  "source": "pexels",
+  "desc": "밤에 책상에서 공부하는 학생 (수험생, 재수)",
+  "tags": [
+   "공부",
+   "입시"
+  ],
+  "mood": "정보",
+  "dur": 7.72,
+  "exclude": false,
+  "author": "Nishant Das",
+  "url": "https://www.pexels.com/video/young-student-studying-at-night-31948458/"
+ },
+ {
+  "file": "스톡_pexels/영상_노트북_필기하는_학생.mp4",
+  "source": "pexels",
+  "desc": "노트북 보며 필기하는 학생 (공부, 원서)",
+  "tags": [
+   "공부"
+  ],
+  "mood": "정보",
+  "dur": 26.18,
+  "exclude": false,
+  "author": "khanhhoangminh",
+  "url": "https://www.pexels.com/video/a-person-taking-notes-and-using-a-laptop-15198034/"
  }
 ]

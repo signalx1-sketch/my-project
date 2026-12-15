@@ -119,14 +119,20 @@ def _clip_ass(clip: dict, words: list[dict], ass_path: Path):
     ws = [OutWord(subtitles.fix_text(w["w"], {**INTERVIEW_FIX, **clip.get("fix", {})}), w["s"] - clip["start"], w["e"] - clip["start"], "body")
           for w in words if w["s"] >= clip["start"] - 0.05 and w["e"] <= clip["end"] + 0.05]
     lines = subtitles.group_lines(ws, st["max_chars"], st["max_words"])
+    if clip.get("subs"):  # 석학 인용: 영어 원음에 한국어 번역 자막을 손으로 적는다 [[시작, 끝, "글"], ...] (클립 시작 기준, 2026-12-15)
+        lines = [[OutWord(t, float(a), float(b), "body")] for a, b, t in clip["subs"]]
     head = subtitles.HEADER.format(cap=st["font"], capline=st["line"], big="Pretendard")
     head = head.replace("[Events]", "Style: IvTag,Pretendard,40,&H00FFFFFF,&H00FFFFFF,&H3060A040,&H3060A040,-1,0,0,0,"
                                     "100,100,0,0,3,16,0,7,64,64,60,1\n"
                                     "Style: IvSub,Pretendard,34,&H00FFFFFF,&H00FFFFFF,&H50101010,&H50101010,0,0,0,0,"
-                                    "100,100,0,0,3,12,0,7,64,64,128,1\n\n[Events]")
+                                    "100,100,0,0,3,12,0,7,64,64,128,1\n"
+                                    "Style: IvSrc,Pretendard,26,&H00E0E0E0,&H00E0E0E0,&H60101010,&H60101010,0,0,0,0,"
+                                    "100,100,0,0,3,8,0,9,48,48,40,1\n\n[Events]")
     dur = clip["end"] - clip["start"]
-    ev = [f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvTag,,0,0,0,,{LABEL_PREFIX}",
+    ev = [f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvTag,,0,0,0,,{subtitles.esc(clip.get('tag', LABEL_PREFIX))}",
           f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSub,,0,0,0,,{subtitles.esc(clip.get('label', ''))}"]
+    if clip.get("source"):  # 석학 인용 출처 (오른쪽 위)
+        ev.append(f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSrc,,0,0,0,,{subtitles.esc('출처: ' + clip['source'])}")
     for i, ln in enumerate(lines):
         text = " ".join(w.text for w in ln).strip()
         nxt = lines[i + 1][0].s if i + 1 < len(lines) else dur
@@ -238,6 +244,10 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
     cuts_at = []
     for it in items:
         group = _item_clips(it, cat)
+        miss = [c["video"] for c in group if not (lib / c["video"]).exists()]
+        if miss:  # 석학 원본처럼 아직 못 받은 영상은 빼고 본편을 낸다 (2026-12-15)
+            print(f"  [인터뷰] 영상 없음, 건너뜀: {', '.join(miss)}")
+            group = [c for c in group if c["video"] not in miss]
         if group and it["at"] == "hook":   # 콜드 오픈 바로 뒤(범퍼 앞)에 넣는다: 하이라이트 말 → 환자 증언 → 본편 (2026-11-29)
             nxt = [c for c in clips_tl if c["kind"] != "hook"]
             if any(c["kind"] == "hook" for c in clips_tl) and nxt:

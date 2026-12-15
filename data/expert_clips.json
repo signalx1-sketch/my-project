@@ -206,5 +206,53 @@
   "ko": "원래도 약한 피부장벽이 염증 때문에 더 망가져서, 물은 빠져나가고 나쁜 것은 들어오는 '새는 피부'가 됩니다.",
   "video": "expert_V-EoDq6xO7U.mp4",
   "status": "영상 받기 전"
+ },
+ {
+  "id": "ex14",
+  "youtube": "2HMPRXstSvQ",
+  "url": "https://youtu.be/2HMPRXstSvQ?t=18",
+  "name": "제프리 힌턴",
+  "affiliation": "토론토대 명예교수 · 2024 노벨물리학상",
+  "source": "Creative Destruction Lab",
+  "date": "2016.11.24",
+  "start": "0:18",
+  "end": "0:40",
+  "topic": "영상의학과는 AI가 먼저 대체 (2016 예언, 2025년 본인이 '너무 일렀다'고 정정)",
+  "en": "If you work as a radiologist you're like the coyote that's already over the edge of the cliff but hasn't yet looked down... People should stop training radiologists now. It's just completely obvious that within five years deep learning is going to do better than radiologists... it might be ten years.",
+  "ko": "영상의학과 의사라면 이미 절벽 끝을 넘어간 코요테 같습니다. 지금 당장 영상의학과 의사 양성을 멈춰야 합니다. 5년 안에 딥러닝이 영상의학과 의사보다 잘할 게 뻔합니다. 10년이 걸릴 수도 있겠지만요.",
+  "video": "expert_2HMPRXstSvQ.mp4",
+  "status": "영상 받기 전"
+ },
+ {
+  "id": "ex15",
+  "youtube": "Ln3PTyByci0",
+  "url": "https://youtu.be/Ln3PTyByci0?t=15",
+  "name": "다리오 아모데이",
+  "affiliation": "앤트로픽 CEO",
+  "source": "CBS 60 Minutes",
+  "date": "2025.11.17",
+  "start": "0:15",
+  "end": "0:45",
+  "topic": "신입 화이트칼라 일자리 절반이 사라질 수 있다",
+  "en": "If we look at entry-level consultants, lawyers, financial professionals... a lot of what they do, AI models are already quite good at... it'll be broader and faster than previous technology.",
+  "ko": "신입 컨설턴트, 변호사, 금융 전문가의 일 상당 부분을 AI가 이미 꽤 잘합니다. 이전 기술보다 넓고 빠르게 일어날 겁니다.",
+  "video": "expert_Ln3PTyByci0.mp4",
+  "status": "영상 받기 전"
+ },
+ {
+  "id": "ex16",
+  "youtube": "TVjUlcLVVEM",
+  "url": "https://youtu.be/TVjUlcLVVEM?t=872",
+  "name": "에릭 토폴",
+  "affiliation": "스크립스 연구소 · 『딥 메디슨』 저자",
+  "source": "Healthcare Uncomplicated (João Bocas)",
+  "date": "2023.01.12",
+  "start": "14:32",
+  "end": "15:00",
+  "topic": "AI가 의사에게 시간을 돌려줘 환자 말을 듣게 한다",
+  "en": "We need to use AI and digital to restore the patient-doctor relationship... the biggest step is the gift of time... more time with patients, to listen, to hear their stories.",
+  "ko": "AI와 디지털로 환자와 의사의 관계를 되살려야 합니다. 가장 큰 걸음은 시간이라는 선물입니다. 환자와 더 오래 함께하며 이야기를 들을 시간이죠.",
+  "video": "expert_TVjUlcLVVEM.mp4",
+  "status": "영상 받기 전"
  }
 ]
