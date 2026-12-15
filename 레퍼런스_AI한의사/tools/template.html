@@ -121,6 +121,16 @@ td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
 :root[data-theme="dark"] .flowol mark{background:#4a2a14;color:#ffbf8f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .flowol mark{background:#4a2a14;color:#ffbf8f}}
 .evalbox{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.scs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;max-width:960px}
+.scs h3{margin:0 0 10px;font-size:16px}
+.scs .ai{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-weight:500}
+.scs .ai b,.scs .host b{color:var(--accent);margin-right:6px}
+.scs .host{margin:0 0 7px;line-height:1.75}
+.scs .evl{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.scs .nt{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.scs mark{background:#fbe1c8;color:#9a3d0a;border-radius:5px;padding:0 5px;font-weight:500}
+:root[data-theme="dark"] .scs mark{background:#4a2a14;color:#ffbf8f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .scs mark{background:#4a2a14;color:#ffbf8f}}
 .tag.off{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .picks{display:grid;gap:10px;margin-bottom:22px;max-width:960px}
 .pick{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
@@ -169,7 +179,7 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <ul class="stats" id="stats"></ul>
 </header>
 <nav class="toc" aria-label="목차">
-  <a href="#pick">채택 시안</a><a href="#finds">핵심 발견</a><a href="#cards">영상 카드</a><a href="#codes">공식 코드</a><a href="#drafts">기획 3종</a><a href="#questions">질문 은행</a><a href="#evidence">근거</a><a href="#sources">데이터 출처</a><a href="#log">업데이트 기록</a>
+  <a href="#pick">채택 시안</a><a href="#script">대본 초안</a><a href="#finds">핵심 발견</a><a href="#cards">영상 카드</a><a href="#codes">공식 코드</a><a href="#drafts">기획 3종</a><a href="#questions">질문 은행</a><a href="#evidence">근거</a><a href="#sources">데이터 출처</a><a href="#log">업데이트 기록</a>
 </nav>
 
 <section id="pick">
@@ -180,6 +190,14 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <h3 style="margin-top:22px">AI 질문 순서표</h3><p class="sub">AI가 순서대로 묻고, 원장이 대답합니다. 질문 내용은 질문 은행에서 가져왔습니다.</p><div id="pkFlow"></div>
   <div class="two" style="margin-top:18px"><div class="box"><h3>AI 인터뷰어 프롬프트 초안</h3><p id="pkPrompt" style="margin:0 0 10px;font-size:13.5px"></p><button class="btn copy" data-copy="pkPrompt">프롬프트 복사</button></div>
   <div class="box"><h3>촬영 규칙</h3><ul class="plain" id="pkRules"></ul></div></div>
+</section>
+
+<section id="script">
+  <h2 id="scTitle"></h2>
+  <p class="sub" id="scStatus"></p>
+  <div id="scBody"></div>
+  <div class="two" style="margin-top:18px"><div class="box"><h3>채울 자리</h3><ul class="plain" id="scSlots"></ul></div><div class="box"><h3>확인한 것</h3><ul class="plain" id="scChecks"></ul></div></div>
+  <button class="btn copy" data-copy="scBody" style="margin-top:12px">대본 전체 복사</button>
 </section>
 
 <section id="finds"><h2>핵심 발견</h2><p class="sub">31편의 수치와 대본, 썸네일, 댓글, 논문에서 나온 결론입니다.</p><ol class="find" id="findList"></ol></section>
@@ -333,6 +351,14 @@ const qText = {}; [...D.questions.adopted, ...D.questions.candidates, ...D.quest
 $("#pkFlow").innerHTML = SEL.flow.map(f=>`<div class="flow"><span class="n">${f[0]}</span><b style="color:var(--accent)">${f[1]}</b><span>${esc(qText[f[1]]||"")}<br><small style="color:var(--muted)">${esc(f[2])}</small></span></div>`).join("");
 $("#pkPrompt").textContent = SEL.prompt;
 $("#pkRules").innerHTML = SEL.rules.map(t=>`<li>${esc(t)}</li>`).join("");
+
+const SC = D.script;
+$("#scTitle").textContent = SC.title; $("#scStatus").textContent = SC.status;
+$("#scBody").innerHTML = SC.sections.map(x=>`<div class="scs"><h3>${esc(x.h)}</h3>
+  <p class="ai"><b>AI</b>${hl(x.ai)}</p>${x.host.map(h=>`<p class="host"><b>원장</b>${hl(h)}</p>`).join("")}
+  ${x.ev.map(k=>`<p class="evl">근거: According to PubMed, ${esc(D.ev[k][0])} · <a href="https://doi.org/${esc(D.ev[k][1])}" target="_blank" rel="noopener">DOI ${esc(D.ev[k][1])}</a></p>`).join("")}
+  <p class="nt">메모: ${esc(x.note)}</p></div>`).join("");
+$("#scSlots").innerHTML = SC.slots.map(x=>`<li>${esc(x)}</li>`).join(""); $("#scChecks").innerHTML = SC.checks.map(x=>`<li>${esc(x)}</li>`).join("");
 
 const Q = D.questions;
 const qRow = (r,cls="") => `<div class="q ${cls}"><b>${r[0]}</b><span>${esc(r[1])}</span>${r[2]?`<small>${esc(r[2])}</small>`:""}</div>`;
