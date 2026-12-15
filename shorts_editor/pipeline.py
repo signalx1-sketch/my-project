@@ -80,7 +80,8 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
     info = analysis["probe"]
     words = all_words(analysis)
     parts = build_parts(plan, words, analysis.get("silences", []),
-                        cut_silence=opts.cut_silence, zoom_punch=opts.zoom_punch)
+                        cut_silence=opts.cut_silence, zoom_punch=opts.zoom_punch,
+                        tight=opts.tight_cut)
     if opts.layout == "ig":
         for p in parts:
             p.mode = classify_shot(src, p.start, p.end)

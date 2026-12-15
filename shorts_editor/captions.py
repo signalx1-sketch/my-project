@@ -69,12 +69,15 @@ def split_long_shots(ranges, words: list[dict], max_shot: float = 3.2, min_shot:
 
 
 def build_parts(plan: ShortPlan, words: list[dict], silences: list, *, cut_silence: bool,
-                zoom_punch: bool) -> list[Part]:
+                zoom_punch: bool, tight: bool = False) -> list[Part]:
     spans = [tuple(x) for x in plan.segments] or [(plan.start, plan.end)]
     ranges = []
     for a, b in spans:
         if cut_silence:
-            ranges += speech_islands(words, a, b) if words else subtract_silences(a, b, silences)
+            isl = speech_islands(words, a, b) if words else [(a, b)]
+            if tight or not words:  # 단어 시각이 쉼까지 늘어나 있어도 실제 소리 없는 곳은 잘라냄
+                isl = [r for x, y in isl for r in subtract_silences(x, y, silences)]
+            ranges += isl
         else:
             ranges.append((a, b))
     ranges = [r for r in ranges if r[1] - r[0] >= 0.25] or spans

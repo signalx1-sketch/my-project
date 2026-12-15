@@ -20,6 +20,7 @@ class Options:
     language: str | None = "ko"
     whisper_model: str = os.environ.get("WHISPER_MODEL", "small")
     cut_silence: bool = True       # 말 없는 구간 잘라내기(점프컷)
+    tight_cut: bool = False        # 단어 사이뿐 아니라 실제 소리 없는 곳(silencedetect)도 잘라냄 — 무음이 길다는 피드백(2026-12-15 디페린겔 편)
     teaser: bool = True            # 클립 속 하이라이트를 맨 앞에 미리보기로 붙이기
     zoom_punch: bool = False       # 컷마다 살짝 줌인/아웃 (기본 끔: 정신없다는 피드백)
     progress_bar: bool = False     # 하단 진행바
