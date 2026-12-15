@@ -4224,5 +4224,681 @@
   "exclude": false,
   "author": "khanhhoangminh",
   "url": "https://www.pexels.com/video/a-person-taking-notes-and-using-a-laptop-15198034/"
+ },
+ {
+  "file": "스톡_pexels/영상_사람손과_로봇의수.mp4",
+  "source": "pexels",
+  "desc": "사람손과 로봇의수",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/a-human-hand-touching-prosthetic-arm-6153453/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇손_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "로봇손 클로즈업",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Yaroslav Shuraev",
+  "url": "https://www.pexels.com/video/close-up-video-of-a-prosthetic-hand-7687810/"
+ },
+ {
+  "file": "스톡_pexels/영상_CPU_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "CPU 클로즈업",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "MrColo",
+  "url": "https://www.pexels.com/video/close-up-of-a-cpu-7140928/"
+ },
+ {
+  "file": "스톡_pexels/영상_서버_데이터센터.mp4",
+  "source": "pexels",
+  "desc": "서버 데이터센터",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "ALL IZ Well",
+  "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/"
+ },
+ {
+  "file": "스톡_pexels/영상_파란_네트워크_케이블.mp4",
+  "source": "pexels",
+  "desc": "파란 네트워크 케이블",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Dima Krivoy",
+  "url": "https://www.pexels.com/video/blue-colored-cables-1085656/"
+ },
+ {
+  "file": "스톡_pexels/영상_메인보드_케이블.mp4",
+  "source": "pexels",
+  "desc": "메인보드 케이블",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "MrColo",
+  "url": "https://www.pexels.com/video/a-close-up-video-of-cable-wires-connected-on-a-motherboard-7140937/"
+ },
+ {
+  "file": "스톡_pexels/영상_책상_노트북_화분.mp4",
+  "source": "pexels",
+  "desc": "책상 노트북 화분",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Enrique",
+  "url": "https://www.pexels.com/video/a-laptop-computer-on-a-desk-with-a-plant-and-cactus-15940565/"
+ },
+ {
+  "file": "스톡_pexels/영상_노트북_타이핑_남성.mp4",
+  "source": "pexels",
+  "desc": "노트북 타이핑 남성",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "indra projects",
+  "url": "https://www.pexels.com/video/man-typing-on-laptop-keyboard-on-work-desk-18835800/"
+ },
+ {
+  "file": "스톡_pexels/영상_노트북_타이핑_손.mp4",
+  "source": "pexels",
+  "desc": "노트북 타이핑 손",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Tima Miroshnichenko",
+  "url": "https://www.pexels.com/video/person-typing-on-laptop-6611946/"
+ },
+ {
+  "file": "스톡_pexels/영상_키보드_손_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "키보드 손 클로즈업",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Max Medyk",
+  "url": "https://www.pexels.com/video/hand-on-laptop-keyboard-12892438/"
+ },
+ {
+  "file": "스톡_pexels/영상_등에_침_치료.mp4",
+  "source": "pexels",
+  "desc": "등에 침 치료",
+  "tags": [
+   "hanbang"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "RDNE Stock project",
+  "url": "https://www.pexels.com/video/needles-on-a-person-s-back-8313070/"
+ },
+ {
+  "file": "스톡_pexels/영상_침_치료_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "침 치료 클로즈업",
+  "tags": [
+   "hanbang"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "RDNE Stock project",
+  "url": "https://www.pexels.com/video/close-up-of-a-person-having-acupuncture-8313095/"
+ },
+ {
+  "file": "스톡_pexels/영상_침_바늘_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "침 바늘 클로즈업",
+  "tags": [
+   "hanbang"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Alexandr Shorban",
+  "url": "https://www.pexels.com/video/close-up-shot-of-acupuncture-needles-9421160/"
+ },
+ {
+  "file": "스톡_pexels/영상_손에_침_놓기.mp4",
+  "source": "pexels",
+  "desc": "손에 침 놓기",
+  "tags": [
+   "hanbang"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Alexandr Shorban",
+  "url": "https://www.pexels.com/video/close-up-shot-of-a-hand-9421216/"
+ },
+ {
+  "file": "스톡_pexels/영상_병원_복도_의료진_뒷모습.mp4",
+  "source": "pexels",
+  "desc": "병원 복도 의료진 뒷모습",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/back-view-of-medical-professional-walking-on-a-hallway-8381601/"
+ },
+ {
+  "file": "스톡_pexels/영상_병원_복도_대화하며_걷기.mp4",
+  "source": "pexels",
+  "desc": "병원 복도 대화하며 걷기",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/back-view-of-man-and-woman-talking-while-walking-on-a-hallway-8381607/"
+ },
+ {
+  "file": "스톡_pexels/영상_병원_복도_의료진_걷기.mp4",
+  "source": "pexels",
+  "desc": "병원 복도 의료진 걷기",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/medical-worker-walking-in-the-hallway-8381605/"
+ },
+ {
+  "file": "스톡_pexels/영상_고서_넘기기.mp4",
+  "source": "pexels",
+  "desc": "고서 넘기기",
+  "tags": [
+   "book"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Artem Podrez",
+  "url": "https://www.pexels.com/video/flipping-pages-of-a-book-7235016/"
+ },
+ {
+  "file": "스톡_pexels/영상_책_찾아보기.mp4",
+  "source": "pexels",
+  "desc": "책 찾아보기",
+  "tags": [
+   "book"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "KoolShooters",
+  "url": "https://www.pexels.com/video/a-poet-searching-in-a-book-6981523/"
+ },
+ {
+  "file": "스톡_pexels/영상_분자구조_추상.mp4",
+  "source": "pexels",
+  "desc": "분자구조 추상",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Nicola Narracci",
+  "url": "https://www.pexels.com/video/abstract-glowing-molecular-structure-animation-34996641/"
+ },
+ {
+  "file": "스톡_pexels/영상_3D_네트워크_추상.mp4",
+  "source": "pexels",
+  "desc": "3D 네트워크 추상",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Nicola Narracci",
+  "url": "https://www.pexels.com/video/abstract-3d-network-with-purple-spheres-34992913/"
+ },
+ {
+  "file": "스톡_pexels/영상_신경망_추상.mp4",
+  "source": "pexels",
+  "desc": "신경망 추상",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Nicola Narracci",
+  "url": "https://www.pexels.com/video/abstract-neural-network-animation-with-vibrant-colors-37104472/"
+ },
+ {
+  "file": "스톡_pexels/영상_신경망_추상_2.mp4",
+  "source": "pexels",
+  "desc": "신경망 추상 2",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Nicola Narracci",
+  "url": "https://www.pexels.com/video/vibrant-abstract-neural-network-animation-37101560/"
+ },
+ {
+  "file": "스톡_pexels/영상_등_마사지.mp4",
+  "source": "pexels",
+  "desc": "등 마사지",
+  "tags": [
+   "hand"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Gustavo Fring",
+  "url": "https://www.pexels.com/video/close-up-of-people-massaging-a-person-s-back-5894175/"
+ },
+ {
+  "file": "스톡_pexels/영상_등_도구_마사지.mp4",
+  "source": "pexels",
+  "desc": "등 도구 마사지",
+  "tags": [
+   "hand"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "olia danilevich",
+  "url": "https://www.pexels.com/video/massage-therapist-using-a-rolling-pin-in-massaging-a-client-s-back-9335889/"
+ },
+ {
+  "file": "스톡_pexels/영상_시험보는_학생들.mp4",
+  "source": "pexels",
+  "desc": "시험보는 학생들",
+  "tags": [
+   "study"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Andy Barbour",
+  "url": "https://www.pexels.com/video/female-students-taking-an-exam-6671568/"
+ },
+ {
+  "file": "스톡_pexels/영상_대학_강의실.mp4",
+  "source": "pexels",
+  "desc": "대학 강의실",
+  "tags": [
+   "study"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Yan Krukau",
+  "url": "https://www.pexels.com/video/college-students-in-class-8196805/"
+ },
+ {
+  "file": "스톡_pexels/영상_시험장_학생들.mp4",
+  "source": "pexels",
+  "desc": "시험장 학생들",
+  "tags": [
+   "study"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Andy Barbour",
+  "url": "https://www.pexels.com/video/students-having-an-examination-6672023/"
+ },
+ {
+  "file": "스톡_pexels/영상_같이_공부하는_학생들.mp4",
+  "source": "pexels",
+  "desc": "같이 공부하는 학생들",
+  "tags": [
+   "study"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/people-studying-together-6209575/"
+ },
+ {
+  "file": "스톡_pexels/영상_머리감싼_남성.mp4",
+  "source": "pexels",
+  "desc": "머리감싼 남성",
+  "tags": [
+   "worry"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Nicola Barts",
+  "url": "https://www.pexels.com/video/man-sitting-on-plant-box-holding-his-head-7925404/"
+ },
+ {
+  "file": "스톡_pexels/영상_안경벗는_회사원.mp4",
+  "source": "pexels",
+  "desc": "안경벗는 회사원",
+  "tags": [
+   "worry"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Kampus Production",
+  "url": "https://www.pexels.com/video/business-man-removing-his-eyeglasses-8425703/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇수술_시연.mp4",
+  "source": "pexels",
+  "desc": "로봇수술 시연",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Flux Robotics",
+  "url": "https://www.pexels.com/video/surgical-robotics-demonstration-in-operating-room-33009382/"
+ },
+ {
+  "file": "스톡_pexels/영상_수술로봇_수술실.mp4",
+  "source": "pexels",
+  "desc": "수술로봇 수술실",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Stefan Maritz",
+  "url": "https://www.pexels.com/video/advanced-surgical-robot-in-operating-room-30593273/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇수술_진행.mp4",
+  "source": "pexels",
+  "desc": "로봇수술 진행",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Flux Robotics",
+  "url": "https://www.pexels.com/video/robotic-assisted-surgical-procedure-in-progress-33009380/"
+ },
+ {
+  "file": "스톡_pexels/영상_수술_모니터_화면.mp4",
+  "source": "pexels",
+  "desc": "수술 모니터 화면",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Flux Robotics",
+  "url": "https://www.pexels.com/video/real-time-surgical-procedure-monitoring-display-33009388/"
+ },
+ {
+  "file": "스톡_pexels/영상_청진기_진찰.mp4",
+  "source": "pexels",
+  "desc": "청진기 진찰",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "olia danilevich",
+  "url": "https://www.pexels.com/video/a-doctor-checking-on-his-patient-s-breathing-4352127/"
+ },
+ {
+  "file": "스톡_pexels/영상_진찰하는_의사.mp4",
+  "source": "pexels",
+  "desc": "진찰하는 의사",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/woman-getting-a-check-up-6687007/"
+ },
+ {
+  "file": "스톡_pexels/영상_약국_약사_상담.mp4",
+  "source": "pexels",
+  "desc": "약국 약사 상담",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/a-pharmacist-talking-and-assisting-a-customer-8657614/"
+ },
+ {
+  "file": "스톡_pexels/영상_약장_정리.mp4",
+  "source": "pexels",
+  "desc": "약장 정리",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/woman-arranging-bottles-of-medicines-on-a-rack-8657654/"
+ },
+ {
+  "file": "스톡_pexels/영상_차_우리기_유리주전자.mp4",
+  "source": "pexels",
+  "desc": "차 우리기 유리주전자",
+  "tags": [
+   "hanbang"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Ahimsa - OM",
+  "url": "https://www.pexels.com/video/pouring-water-into-a-glass-teapot-with-herbal-tea-19537776/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇_홀로그램.mp4",
+  "source": "pexels",
+  "desc": "로봇 홀로그램",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Adis Resic",
+  "url": "https://www.pexels.com/video/futuristic-robot-interacting-with-holographic-interface-28794989/"
+ },
+ {
+  "file": "스톡_pexels/영상_손위_홀로그램.mp4",
+  "source": "pexels",
+  "desc": "손위 홀로그램",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pachon in Motion",
+  "url": "https://www.pexels.com/video/futuristic-hands-holding-digital-hologram-32288743/"
+ },
+ {
+  "file": "스톡_pexels/영상_의료_진단_화면_연구원.mp4",
+  "source": "pexels",
+  "desc": "의료 진단 화면 연구원",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "TREEDEO.ST",
+  "url": "https://www.pexels.com/video/a-woman-working-with-modern-science-technology-12645675/"
+ },
+ {
+  "file": "스톡_pexels/영상_서울_밤거리_항공.mp4",
+  "source": "pexels",
+  "desc": "서울 밤거리 항공",
+  "tags": [
+   "city"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "PUWOOK Kwak",
+  "url": "https://www.pexels.com/video/aerial-night-view-of-bustling-city-street-31251626/"
+ },
+ {
+  "file": "스톡_pexels/영상_한국_밤_도로_차량.mp4",
+  "source": "pexels",
+  "desc": "한국 밤 도로 차량",
+  "tags": [
+   "city"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Timo Volz",
+  "url": "https://www.pexels.com/video/a-busy-city-street-at-night-with-many-cars-26690702/"
+ },
+ {
+  "file": "스톡_pexels/영상_간호사_환자_대화.mp4",
+  "source": "pexels",
+  "desc": "간호사 환자 대화",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "RDNE Stock project",
+  "url": "https://www.pexels.com/video/nurse-talking-the-patient-6130037/"
+ },
+ {
+  "file": "스톡_pexels/영상_의사_간호사_환자_진찰.mp4",
+  "source": "pexels",
+  "desc": "의사 간호사 환자 진찰",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "RDNE Stock project",
+  "url": "https://www.pexels.com/video/nurse-and-doctor-checking-a-patient-6130537/"
+ },
+ {
+  "file": "스톡_pexels/영상_물리치료.mp4",
+  "source": "pexels",
+  "desc": "물리치료",
+  "tags": [
+   "hand"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Kampus Production",
+  "url": "https://www.pexels.com/video/man-having-a-physical-therapy-6111095/"
+ },
+ {
+  "file": "스톡_pexels/영상_목_통증_여성.mp4",
+  "source": "pexels",
+  "desc": "목 통증 여성",
+  "tags": [
+   "hand"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "kaboompics",
+  "url": "https://www.pexels.com/video/woman-having-neck-pain-4520181/"
+ },
+ {
+  "file": "스톡_pexels/영상_졸업식_학위수여.mp4",
+  "source": "pexels",
+  "desc": "졸업식 학위수여",
+  "tags": [
+   "study"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/students-graduating-7945191/"
+ },
+ {
+  "file": "스톡_pexels/영상_스마트폰_음성녹음.mp4",
+  "source": "pexels",
+  "desc": "스마트폰 음성녹음",
+  "tags": [
+   "phone"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/female-recording-her-voice-using-her-smartphone-6963831/"
+ },
+ {
+  "file": "스톡_pexels/영상_스마트폰_통화_여성.mp4",
+  "source": "pexels",
+  "desc": "스마트폰 통화 여성",
+  "tags": [
+   "phone"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "KATRIN BOLOVTSOVA",
+  "url": "https://www.pexels.com/video/woman-having-a-coversation-on-her-smartphone-4053228/"
  }
 ]
