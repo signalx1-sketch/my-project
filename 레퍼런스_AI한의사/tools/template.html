@@ -189,8 +189,9 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
 <section id="pick">
   <h2>채택 시안</h2>
   <p class="sub" id="pickStatus"></p>
+  <div class="box" style="max-width:960px;margin-bottom:18px"><h3>도입부 6문장 (원안, 모든 시안 공통)</h3><ol class="flowol" id="pkIntro"></ol></div>
   <div class="props" id="pkProps"></div>
-  <p class="sub" id="pkAlt"></p>
+  <div class="box" style="max-width:960px;margin-bottom:18px"><h3>시안 고르는 법</h3><p style="margin:0 0 8px" id="pkAb"></p><ul class="plain" id="pkBasis"></ul></div>
   <h3 style="margin-top:22px">질문 순서표</h3><p class="sub">원장이 질문을 자막으로 띄워 직접 읽고 바로 답합니다. 질문 내용은 질문 은행에서 가져왔습니다.</p><div id="pkFlow"></div>
   <div class="box" style="margin-top:18px;max-width:960px"><h3>촬영 규칙</h3><ul class="plain" id="pkRules"></ul></div>
 </section>
@@ -199,6 +200,7 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <h2 id="scTitle"></h2>
   <p class="sub" id="scStatus"></p>
   <div id="scBody"></div>
+  <h3 style="margin-top:26px">예비 질문</h3><p class="sub">본문 7개 질문 대신 또는 사이에 넣을 수 있는 질문입니다. 질문 내용은 질문 은행에서 가져왔고, 쓸 곳을 옆에 적었습니다.</p><div id="scReserve"></div>
   <div class="two" style="margin-top:18px"><div class="box"><h3>채울 자리</h3><ul class="plain" id="scSlots"></ul></div><div class="box"><h3>확인한 것</h3><ul class="plain" id="scChecks"></ul></div></div>
   <button class="btn copy" data-copy="scBody" style="margin-top:12px">대본 전체 복사</button>
 </section>
@@ -346,10 +348,10 @@ $("#pkProps").innerHTML = SEL.proposals.map((p,i)=>`<article class="prop${p.pick
     ${p.corner?`<div class="corner">${esc(p.corner)}</div>`:""}${p.split?`<div class="sp l">${esc(p.split[0])}</div><div class="sp r">${esc(p.split[1])}</div>`:""}<div class="ph">원장 사진</div>
     <div class="big">${p.big.map(b=>b[1]?`<span class="y">${esc(b[0])}</span>`:esc(b[0])).join("<br>")}</div></div>
   <div><div class="lab">제목</div><p class="ttl2">${esc(p.title)}</p></div>
-  <div id="pi-${i}"><div class="lab">도입부 첫 6문장</div><ol class="flowol">${p.intro.map(t=>`<li>${hl(t)}</li>`).join("")}</ol></div>
-  <div class="evalbox"><b>원안과 달라진 곳.</b> ${esc(p.changed)}<br><b>사용 코드.</b> ${esc(p.codes)}<br><b>평가.</b> ${esc(p.eval)}</div>
-  <button class="btn copy" data-copy="pi-${i}">도입부 복사</button></article>`).join("");
-$("#pkAlt").innerHTML = SEL.alt_titles.map(t=>`<b>제목 대안 ${t[0]}.</b> ${esc(t[1])} <span>(${esc(t[2])})</span>`).join("<br>");
+  <div class="evalbox"><b>클릭 근거.</b> ${esc(p.ctr)}<br><b>위험.</b> ${esc(p.risk)}<br><b>도입부 연결.</b> ${esc(p.link)}<br><b>사용 코드.</b> ${esc(p.codes)}</div>
+  </article>`).join("");
+$("#pkIntro").innerHTML = D.drafts.find(d=>d.id==="C").intro.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#pkAb").textContent = SEL.abtest; $("#pkBasis").innerHTML = SEL.basis.map(x=>`<li>${esc(x)}</li>`).join("");
 const qText = {}; [...D.questions.adopted, ...D.questions.candidates, ...D.questions.fromComments, ...D.questions.held].forEach(r=>qText[r[0]]=r[1]);
 $("#pkFlow").innerHTML = SEL.flow.map(f=>`<div class="flow"><span class="n">${f[0]}</span><b style="color:var(--accent)">${f[1]}</b><span>${esc(qText[f[1]]||"")}<br><small style="color:var(--muted)">${esc(f[2])}</small></span></div>`).join("");
 $("#pkRules").innerHTML = SEL.rules.map(t=>`<li>${esc(t)}</li>`).join("");
@@ -361,6 +363,9 @@ $("#scBody").innerHTML = SC.sections.map(x=>`<div class="scs"><h3>${esc(x.h)}</h
   ${x.ev.map(k=>`<p class="evl">근거: According to PubMed, ${esc(D.ev[k][0])} · <a href="https://doi.org/${esc(D.ev[k][1])}" target="_blank" rel="noopener">DOI ${esc(D.ev[k][1])}</a></p>`).join("")}
   <p class="nt">메모: ${esc(x.note)}</p></div>`).join("");
 $("#scSlots").innerHTML = SC.slots.map(x=>`<li>${esc(x)}</li>`).join(""); $("#scChecks").innerHTML = SC.checks.map(x=>`<li>${esc(x)}</li>`).join("");
+
+const qMap = {}; [...D.questions.adopted, ...D.questions.candidates, ...D.questions.fromComments, ...D.questions.held].forEach(r=>qMap[r[0]]=r[1]);
+$("#scReserve").innerHTML = SC.reserve.map(r=>`<div class="q"><b>${r[0]}</b><span>${esc(qMap[r[0]]||"")}</span><small>${esc(r[1])}</small></div>`).join("");
 
 const Q = D.questions;
 const qRow = (r,cls="") => `<div class="q ${cls}"><b>${r[0]}</b><span>${esc(r[1])}</span>${r[2]?`<small>${esc(r[2])}</small>`:""}</div>`;
