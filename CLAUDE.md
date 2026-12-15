@@ -9,6 +9,8 @@
 
 1. **원본 받기** — 사용자가 구글 드라이브 공유 링크를 주면 파일 ID로 받는다 (큰 파일은 드라이브 커넥터로는 안 됨):
    `curl -sSL -o data/src/<이름>.mp4 "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`
+   원본 파일이 없고 롱폼이 유튜브에 공개돼 있으면 vidIQ `vidiq_edit_media`(op `trim_media`, sourceUrl=유튜브 주소, 필요한 구간 앞뒤 여유 있게, 1크레딧)로 1080p를 받아 `mediaUrl`을 curl (2026-12-15 사용자: "알아서 받아서 작업"). yt-dlp는 막힘.
+   공개본에는 하단 자막이 박혀 있음 → 인스타판은 plan options `"ig_talk_bottom": 0.82`로 실사 아래쪽 자막을 잘라 냄. 흰 바탕 슬라이드는 자동으로 통째로(fit).
 2. **분석** — `python -m shorts_editor.planfile` 이 처음 실행될 때 자동으로 하지만, 기획 전에 대본이 필요하므로 먼저:
    ```python
    from pathlib import Path

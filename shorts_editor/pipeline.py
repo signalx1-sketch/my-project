@@ -69,8 +69,8 @@ def classify_shot(src: str, start: float, end: float) -> str:
                              capture_output=True).stdout
         if len(raw) < 96 * 54:
             return "fit"
-        dark = (np.frombuffer(raw[:96 * 54], np.uint8) < 40).mean()
-        if dark > 0.5:
+        px = np.frombuffer(raw[:96 * 54], np.uint8)
+        if (px < 40).mean() > 0.5 or (px > 225).mean() > 0.45:  # 어두운 바탕 또는 흰 바탕 슬라이드
             return "fit"
     return "fill"
 
@@ -89,7 +89,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
             elif any(p.start <= t < p.end for t in plan.ig_fill):
                 p.mode = "fill"
             if p.mode == "fill" and opts.ig_talk_h:
-                p.mode = f"mid{opts.ig_talk_h}x{opts.ig_talk_x}"
+                p.mode = f"mid{opts.ig_talk_h}x{opts.ig_talk_x}x{opts.ig_talk_bottom}"
     total = sum(p.dur for p in parts)
     out = workdir / f"short_{index + 1:02d}.mp4"
     images, used = [], []

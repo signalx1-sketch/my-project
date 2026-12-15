@@ -14,8 +14,9 @@ def _layout_chain(layout: str, zoom: float, src_w: int, src_h: int, tag: str, mo
             spec = mode[3:].split("x")  # "mid1000" 또는 "mid1000x0.56" (얼굴 가로 중심, 원본 폭 비율)
             h = int(spec[0]) // 2 * 2
             cx = float(spec[1]) if len(spec) > 1 else 0.5
+            bot = float(spec[2]) if len(spec) > 2 else 0.86
             # 배경은 사람이 없는 왼쪽 1/4(책장)만 흐리게 — 전체를 흐리면 아래에 흐린 얼굴이 한 번 더 보임
-            return (f"[{tag}in]crop=iw:ih*0.8:0:ih*0.06,split[{tag}b][{tag}f];"
+            return (f"[{tag}in]crop=iw:ih*{bot - 0.06:.3f}:0:ih*0.06,split[{tag}b][{tag}f];"
                     f"[{tag}b]crop=iw/4:ih:0:0,scale={OUT_W // 4}:{OUT_H // 4}:force_original_aspect_ratio=increase,"
                     f"crop={OUT_W // 4}:{OUT_H // 4},boxblur=8:2,eq=brightness=-0.15:saturation=1.1,"
                     f"scale={OUT_W}:{OUT_H},setsar=1[{tag}bg];"

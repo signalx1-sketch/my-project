@@ -73,9 +73,9 @@ def _fix_particle(word: str, stem: str) -> str:
 def apply_fixes(analysis: dict, fixes: dict) -> None:
     """단어 교정. 빈 문자열로 바꾸면 그 단어는 자막에서 빠짐 (예: "반년"→"반년쯤", "뜸"→"").
     단어 전체가 같으면 바꾸고, 아니면 3글자 이상 키는 단어 안에서도 바꿈 (이소티놈을 → 이소티논을).
-    띄어쓰기가 들어간 키("앞면 홍반")는 단어 앞부분이 맞으면 첫 단어만 바꿈."""
+    띄어쓰기가 들어간 키("앞면 홍반")는 단어 앞부분이 맞으면 첫 단어만 바꿈 ("그래서 디페린겔": "" → 그 앞의 그래서만 뺌)."""
     long_keys = sorted((k for k in fixes if len(k) >= 3 and " " not in k), key=len, reverse=True)
-    phrases = {k.split()[0]: (k.split()[1], v.split()[0]) for k, v in fixes.items() if " " in k}
+    phrases = {k.split()[0]: (k.split()[1], (v.split() or [""])[0]) for k, v in fixes.items() if " " in k}
     for seg in analysis["transcript"]:
         ws = seg["words"]
         for i, w in enumerate(ws):
