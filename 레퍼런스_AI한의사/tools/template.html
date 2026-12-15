@@ -93,6 +93,17 @@ td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
 .drafts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .draft{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .draft h3{margin:0;font-family:var(--font-display);font-size:18px;text-wrap:balance}
+.tag.off{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.picks{display:grid;gap:10px;margin-bottom:22px;max-width:960px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
+.pick b{color:var(--accent)}
+.pick .big{font-weight:700;font-size:16px}
+.pick small,.pick .meta{grid-column:2;color:var(--muted);font-size:13px}
+.mock{grid-column:2;display:grid;gap:6px;margin:4px 0;max-width:420px}
+.mock .bub{background:var(--accent-soft);border-radius:12px 12px 12px 2px;padding:6px 12px;font-size:14px}
+.mock .bot{background:#1d2622;color:#ffd54a;font-weight:700;font-size:20px;border-radius:8px;padding:10px 12px;text-align:center}
+.flow{display:grid;grid-template-columns:34px 54px 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;max-width:960px}
+.flow .n{font-weight:700;color:var(--accent)}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold-soft);color:var(--gold)}
 .draft ol{margin:0;padding-left:20px}
 .draft li{margin:3px 0}
@@ -130,8 +141,19 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <ul class="stats" id="stats"></ul>
 </header>
 <nav class="toc" aria-label="목차">
-  <a href="#finds">핵심 발견</a><a href="#cards">영상 카드</a><a href="#codes">공식 코드</a><a href="#drafts">시안 3종</a><a href="#questions">질문 은행</a><a href="#evidence">근거</a><a href="#sources">데이터 출처</a><a href="#log">업데이트 기록</a>
+  <a href="#pick">채택 시안</a><a href="#finds">핵심 발견</a><a href="#cards">영상 카드</a><a href="#codes">공식 코드</a><a href="#drafts">기획 3종</a><a href="#questions">질문 은행</a><a href="#evidence">근거</a><a href="#sources">데이터 출처</a><a href="#log">업데이트 기록</a>
 </nav>
+
+<section id="pick">
+  <h2>채택 시안: AI가 묻는 구조</h2>
+  <p class="sub" id="pickStatus"></p>
+  <h3>제목 후보</h3><div class="picks" id="pkTitles"></div>
+  <h3>썸네일 후보</h3><div class="picks" id="pkThumbs"></div>
+  <h3>도입부 후보</h3><div class="drafts" id="pkIntros"></div>
+  <h3>AI 질문 순서표</h3><p class="sub">AI가 순서대로 묻고, 원장이 대답합니다. 질문 내용은 질문 은행에서 가져왔습니다.</p><div id="pkFlow"></div>
+  <div class="two" style="margin-top:18px"><div class="box"><h3>AI 인터뷰어 프롬프트 초안</h3><p id="pkPrompt" style="margin:0 0 10px;font-size:13.5px"></p><button class="btn copy" data-copy="pkPrompt">프롬프트 복사</button></div>
+  <div class="box"><h3>촬영 규칙</h3><ul class="plain" id="pkRules"></ul></div></div>
+</section>
 
 <section id="finds"><h2>핵심 발견</h2><p class="sub">31편의 수치와 대본, 썸네일, 댓글, 논문에서 나온 결론입니다.</p><ol class="find" id="findList"></ol></section>
 
@@ -156,7 +178,7 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
 </section>
 
 <section id="drafts">
-  <h2>이번 기획 시안 3종</h2>
+  <h2>기획 방향 3종</h2>
   <p class="sub">썸네일과 제목은 같은 말을 반복하지 않고, 도입 첫 문장이 썸네일 문구를 받도록 짰습니다. 대괄호는 원장님의 실제 경험이나 촬영 결과로 채웁니다. 수치와 사례는 지어내지 않았습니다.</p>
   <div class="drafts" id="draftList"></div>
 </section>
@@ -256,15 +278,29 @@ function codeTable(rows, host){
 codeTable(D.th,"#tblTH"); codeTable(D.tt,"#tblTT"); codeTable(D.inn,"#tblIN");
 document.addEventListener("click", e=>{ const a=e.target.closest("a[data-go]"); if(a){ e.preventDefault(); goCard(a.dataset.go); }});
 
-$("#draftList").innerHTML = D.drafts.map(d=>`<article class="draft"><div><span class="tag">후보</span></div><h3>${esc(d.name)}</h3>
+$("#draftList").innerHTML = D.drafts.map(d=>`<article class="draft"><div><span class="tag${d.status==='보류'?' off':''}">${esc(d.status||'후보')}</span></div><h3>${esc(d.name)}</h3>
   <div><div class="k">바탕 구조</div>${esc(d.base)}</div><div><div class="k">전제</div>${esc(d.cond)}</div>
   <div id="dr-${d.id}">
     <div><div class="k">썸네일</div><ul class="plain" style="margin:0">${d.thumb.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
     <div><div class="k">제목</div><div class="titlebox">${esc(d.title)}</div></div>
-    <div style="margin-top:8px"><div class="k">도입부 첫 6문장</div><ol>${d.intro.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+    ${d.intro.length>1?`<div style="margin-top:8px"><div class="k">도입부 첫 6문장</div><ol>${d.intro.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`:""}
   </div>
   <div><div class="k">사용한 코드</div>${esc(d.codes)}</div><div><div class="k">메모</div>${esc(d.note)}</div>
   <button class="btn copy" data-copy="dr-${d.id}">시안 복사</button></article>`).join("");
+
+const SEL = D.selected;
+$("#pickStatus").textContent = SEL.status;
+$("#pkTitles").innerHTML = SEL.titles.map(t=>`<div class="pick"><b>${t[0]}</b><span class="big">${esc(t[1])}</span><small>${esc(t[2])}</small></div>`).join("");
+$("#pkThumbs").innerHTML = SEL.thumbs.map(t=>`<div class="pick"><b>${esc(t.id)}</b><span class="big">${esc(t.layout)}</span>
+  <div class="mock" aria-label="썸네일 문구 예시"><div class="bub">${esc(t.bubble)}</div><div class="bot">${esc(t.bottom)}</div></div>
+  <div class="meta">짝이 되는 제목: ${esc(t.pair)}</div><small>${esc(t.note)}</small></div>`).join("");
+$("#pkIntros").innerHTML = SEL.intros.map((d,i)=>`<article class="draft"><div><span class="tag">후보</span></div><h3>${esc(d.pair)}</h3>
+  <div id="in-${i}"><div class="k">도입부 첫 6문장</div><ol>${d.sentences.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div><div><div class="k">메모</div>${esc(d.note)}</div>
+  <button class="btn copy" data-copy="in-${i}">도입부 복사</button></article>`).join("");
+const qText = {}; [...D.questions.adopted, ...D.questions.candidates, ...D.questions.fromComments, ...D.questions.held].forEach(r=>qText[r[0]]=r[1]);
+$("#pkFlow").innerHTML = SEL.flow.map(f=>`<div class="flow"><span class="n">${f[0]}</span><b style="color:var(--accent)">${f[1]}</b><span>${esc(qText[f[1]]||"")}<br><small style="color:var(--muted)">${esc(f[2])}</small></span></div>`).join("");
+$("#pkPrompt").textContent = SEL.prompt;
+$("#pkRules").innerHTML = SEL.rules.map(t=>`<li>${esc(t)}</li>`).join("");
 
 const Q = D.questions;
 const qRow = (r,cls="") => `<div class="q ${cls}"><b>${r[0]}</b><span>${esc(r[1])}</span>${r[2]?`<small>${esc(r[2])}</small>`:""}</div>`;
