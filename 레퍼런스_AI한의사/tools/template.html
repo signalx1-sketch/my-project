@@ -93,12 +93,12 @@ td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
 .drafts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .draft{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .draft h3{margin:0;font-family:var(--font-display);font-size:18px;text-wrap:balance}
-.props{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));margin-bottom:18px}
-.prop{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.props{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-bottom:18px}
+.prop{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .prop.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .prop .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.prop .pid{font-family:var(--font-display);font-size:26px;font-weight:700;margin-right:4px}
-.pill{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.prop .pid{font-family:var(--font-display);font-size:20px;font-weight:700;margin-right:4px}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .pill.rec{background:var(--accent);color:#fff;border-color:var(--accent)}
 .thumbmock{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0d1519,#172a31);color:#fff}
 .thumbmock .ph{position:absolute;right:5%;bottom:0;width:30%;height:66%;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(#e3cdb8,#c4a58a);display:grid;place-items:end center;padding-bottom:7%;color:#6b5240;font-size:2.6cqw}
@@ -116,7 +116,9 @@ td.code{font-weight:700;white-space:nowrap;color:var(--accent)}
 .thumbmock.many .big{font-size:9cqw;bottom:6%}
 .thumbmock .big{position:absolute;left:4.5%;bottom:7%;max-width:62%;font-weight:900;font-size:11.5cqw;line-height:1.12;letter-spacing:-.02em}
 .thumbmock .big .y{color:#ffd23f}
-.ttl2{font-weight:700;font-size:17px;line-height:1.45;margin:0}
+.ttl2{font-weight:700;font-size:14px;line-height:1.4;margin:0}
+.evd summary{cursor:pointer;color:var(--accent);font-size:13px}
+.evd .evalbox{margin-top:6px;font-size:12.5px}
 .lab{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 0 4px}
 .flowol{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:n}
 .flowol li{counter-increment:n;position:relative;padding-left:36px;min-height:26px}
@@ -342,13 +344,13 @@ const SEL = D.selected;
 $("#pickStatus").textContent = SEL.status;
 const hl = t => esc(t).replace(/\[([^\]]+)\]/g, "<mark>[$1]</mark>");
 $("#pkProps").innerHTML = SEL.proposals.map((p,i)=>`<article class="prop${p.pick?" rec":""}">
-  <div class="hd"><span class="pid">${p.id}</span>${p.pick?`<span class="pill rec">${esc(p.pick)}</span>`:""}${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
+  <div class="hd"><span class="pid">${p.id}</span>${p.pick?`<span class="pill rec">${esc(p.pick)}</span>`:""}</div>
   <div class="thumbmock${p.split?" split":""}" role="img" aria-label="썸네일 시안: ${esc(p.pills.join(" "))} ${esc((p.split||[]).join(" "))} ${esc(p.big.map(b=>b[0]).join(" "))}">
     <div class="pills">${p.pills.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
     ${p.corner?`<div class="corner">${esc(p.corner)}</div>`:""}${p.split?`<div class="sp l">${esc(p.split[0])}</div><div class="sp r">${esc(p.split[1])}</div>`:""}<div class="ph">원장 사진</div>
     <div class="big">${p.big.map(b=>b[1]?`<span class="y">${esc(b[0])}</span>`:esc(b[0])).join("<br>")}</div></div>
-  <div><div class="lab">제목</div><p class="ttl2">${esc(p.title)}</p></div>
-  <div class="evalbox"><b>클릭 근거.</b> ${esc(p.ctr)}<br><b>위험.</b> ${esc(p.risk)}<br><b>도입부 연결.</b> ${esc(p.link)}<br><b>사용 코드.</b> ${esc(p.codes)}</div>
+  <p class="ttl2">${esc(p.title)}</p>
+  <details class="evd"><summary>클릭 근거·위험</summary><div class="evalbox"><b>특징.</b> ${esc(p.tags.join(" · "))}<br><b>클릭 근거.</b> ${esc(p.ctr)}<br><b>위험.</b> ${esc(p.risk)}<br><b>도입부 연결.</b> ${esc(p.link)}<br><b>사용 코드.</b> ${esc(p.codes)}</div></details>
   </article>`).join("");
 $("#pkIntro").innerHTML = D.drafts.find(d=>d.id==="C").intro.map(x=>`<li>${esc(x)}</li>`).join("");
 $("#pkAb").textContent = SEL.abtest; $("#pkBasis").innerHTML = SEL.basis.map(x=>`<li>${esc(x)}</li>`).join("");
