@@ -326,7 +326,7 @@ def main(pptx, words_json):
                      {"from": parts[1], "label": "먼저 뺏길 일"}, {"from": parts[2], "label": "직접 써 보니"},
                      {"from": parts[3], "label": "동의보감을 배운 AI"}],
         "progress": {"labels": ["한의대", "뺏길 일", "써 보니", "동의보감"], "chapters": [1, 2, 3, 4]},
-        "keep_sentences": [first("저희 집 애들은 쓰죠")],  # 뒤 문장과 비슷해 앞 테이크로 잡혔다
+        "keep_sentences": [first("저희 집 애들은 쓰죠"), first("약을 받으러 오는가")],  # 뒤 문장과 비슷해 앞 테이크로 잡혔다
         "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [],
         "interviews": [{"at": first(p), "clips": [EXPERTS[k]]} for p, k in INTERVIEWS],
     }
