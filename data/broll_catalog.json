@@ -4900,5 +4900,226 @@
   "exclude": false,
   "author": "KATRIN BOLOVTSOVA",
   "url": "https://www.pexels.com/video/woman-having-a-coversation-on-her-smartphone-4053228/"
+ },
+ {
+  "file": "스톡_pexels/영상_태블릿_보는_손.mp4",
+  "source": "pexels",
+  "desc": "태블릿 보는 손",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Cedric Fauntleroy",
+  "url": "https://www.pexels.com/video/person-browsing-on-his-tablet-4487121/"
+ },
+ {
+  "file": "스톡_pexels/영상_태블릿_클로즈업.mp4",
+  "source": "pexels",
+  "desc": "태블릿 클로즈업",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "kaboompics",
+  "url": "https://www.pexels.com/video/close-up-of-a-person-using-a-tablet-8539791/"
+ },
+ {
+  "file": "스톡_pexels/영상_태블릿_든_여의사.mp4",
+  "source": "pexels",
+  "desc": "태블릿 든 여의사",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Tima Miroshnichenko",
+  "url": "https://www.pexels.com/video/a-female-doctor-holding-a-tablet-5406105/"
+ },
+ {
+  "file": "스톡_pexels/영상_환자에게_설명하는_의사.mp4",
+  "source": "pexels",
+  "desc": "환자에게 설명하는 의사",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Tima Miroshnichenko",
+  "url": "https://www.pexels.com/video/a-doctor-explaining-to-patient-her-disease-condition-6010965/"
+ },
+ {
+  "file": "스톡_pexels/영상_화면_스크롤.mp4",
+  "source": "pexels",
+  "desc": "화면 스크롤",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Vladislav Styazhkin",
+  "url": "https://www.pexels.com/video/scrolling-communicates-on-screen-10728529/"
+ },
+ {
+  "file": "스톡_pexels/영상_코드_설치_화면.mp4",
+  "source": "pexels",
+  "desc": "코드 설치 화면",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Shutter Break",
+  "url": "https://www.pexels.com/video/close-up-of-code-installing-dependencies-35475096/"
+ },
+ {
+  "file": "스톡_pexels/영상_숫자_데이터_스크롤.mp4",
+  "source": "pexels",
+  "desc": "숫자 데이터 스크롤",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "jorguez",
+  "url": "https://www.pexels.com/video/scrolling-numbers-and-data-in-grayscale-12779321/"
+ },
+ {
+  "file": "스톡_pexels/영상_노트북_업무.mp4",
+  "source": "pexels",
+  "desc": "노트북 업무",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "PNW Production",
+  "url": "https://www.pexels.com/video/a-person-working-using-a-laptop-8275951/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇_움직임.mp4",
+  "source": "pexels",
+  "desc": "로봇 움직임",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/robot-doing-movements-8084620/"
+ },
+ {
+  "file": "스톡_pexels/영상_휴머노이드_로봇.mp4",
+  "source": "pexels",
+  "desc": "휴머노이드 로봇",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "The Instagrapher",
+  "url": "https://www.pexels.com/video/humanoid-robot-moving-5854603/"
+ },
+ {
+  "file": "스톡_pexels/영상_로봇과_놀기.mp4",
+  "source": "pexels",
+  "desc": "로봇과 놀기",
+  "tags": [
+   "ai"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Pavel Danilyuk",
+  "url": "https://www.pexels.com/video/playing-with-a-robot-8084622/"
+ },
+ {
+  "file": "스톡_pexels/영상_컴퓨터_영상판독.mp4",
+  "source": "pexels",
+  "desc": "컴퓨터 영상판독",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Tima Miroshnichenko",
+  "url": "https://www.pexels.com/video/person-using-computer-6236755/"
+ },
+ {
+  "file": "스톡_pexels/영상_엑스레이_설명.mp4",
+  "source": "pexels",
+  "desc": "엑스레이 설명",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "cottonbro studio",
+  "url": "https://www.pexels.com/video/presenting-x-ray-images-5724101/"
+ },
+ {
+  "file": "스톡_pexels/영상_컴퓨터_영상판독_2.mp4",
+  "source": "pexels",
+  "desc": "컴퓨터 영상판독 2",
+  "tags": [
+   "med"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Tima Miroshnichenko",
+  "url": "https://www.pexels.com/video/person-using-computer-6236753/"
+ },
+ {
+  "file": "스톡_pexels/영상_사무실_대화_여성들.mp4",
+  "source": "pexels",
+  "desc": "사무실 대화 여성들",
+  "tags": [
+   "worry"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Artem Podrez",
+  "url": "https://www.pexels.com/video/women-talking-while-working-6780087/"
+ },
+ {
+  "file": "스톡_pexels/영상_사무실_일하는_사람들.mp4",
+  "source": "pexels",
+  "desc": "사무실 일하는 사람들",
+  "tags": [
+   "worry"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Thirdman",
+  "url": "https://www.pexels.com/video/people-working-7653385/"
+ },
+ {
+  "file": "스톡_pexels/영상_노트북_협업.mp4",
+  "source": "pexels",
+  "desc": "노트북 협업",
+  "tags": [
+   "data"
+  ],
+  "mood": "중립",
+  "dur": 0,
+  "exclude": false,
+  "author": "Edmond Dantès",
+  "url": "https://www.pexels.com/video/people-working-using-their-laptop-8643568/"
  }
 ]
