@@ -42,8 +42,8 @@
   "kind": "part",
   "num": 1,
   "total": 4,
-  "title": "한의대, 써도 될까",
-  "sub": "원서 쓰는 철에 받는 질문"
+  "title": "한의대 원서",
+  "sub": "한의대, 써도 될까?"
  },
  "5": {
   "kind": "icontext",
@@ -259,7 +259,7 @@
   "kind": "part",
   "num": 2,
   "total": 4,
-  "title": "AI에게 먼저 뺏길 일",
+  "title": "먼저 뺏길 일",
   "sub": "사람을 덜 만날수록 빠르다"
  },
  "26": {
@@ -533,8 +533,8 @@
   "kind": "part",
   "num": 4,
   "total": 4,
-  "title": "동의보감을 배운 AI",
-  "sub": "AI가 만든 예상 질문"
+  "title": "동의보감 AI",
+  "sub": "동의보감을 다 배운 AI는?"
  },
  "53": {
   "kind": "punch",
@@ -617,7 +617,7 @@
   "kind": "icontext",
   "icon": "message-circle",
   "text": [
-   "AI로 의사는 어떻게 대체될까?",
+   "AI로 한의사는 어떻게 대체될까?",
    "**댓글**로 알려 주세요"
   ]
  }

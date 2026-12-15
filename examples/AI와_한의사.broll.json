@@ -1,231 +1,231 @@
 [
  {
-  "at": 1,
-  "offset": 2.33,
+  "at": 3,
+  "offset": 0.51,
   "asset": "스톡_pexels/영상_밤에_공부하는_학생.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 4,
-  "offset": 0.13,
+  "at": 8,
+  "offset": 0.14,
   "asset": "스톡_pexels/영상_밤_노트북_코딩_작업.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 5,
-  "offset": 0.0,
+  "at": 10,
+  "offset": 0.14,
   "asset": "스톡_pexels/영상_한약재_클로즈업.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 13,
+  "at": 22,
   "offset": 0.0,
   "asset": "영상_피부과_진료실_의사_컴퓨터_여성_환자.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 18,
-  "offset": 0.0,
+  "at": 35,
+  "offset": 0.89,
   "asset": "스톡_pexels/영상_노트북_필기하는_학생.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 24,
-  "offset": 1.11,
+  "at": 45,
+  "offset": 0.32,
   "asset": "영상_짧은_진료_의사_모니터로_돌아앉음_말_못하는_여성.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 28,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_테슬라_자율주행_운전석.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 30,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_자율주행차_밤_도로_실내.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 42,
-  "offset": 0.57,
-  "asset": "스톡_pexels/영상_의사_MRI_영상_보기.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 43,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_수술실_외과의사_수술.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 47,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_채혈관_검사.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 48,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_검사실_기계에_검체_넣기.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 49,
   "offset": 0.0,
-  "asset": "스톡_pexels/영상_엑스레이_판독_설명.mp4",
+  "asset": "스톡_pexels/영상_테슬라_자율주행_운전석.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 57,
+  "at": 53,
   "offset": 0.0,
-  "asset": "영상_피부과_의사_상담_돋보기_여성_환자.mp4",
+  "asset": "스톡_pexels/영상_자율주행차_밤_도로_실내.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 60,
-  "offset": 0.0,
-  "asset": "스톡_pexels/영상_약절구에_약초_빻기.mp4",
+  "at": 81,
+  "offset": 0.2,
+  "asset": "스톡_pexels/영상_의사_MRI_영상_보기.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 73,
+  "at": 82,
   "offset": 0.0,
-  "asset": "영상_상담실_손짓하며_이야기하고_상대가_메모.mp4",
+  "asset": "스톡_pexels/영상_수술실_외과의사_수술.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 78,
+  "at": 86,
   "offset": 0.0,
-  "asset": "스톡_pexels/영상_노트북_필기하는_학생.mp4",
+  "asset": "스톡_pexels/영상_채혈관_검사.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 88,
+  "offset": 0.0,
+  "asset": "스톡_pexels/영상_검사실_기계에_검체_넣기.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 89,
   "offset": 0.0,
+  "asset": "스톡_pexels/영상_엑스레이_판독_설명.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 99,
+  "offset": 0.0,
+  "asset": "영상_피부과_의사_상담_돋보기_여성_환자.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 104,
+  "offset": 0.0,
+  "asset": "스톡_pexels/영상_약절구에_약초_빻기.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 123,
+  "offset": 0.0,
+  "asset": "영상_상담실_손짓하며_이야기하고_상대가_메모.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 131,
+  "offset": 0.0,
+  "asset": "스톡_pexels/영상_노트북_필기하는_학생.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 148,
+  "offset": 0.0,
   "asset": "스톡_pexels/영상_계산기_두드리는_회계사.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 92,
+  "at": 157,
   "offset": 0.0,
   "asset": "영상_밤_사무실_노트북_야근_지친_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 96,
+  "at": 166,
   "offset": 0.0,
   "asset": "스톡_pexels/영상_사무실_서류_함께_검토.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 102,
-  "offset": 0.0,
+  "at": 178,
+  "offset": 0.77,
   "asset": "스톡_pexels/영상_의사_환자와_대화.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 105,
+  "at": 184,
   "offset": 0.0,
   "asset": "스톡_pexels/영상_화물차에_짐_싣기.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 115,
+  "at": 197,
   "offset": 0.0,
   "asset": "스톡_pexels/영상_의사_환자_이야기_듣기.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 120,
+  "at": 204,
   "offset": 0.0,
   "asset": "영상_피부과_진료실_의사_컴퓨터_여성_환자.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 137,
-  "offset": 1.83,
+  "at": 230,
+  "offset": 2.5,
   "asset": "자료-ai클립/영상_밝은책상_노트북_영상보며_턱괴고_보는_여성_minimax.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 145,
+  "at": 239,
   "offset": 0.0,
   "asset": "스톡_pexels/영상_영상편집_타임라인_화면.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 154,
-  "offset": 0.0,
+  "at": 251,
+  "offset": 1.08,
   "asset": "스톡_pexels/영상_영상편집자_작업.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 165,
+  "at": 267,
   "offset": 0.0,
   "asset": "스톡_pexels/영상_밤_노트북_코딩_작업.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 179,
-  "offset": 4.47,
+  "at": 296,
+  "offset": 0.0,
   "asset": "스톡_pexels/영상_밤에_공부하는_학생.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 191,
-  "offset": 0.55,
+  "at": 320,
+  "offset": 0.26,
   "asset": "스톡_pexels/영상_콜센터_헤드셋_상담원.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 195,
-  "offset": 3.68,
+  "at": 328,
+  "offset": 1.95,
   "asset": "스톡_pexels/영상_전화_받는_여성_직원.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 211,
+  "at": 350,
   "offset": 0.0,
   "asset": "영상_짧은_진료_의사_모니터로_돌아앉음_말_못하는_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 214,
-  "offset": 0.0,
+  "at": 355,
+  "offset": 1.64,
   "asset": "영상_연구실_실험_기기_여성_연구원.mp4",
   "mode": "full",
   "keep": true
