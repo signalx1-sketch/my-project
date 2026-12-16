@@ -1,0 +1,82 @@
+{
+ "bg": {
+  "src": "deliverables/AI와_한의사/썸네일_배경_한국여성PC1.jpg",
+  "scale": 0.72,
+  "anchor": [
+   960.0,
+   540.0
+  ],
+  "at": [
+   600,
+   360
+  ],
+  "blur": 0,
+  "dark": 0.94,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.6,
+  230
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 478,
+ "align": "center",
+ "cx": 640,
+ "gap": 1.03,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "lines": [
+  {
+   "parts": [
+    [
+     "AI시대 누가 ",
+     "white"
+    ],
+    [
+     "살아남을까?",
+     "box:#E8262B:white"
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "parts": [
+    [
+     "의치한",
+     "#FFE600"
+    ],
+    [
+     " 메디컬 전망",
+     "white"
+    ]
+   ],
+   "size": 118
+  }
+ ],
+ "doc": {
+  "src": "deliverables/AI와_한의사/썸네일_원장님4_크롭.png",
+  "mask": "deliverables/AI와_한의사/썸네일_원장님4_누끼.png",
+  "beauty": true,
+  "h": 572,
+  "x": 520,
+  "y": 8,
+  "fade_bottom": 0
+ },
+ "hand": {
+  "lines": [
+   "강남개원 20년차",
+   "수능 0.1% 원장"
+  ],
+  "x": 860,
+  "y": 10,
+  "size": 54,
+  "color": "#3BE37A",
+  "angle": 4
+ },
+ "size": 122
+}
