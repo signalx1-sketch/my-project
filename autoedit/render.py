@@ -1,5 +1,6 @@
 """ffmpeg로 클립을 자르고 줌을 넣어 이어 붙인 뒤, 자막/효과음/배경음악을 입혀 최종 영상을 만든다."""
 import os
+import json
 import subprocess
 import sys
 import wave
@@ -307,8 +308,13 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     tag = (f"max_b{round(BEAUTY_SKIN_MAX['br'] * 100)}g{round(BEAUTY_SKIN_MAX['g'] * 100)}a{BEAUTY_MAX_A}" if strong
            else str(int(BEAUTY_MIX * 100)))
     out = work / f"beauty_face_{tag}.mp4"
+    cov = work / "beauty_segs" / "covered.json"   # 쓰는 구간만 보정했으면 그 범위(원본 초). 편집이 바뀌면 다시 본다
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
-        return out
+        if not ranges or not cov.exists():
+            return out
+        done = json.loads(cov.read_text())
+        if all(any(x - 0.02 <= a and b <= y + 0.02 for x, y in done) for a, b in ranges):
+            return out
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
     mask = face_mask(src, work)
@@ -365,7 +371,7 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
 
     def one(i):
         a, b, f = segs[i]
-        o = sd / f"s{i:04d}_{int(f)}.mp4"
+        o = sd / f"f{a}_{b}_{int(f)}.mp4"   # 프레임 범위로 이름 (편집이 바뀌어도 같은 조각만 다시 쓴다)
         if o.exists():
             return o
         part = o.with_suffix(".part.mp4")
@@ -386,13 +392,55 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(src),
          "-map", "0:v", "-map", "1:a", "-c", "copy", str(tmp)])
     tmp.replace(out)
+    cov.write_text(json.dumps([[a / fps, b / fps] for a, b, f in segs if f]))
     return out
+
+
+PIP_D = 300        # 얼굴 동그라미 지름 (1080p 기준 화면 높이 28%)
+PIP_MARGIN = (48, 64)  # 오른쪽, 아래 여백
+PIP_RING = 6       # 테두리 두께
+PIP_RING_RGB = (82, 183, 136)  # 더마허브 초록
+
+
+def pip_filters(video: Path, work: Path, wins: list, idx: int, base: str):
+    """슬라이드 카드 위 오른쪽 아래에 얼굴 동그라미 (레퍼런스 JrUEK_yzEOA 형태, 2026-12-16 사용자).
+    얼굴 자리는 face_mask.png(보정 마스크)의 범위로 정사각형을 잘라 쓴다. 카드가 들어온 직후부터 나가기 직전까지."""
+    import cv2
+    D, R = PIP_D, PIP_RING
+    m = cv2.imread(str(work / "face_mask.png"), 0)
+    H, W = m.shape
+    ys, xs = np.where(m > 1)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2 - (ys.max() - ys.min()) * 0.06
+    side = int(min(H, 1.12 * max(xs.max() - xs.min(), ys.max() - ys.min()))) // 2 * 2
+    x0 = int(min(max(0, cx - side / 2), W - side)) // 2 * 2
+    y0 = int(min(max(0, cy - side / 2), H - side)) // 2 * 2
+    ss = 4  # 테두리를 매끄럽게 그리려고 크게 그려서 줄인다
+    yy, xx = np.mgrid[0:(D + 2 * R) * ss, 0:(D + 2 * R) * ss] / ss - (D / 2 + R)
+    rr = np.sqrt(yy ** 2 + xx ** 2)
+    circ = np.clip(D / 2 - rr[R * ss:(R + D) * ss, R * ss:(R + D) * ss] + 0.5, 0, 1)
+    circ = cv2.resize((circ * 255).astype(np.uint8), (D, D), interpolation=cv2.INTER_AREA)
+    ring = np.clip(np.minimum(rr - D / 2 + 1.0, D / 2 + R - rr + 0.5), 0, 1)
+    ring = cv2.resize((ring * 255).astype(np.uint8), (D + 2 * R, D + 2 * R), interpolation=cv2.INTER_AREA)
+    rgba = np.zeros((D + 2 * R, D + 2 * R, 4), np.uint8)
+    rgba[..., 0], rgba[..., 1], rgba[..., 2] = PIP_RING_RGB[2], PIP_RING_RGB[1], PIP_RING_RGB[0]
+    rgba[..., 3] = ring
+    cv2.imwrite(str(work / "pip_circle.png"), circ)
+    cv2.imwrite(str(work / "pip_ring.png"), rgba)
+    px, py = W - PIP_MARGIN[0] - D - R, H - PIP_MARGIN[1] - D - R
+    en = "+".join(f"between(t,{a + 0.35:.3f},{b - 0.15:.3f})" for a, b in wins if b - a > 1.0)
+    args = ["-i", str(video), "-loop", "1", "-i", str(work / "pip_circle.png"), "-loop", "1", "-i", str(work / "pip_ring.png")]
+    filt = (f"[{idx}:v]crop={side}:{side}:{x0}:{y0},scale={D}:{D},format=rgba[pf];"
+            f"[{idx + 1}:v]format=gray,scale={D}:{D}[pm];[pf][pm]alphamerge[pc];"
+            f"[{base}][pc]overlay={px}:{py}:enable='{en}':shortest=0:eof_action=pass[pv0];"
+            f"[pv0][{idx + 2}:v]overlay={px - R}:{py - R}:enable='{en}':shortest=0:eof_action=pass[pv]")
+    return args, filt, "pv"
 
 
 def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]], out: Path,
            work: Path, bgm: Path | None = None, jobs: int = 4, placements: list | None = None,
-           tabs: tuple | None = None):
-    """tabs: (탭 그림 목록, [(파트, 시작, 끝)]) — 위쪽 진행 표시 (progress 모듈)."""
+           tabs: tuple | None = None, pip: bool = False):
+    """tabs: (탭 그림 목록, [(파트, 시작, 끝)]) — 위쪽 진행 표시 (progress 모듈).
+    pip: 슬라이드 카드가 떠 있는 동안 얼굴을 오른쪽 아래 동그라미로 작게 띄운다 (2026-12-16)."""
     clips_dir = work / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
 
@@ -431,6 +479,7 @@ def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]
 
     # 자료 화면을 먼저 얹고 그 위에 자막을 입힌다 (자료 화면 위에서도 자막이 보이게)
     base = "0:v"
+    pip_wins = [(p.start, p.start + p.dur + p.extend) for p in placements or [] if p.mode == "slide"] if pip else []
     if placements and len(placements) > OVERLAY_BATCH:
         # 자료·카드가 많으면 입력마다 디코더가 떠서 메모리가 넘친다 (2026-12-08: 160개 겹치기에 13GB로 OOM).
         # 몇십 개씩 나눠 미리 얹어 두고, 마지막에 자막과 소리만 입힌다
@@ -458,6 +507,11 @@ def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]
         from . import progress
         first = 3 + (1 if bgm else 0) + (len(placements) if placements else 0)
         args, filt, base = progress.overlay_filters(tabs[0], tabs[1], first, base)
+        inputs += args
+        audio = filt + ";" + audio
+    if pip_wins:
+        idx = inputs.count("-i")
+        args, filt, base = pip_filters(video, work, pip_wins, idx, base)
         inputs += args
         audio = filt + ";" + audio
     vf = f"[{base}]ass={ass_path}:fontsdir={FONTS_DIR}[vout]"

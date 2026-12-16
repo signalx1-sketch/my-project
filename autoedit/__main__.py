@@ -28,6 +28,9 @@ SFX_CARDS = {"bubble", "timer", "compare2", "graph", "warning", "icons", "iconli
 KEY_SFX_CARDS = {"part", "paper", "punch", "comment", "image", "warning"}
 
 
+DRAWL_KEEP = 0.12  # 낱말 꼬리를 끈 곳에서 남기는 길이
+
+
 def main():
     p = argparse.ArgumentParser(prog="autoedit", description="토크 영상 자동 편집기")
     p.add_argument("video", type=Path, help="원본 영상")
@@ -58,6 +61,7 @@ def main():
     p.add_argument("--channel", default="더마허브", help="우상단 로고 글자")
     p.add_argument("--keep-squint", action="store_true", help="실눈 얼굴 구간도 그대로 얼굴로 둔다 (눈 크기 측정 안 함)")
     p.add_argument("--no-beauty", action="store_true", help="얼굴 피부 보정(뽀샤시)을 하지 않는다")
+    p.add_argument("--pip", action="store_true", help="슬라이드 카드 위 오른쪽 아래에 얼굴 동그라미 (계획 \"pip\": true 도 같다)")
     p.add_argument("--beauty-max", action="store_true", help="얼굴 보정을 최대로 (더 밝고 매끈하게)")
     p.add_argument("--no-ai", action="store_true", help="Claude API를 쓰지 않는다")
     p.add_argument("--model", default="large-v3-turbo", help="음성 인식 모델")
@@ -100,6 +104,13 @@ def main():
         print(f"  단어와 겹치는 숨소리 구간 {n0 - len(nonspeech)}개는 자르지 않음")
     # "어~", "음~" 같은 군말과 길게 끈 모음 (인식기가 받아 적지 않고 옆 단어에 붙여 버린 것)
     drawls = cuts.detect_drawls(src, words, work / "drawls.json") + cuts.detect_fillers_asr(src, work / "words_fillers.json")
+    # 낱말 꼬리를 길게 끈 곳('AI~', '거든요~')을 꼬리 시작에서 바로 자르면 말끝이 뚝 잘린 소리가 난다
+    # (2026-12-16 사용자: '왜 말을 다 잘라먹지'). 낱말 안에서 시작하는 끈 모음은 0.12초 남기고 자른다
+    def _soft(a, b):
+        if any(w["s"] + 0.05 < a < w["e"] + 0.05 and not cuts.is_filler(w["w"]) for w in words):
+            return (a + DRAWL_KEEP, b) if b - a - DRAWL_KEEP >= 0.15 else None
+        return (a, b)
+    drawls = [d for d in (_soft(a, b) for a, b in drawls) if d]
     if drawls:
         print(f"  군말/끈 모음 {len(drawls)}곳 {sum(b - a for a, b in drawls):.1f}초 잘라냄")
     # 계획에 직접 적은 잘라낼 구간 (말이 씹혀서 다시 한 곳 등). 원본 기준 [시작, 끝] 초
@@ -118,6 +129,9 @@ def main():
         print(f"  다시 찍은 문장 {len(retakes)}개는 앞의 것을 뺍니다: {retakes}")
     tl = timeline.build(words, sentences, plan, silences)
     env, hop = cuts.envelope(src)
+    n_snap = timeline.snap_quiet(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES)
+    if n_snap:
+        print(f"  소리 한가운데 이음매를 단어 사이로 옮김 {n_snap}곳")
     n_tail = timeline.extend_tails(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES, nonspeech)
     if n_tail:
         print(f"  말끝 여운 되살림 {n_tail}곳")
@@ -262,7 +276,8 @@ def main():
         # 환자 인터뷰 클립은 본편을 다 만든 뒤 문장 사이에 끼워 넣는다 (목소리째 들어가서 본편이 뒤로 밀린다)
         from . import interviews
         main_out = work / "main_no_interviews.mp4"
-        render.render(src, tl, ass, sfx, main_out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs)
+        render.render(src, tl, ass, sfx, main_out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs,
+                      pip=args.pip or bool(plan.get("pip")))
         root = Path(__file__).resolve().parent.parent
         placed = interviews.insert(main_out, work, user_plan, args.interviews.resolve(), root / "data" / "interview_clips.json",
                                    out, root / "data" / "interviews",
@@ -270,7 +285,8 @@ def main():
         for t, cid, d in placed:
             print(f"  환자 인터뷰 {cid}: {t:.1f}초에 {d:.1f}초")
     else:
-        render.render(src, tl, ass, sfx, out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs)
+        render.render(src, tl, ass, sfx, out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs,
+                      pip=args.pip or bool(plan.get("pip")))
     print(f"완료: {out}  ({(time.time() - t0) / 60:.1f}분 걸림)")
 
 

@@ -195,3 +195,71 @@ def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: l
         c.out_start = snap(t)
         t += c.dur
     return n
+
+
+SNAP_FWD = 0.5    # 클립 끝을 소리 골짜기까지 미는 최대 길이 (초)
+SNAP_BACK = 0.3   # 클립 시작을 소리 골짜기까지 당기는 최대 길이
+SNAP_LOUD = 18    # 바닥 잡음보다 이만큼(dB) 크면 '소리 한가운데서 잘렸다'고 본다
+SNAP_JOIN = 0.8   # 골짜기가 없으면 다음 클립까지 이만큼 안이면 이어 붙인다
+SNAP_DROP = 8     # 골짜기가 지금 자리보다 이만큼 작아야 옮긴다
+
+
+def snap_quiet(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list) -> int:
+    """소리 한가운데서 잘린 이음매를 가까운 소리 골짜기(단어 사이)로 옮긴다 (2026-12-16 사용자: '왜 말을 다 잘라먹지').
+    전체 인식이 '이제·뭐' 같은 말을 빼먹으면 단어 사이 공백 컷이 그 말 한가운데에 떨어져 앞 단어 끝까지 잘렸다
+    (v1 이음매 69곳이 바닥+20dB 넘는 소리 위에서 끊김). 끝은 앞으로, 시작은 뒤로 골짜기를 찾되
+    다음에 쓰는 원본 구간과 계획 컷·군말 구간(0.12초 넘게)에는 들어가지 않는다."""
+    import numpy as np
+    env = np.asarray(env)
+    loud = floor_db + SNAP_LOUD
+    body = [c for c in tl.clips if c.kind in ("body", "hook")]
+    n = 0
+
+    def lvl(t):
+        k = int(round(t / hop))
+        return float(env[max(0, k - 1):k + 2].max()) if 0 <= k < len(env) else -120.0
+
+    for i, c in enumerate(tl.clips):
+        if c.kind not in ("body", "hook"):
+            continue
+        nxt = tl.clips[i + 1] if i + 1 < len(tl.clips) else None
+        if not (nxt is not None and nxt.joined) and lvl(c.src_end) > loud:
+            b = c.src_end
+            lim = b + SNAP_FWD
+            for x in body:
+                if x is not c and x.src_start >= b - 0.01:
+                    lim = min(lim, x.src_start - 0.03)
+            for a, z in hard_holes:
+                if a >= b - 0.01:
+                    lim = min(lim, a + 0.12)
+            k0, k1 = int(round(b / hop)), int(round(lim / hop))
+            k = k0 + int(np.argmin(env[k0:k1])) if k1 > k0 + 1 else -1
+            if k >= 0 and env[k] < lvl(b) - SNAP_DROP:
+                c.src_end = snap(k * hop + 0.02)
+                n += 1
+            elif nxt is not None and nxt.kind == c.kind and 0 < nxt.src_start - b <= SNAP_JOIN \
+                    and not any(a < nxt.src_start and b < z for a, z in hard_holes):
+                # 쉼 없이 이어 말한 짧은 말('이제·뭐')을 빼면 앞 단어 끝이 잘린다: 빼지 않고 이어 붙인다
+                c.src_end = nxt.src_start
+                nxt.joined = True
+                n += 1
+        if not c.joined and lvl(c.src_start) > loud:
+            a0 = c.src_start
+            lim = a0 - SNAP_BACK
+            for x in body:
+                if x is not c and x.src_end <= a0 + 0.01:
+                    lim = max(lim, x.src_end + 0.03)
+            for a, z in hard_holes:
+                if z <= a0 + 0.01:
+                    lim = max(lim, z - 0.12)
+            k0, k1 = int(round(lim / hop)), int(round(a0 / hop))
+            if k1 > k0 + 1:
+                k = k0 + int(np.argmin(env[k0:k1]))
+                if env[k] < lvl(a0) - SNAP_DROP:
+                    c.src_start = snap(k * hop)
+                    n += 1
+    t = 0.0
+    for c in tl.clips:
+        c.out_start = snap(t)
+        t += c.dur
+    return n
