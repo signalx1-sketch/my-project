@@ -396,8 +396,8 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     return out
 
 
-PIP_D = 300        # 얼굴 동그라미 지름 (1080p 기준 화면 높이 28%)
-PIP_MARGIN = (48, 64)  # 오른쪽, 아래 여백
+PIP_D = 230        # 얼굴 동그라미 지름 (1080p 기준 화면 높이 21%, 300은 카드 오른쪽 글자를 가렸다)
+PIP_MARGIN = (36, 40)  # 오른쪽, 아래 여백 (구석에 바짝)
 PIP_RING = 6       # 테두리 두께
 PIP_RING_RGB = (82, 183, 136)  # 더마허브 초록
 
