@@ -1,0 +1,46 @@
+{
+ "bg": {
+  "src": "deliverables/AI와_한의사/썸네일_배경_홀로그램.jpg",
+  "scale": 0.75,
+  "at": [
+   330,
+   280
+  ],
+  "dark": 1.1,
+  "blue": 0.5
+ },
+ "doc": {
+  "src": "deliverables/AI와_한의사/썸네일_원장님2_크롭.png",
+  "mask": "deliverables/AI와_한의사/썸네일_원장님2_누끼.png",
+  "h": 640,
+  "x": 660,
+  "y": 95
+ },
+ "tag": "AI시대",
+ "tag_dx": -230,
+ "quote": "메디컬 아니면 대학 왜 가나",
+ "big": [
+  [
+   "의치한약간 ",
+   "#FFE600"
+  ],
+  [
+   "메디컬 전망",
+   "white"
+  ]
+ ],
+ "y": 462,
+ "quote_size": 90,
+ "big_size": 126,
+ "hand": {
+  "lines": [
+   "강남개원 20년차",
+   "수능 0.1% 원장"
+  ],
+  "x": 770,
+  "y": 24,
+  "size": 60,
+  "color": "#3BE37A",
+  "angle": -3
+ }
+}
