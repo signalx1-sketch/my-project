@@ -1,0 +1,5 @@
+{"bg": {"src": "deliverables/AI와_한의사/썸네일_배경_홀로그램.jpg", "scale": 0.75, "at": [420, 330], "dark": 1.1, "blue": 0.5},
+ "doc": {"src": "deliverables/AI와_한의사/썸네일_원장님2_크롭.png", "mask": "deliverables/AI와_한의사/썸네일_원장님2_누끼.png", "h": 640, "x": 640, "y": 20},
+ "tag": "AI시대", "quote": "정시로 한의대 갈 바엔", "big": [["차라리 의대 가세요", "#FFE600"]],
+ "y": 455, "quote_size": 92, "big_size": 132,
+ "hand": {"lines": ["강남개원 20년차", "수능 0.1% 원장"], "x": 46, "y": 34, "size": 66, "color": "#3BE37A", "angle": -3}}
