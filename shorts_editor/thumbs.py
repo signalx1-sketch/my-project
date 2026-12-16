@@ -62,7 +62,7 @@ def _band(img: Image.Image, cy: int, half: int = 330) -> None:
 
 
 def make_thumb(out: Path, kicker: str, lines: list[str], bg: Path | None = None, ba: dict | None = None,
-               text_cy: int | None = None, style: str = "plain", shade: str = "top") -> Path:
+               text_cy: int | None = None, style: str = "plain", shade: str = "top", big: int | None = None) -> Path:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if ba:   # 롱폼 컷: 실제 치료 전·후를 화면 가득 (글씨 표시 없음 — 2026-12-11 사용자), 위쪽만 어둡게
         img = fill_ba(Path(ba["photo"]), ba.get("box"), ba.get("gap", 0.0), 0, ba.get("focus_y", 0.5))
@@ -81,7 +81,9 @@ def make_thumb(out: Path, kicker: str, lines: list[str], bg: Path | None = None,
     # 문구 모양은 편마다 돌려 씀 (2026-12-11 사용자: "썸네일은 다양하게 시도") — 편별 CTR로 비교
     #  plain: 노란 글씨 + 검은 테두리 / box: 노란 상자 위 검은 글씨 / num: 숫자 든 줄을 아주 크게
     if style == "num":
-        big = next((i for i, l in enumerate(lines) if any(c.isdigit() for c in l)), 0)
+        # 20번 커버(조건 빨간 띠 → 아주 큰 노란 한 줄 → 흰 행동 줄)가 잘 됨 — 숫자가 없으면 spec의 big으로 키울 줄 지정
+        if big is None:
+            big = next((i for i, l in enumerate(lines) if any(c.isdigit() for c in l)), 0)
         sizes = [min(300, _fit_font(l, 300, 1010).size) if i == big else min(130, _fit_font(l, 130, 1000).size)
                  for i, l in enumerate(lines)]
     else:
@@ -105,7 +107,7 @@ def make_thumb(out: Path, kicker: str, lines: list[str], bg: Path | None = None,
             d.rectangle([(W - w) / 2, y + 6, (W + w) / 2, y + lh - 6], fill=YELLOW)
             d.text((W / 2, y + lh / 2), l, font=f, fill=(0, 0, 0), anchor="mm")
         else:
-            col = (255, 255, 255) if style == "num" and z < 200 else YELLOW
+            col = (255, 255, 255) if style == "num" and z < 200 and z != max(sizes) else YELLOW
             d.text((W / 2, y + lh / 2), l, font=f, fill=col, anchor="mm", stroke_width=max(6, z // 20),
                    stroke_fill=(0, 0, 0))
         y += lh
@@ -125,7 +127,7 @@ def main() -> None:
             continue
         out = spec_path.parent / f"{s['no']}_{s['name']}_{a.suffix}.jpg"
         make_thumb(out, s["kicker"], s["lines"], bg=s.get("bg") and Path(s["bg"]), ba=s.get("ba"),
-                   text_cy=s.get("text_cy"), style=s.get("style", "plain"), shade=s.get("shade", "top"))
+                   text_cy=s.get("text_cy"), style=s.get("style", "plain"), shade=s.get("shade", "top"), big=s.get("big"))
         print(out)
 
 
