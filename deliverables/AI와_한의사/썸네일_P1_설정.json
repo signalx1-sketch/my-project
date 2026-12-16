@@ -31,26 +31,32 @@
  "stroke": 12,
  "stroke_color": "#111111",
  "lines": [
-  [
-   [
-    "AI 시대 ",
-    "white"
+  {
+   "parts": [
+    [
+     "AI시대 누가 ",
+     "white"
+    ],
+    [
+     "살아남을까?",
+     "box:#E8262B:white"
+    ]
    ],
-   [
-    "의치한약간",
-    "box:#E8262B:white"
-   ]
-  ],
-  [
-   [
-    "메디컬 ",
-    "white"
+   "size": 108
+  },
+  {
+   "parts": [
+    [
+     "의치한",
+     "#FFE600"
+    ],
+    [
+     " 메디컬 전망",
+     "white"
+    ]
    ],
-   [
-    "전망",
-    "#FFE600"
-   ]
-  ]
+   "size": 118
+  }
  ],
  "doc": {
   "src": "deliverables/AI와_한의사/썸네일_원장님4_크롭.png",
