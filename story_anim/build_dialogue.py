@@ -250,6 +250,29 @@ def doctor_frame(work, b):
     return bg.convert("RGB")
 
 
+class ClipReader:
+    """장면 움직임 컷(AI 영상)을 한 장씩 차례로 읽음 — 컷이 장면보다 짧으면 마지막 장면에서 멈춤."""
+
+    def __init__(self, path):
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(path), "-an", "-vf",
+                                   f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL)
+        self.n, self.last = -1, None
+
+    def frame(self, k):
+        while self.n < k:
+            buf = self.p.stdout.read(W * H * 3)
+            if len(buf) < W * H * 3:
+                break
+            self.last, self.n = buf, self.n + 1
+        return self.last
+
+    def close(self):
+        self.p.stdout.close()
+        self.p.kill()
+
+
 def photo_frame(base, b):
     """비포앤애프터: 흐린 배경 + 둥근 흰 카드 두 장(위 전·아래 후). '치료 전/후' 글씨는 넣지 않음."""
     from PIL import Image, ImageDraw, ImageFilter, ImageOps
@@ -328,18 +351,32 @@ def main():
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
                            "-pix_fmt", "yuv420p", str(work / "panel.mp4")], stdin=subprocess.PIPE)
     cache = {}
+    clips = {k: work / v for k, v in b.get("clips", {}).items()}
+    reader, cur, k0 = None, None, 0
     for n in range(frames):
         t = n / FPS
         li, key = state(t)
         dt = t - lines[li]["start"]
+        live = None
+        if key != cur:
+            if reader:
+                reader.close()
+            reader = ClipReader(clips[key]) if key in clips else None
+            cur, k0 = key, n
+        if reader:
+            raw = reader.frame(n - k0)
+            if raw:
+                live = shifted(Image.frombytes("RGB", (W, H), raw), b.get("scene_dy", {}).get(key, 0))
         dx = dy = 0
         if li in shake and 0 <= dt < .45 and key != "PHOTO":
             amp = 16 * (1 - dt / .45)
             dx, dy = rnd.uniform(-amp, amp), rnd.uniform(-amp, amp)
         role = lines[li]["role"]
         ck = (key, role, round(dx), round(dy), 0 <= dt < .12)
+        if live is not None:
+            ck = ("live", n)
         if ck not in cache:
-            fr = imgs[key].copy()
+            fr = live if live is not None else imgs[key].copy()
             if dx or dy:
                 fr = fit(fr.crop((int(16 + dx), int(16 + dy), int(W - 16 + dx), int(H - 16 + dy))), W, H)
             fr = fr.convert("RGBA")
@@ -353,6 +390,8 @@ def main():
                 cache.clear()
             cache[ck] = fr.convert("RGB").tobytes()
         ff.stdin.write(cache[ck])
+    if reader:
+        reader.close()
     ff.stdin.close()
     ff.wait()
 
