@@ -112,7 +112,7 @@ def assemble(work: Path, d: dict, b: dict):
                 al = json.loads(clip.with_suffix(".json").read_text(encoding="utf-8"))
                 ws = words_from_alignment(al, t_off=t)
             dd = dur(clip)
-            pieces.append((clip, t))
+            pieces.append((clip, t, 0.0))
             lines.append({"role": "DOCTOR", "start": t, "end": t + dd})
             for w in ws:
                 w["line"] = li
@@ -125,9 +125,14 @@ def assemble(work: Path, d: dict, b: dict):
         mp3 = td / f"take{take}_part{part}.mp3"
         meta = json.loads(mp3.with_suffix(".json").read_text(encoding="utf-8"))
         al = meta["alignment"]
+        # trim_lead_parts: 첫 단어 앞 숨소리·한숨([sighs])이 잡음처럼 들리는 조각은 첫 단어 직전부터 씀
+        ss = 0.0
+        if part in b.get("trim_lead_parts", []):
+            w0 = words_from_alignment(al, 0, None, 0)
+            ss = max(0.0, w0[0]["start"] - .08) if w0 else 0.0
         for seg in meta["voice_segments"]:
             role = meta["roles"][seg["dialogue_input_index"]]
-            ws = words_from_alignment(al, seg["character_start_index"], seg["character_end_index"], t)
+            ws = words_from_alignment(al, seg["character_start_index"], seg["character_end_index"], t - ss)
             s0 = ws[0]["start"] if ws else seg["start_time_seconds"] + t
             lines.append({"role": role, "start": s0, "end": ws[-1]["end"] if ws else seg["end_time_seconds"] + t})
             for w in ws:
@@ -135,19 +140,23 @@ def assemble(work: Path, d: dict, b: dict):
             words += ws
             li += 1
         n = len(meta["roles"])
-        dd = dur(mp3)
-        pieces.append((mp3, t))
+        dd = dur(mp3) - ss
+        pieces.append((mp3, t, ss))
         t += dd + gap
         part += 1
         k += n
     total = t - gap + b.get("tail", .7)
     # 조각마다 -14 LUFS로 맞춰 섞음 (원장님 실제 녹음과 생성 음성의 음량 차이 보정)
     ins, fc = [], []
-    for n, (p, t0) in enumerate(pieces):
+    for n, (p, t0, ss) in enumerate(pieces):
         g = -14.0 - loudness(p)
         ins += ["-i", p]
         ms = int(t0 * 1000)
-        fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g:.2f}dB,adelay={ms}|{ms}[p{n}]")
+        d_ = dur(p) - ss
+        # 조각 가장자리 딸깍·숨소리 꼬리를 막는 짧은 페이드
+        fc.append(f"[{n}:a]atrim=start={ss:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                  f"afade=t=in:d=0.03,afade=t=out:st={max(0, d_ - .05):.3f}:d=0.05,"
+                  f"volume={g:.2f}dB,adelay={ms}|{ms}[p{n}]")
     fc.append("".join(f"[p{n}]" for n in range(len(pieces))) +
               f"amix=inputs={len(pieces)}:normalize=0:duration=longest,apad=whole_dur={total:.3f}[out]")
     voice = work / "voice.wav"
