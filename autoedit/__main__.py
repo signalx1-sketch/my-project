@@ -255,7 +255,8 @@ def main():
 
     print("4/4 렌더링")
     if not args.no_beauty:  # 얼굴 피부만 부드럽고 밝게 (눈·안경·머리카락 경계는 그대로)
-        src = render.beautify_source(src, work, strong=args.beauty_max)
+        src = render.beautify_source(src, work, strong=args.beauty_max,
+                                      ranges=[(c.src_start, c.src_end) for c in tl.clips], jobs=args.jobs)
     user_plan = json.loads(Path(args.plan).read_text(encoding="utf-8")) if args.plan else {}
     if user_plan.get("interviews") and args.interviews:
         # 환자 인터뷰 클립은 본편을 다 만든 뒤 문장 사이에 끼워 넣는다 (목소리째 들어가서 본편이 뒤로 밀린다)

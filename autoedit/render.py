@@ -301,7 +301,7 @@ def face_mask(src: Path, work: Path, samples: int = 40) -> Path:
     return out
 
 
-def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
+def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | None = None, jobs: int = 4) -> Path:
     """원본 얼굴 영상에 피부 보정을 입힌 사본 (작업 폴더에 한 번 만들어 두고 다시 쓴다). strong: 최대 세기."""
     # 세기를 바꾸면 파일 이름도 바뀌게 (예전 세기 파일을 그대로 다시 쓰지 않게)
     tag = (f"max_b{round(BEAUTY_SKIN_MAX['br'] * 100)}g{round(BEAUTY_SKIN_MAX['g'] * 100)}a{BEAUTY_MAX_A}" if strong
@@ -312,10 +312,79 @@ def beautify_source(src: Path, work: Path, strong: bool = False) -> Path:
     print("  얼굴 피부 보정 (뽀샤시) 중...")
     tmp = out.with_suffix(".part.mp4")  # 중간에 끊기면 반쪽 파일을 다시 쓰지 않도록 다 만든 뒤에 이름을 바꾼다
     mask = face_mask(src, work)
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-loop", "1", "-i", str(mask), "-filter_complex",
-         BEAUTY_SKIN_VF.format(a=BEAUTY_MAX_A, **BEAUTY_SKIN_MAX) if strong
-         else BEAUTY_SKIN_VF.format(a=int(255 * BEAUTY_MIX), **BEAUTY_SKIN),
-         "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
+    vf = (BEAUTY_SKIN_VF.format(a=BEAUTY_MAX_A, **BEAUTY_SKIN_MAX) if strong
+          else BEAUTY_SKIN_VF.format(a=int(255 * BEAUTY_MIX), **BEAUTY_SKIN))
+    if not ranges:
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-loop", "1", "-i", str(mask), "-filter_complex", vf,
+             "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-c:a", "copy", str(tmp)])
+        tmp.replace(out)
+        return out
+    # 2026-12-16: 32분 60fps 원본 전체를 한 줄로 보정하니 2시간을 넘겼다. 편집에 쓰는 구간(ranges, 원본 초)만 보정하고
+    # 나머지는 보정 없이 같은 설정으로 인코딩해, 조각들을 4개씩 나란히 만든 뒤 이어 붙인다 (시각은 원본 그대로).
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate:format=duration",
+                        "-of", "default=nw=1:nk=1", str(src)], capture_output=True, text=True).stdout.split()
+    num, den = (int(x) for x in r[0].split("/"))
+    fps, total = num / den, float(r[1])
+    nfr = int(round(total * fps))
+    used = sorted((max(0, int((a - 1.0) * fps)), min(nfr, int(round((b + 1.0) * fps)))) for a, b in ranges)
+    merged = []
+    for a, b in used:
+        if merged and a <= merged[-1][1] + int(2 * fps):
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    segs, pos = [], 0
+    for a, b in merged:
+        if a > pos:
+            segs.append((pos, a, False))
+        segs.append((a, b, True))
+        pos = b
+    if pos < nfr:
+        segs.append((pos, nfr, False))
+    # 긴 조각은 나눠서 일을 고르게 (보정 조각 최대 90초)
+    step = int(90 * fps)
+    segs = [(x, min(x + step, b), f) for a, b, f in segs for x in range(a, b, step)]
+    sd = work / "beauty_segs"
+    sd.mkdir(exist_ok=True)
+    enc = ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p", "-r", f"{num}/{den}"]
+
+    # 얼굴 타원이 있는 네모만 잘라 보정하고 제자리에 덮는다 (1080p 전체에 bilateral을 걸면 실시간의 10배 넘게 걸렸다)
+    import cv2
+    m = cv2.imread(str(mask), cv2.IMREAD_GRAYSCALE)
+    ys, xs = np.nonzero(m > 1)
+    if len(xs):
+        x0, y0 = max(0, (xs.min() - 32) // 2 * 2), max(0, (ys.min() - 32) // 2 * 2)
+        x1, y1 = min(m.shape[1], xs.max() + 34), min(m.shape[0], ys.max() + 34)
+        cw, ch = (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
+        cmask = sd / "mask_crop.png"
+        cv2.imwrite(str(cmask), m[y0:y0 + ch, x0:x0 + cw])
+        cvf = (f"[0:v]split[full][fc];[fc]crop={cw}:{ch}:{x0}:{y0}[c0];"
+               + vf.replace("[0:v]", "[c0]").replace("[v]", "[bv]")
+               + f";[full][bv]overlay={x0}:{y0}:format=auto,format=yuv420p[v]")
+        mask, vf = cmask, cvf
+
+    def one(i):
+        a, b, f = segs[i]
+        o = sd / f"s{i:04d}_{int(f)}.mp4"
+        if o.exists():
+            return o
+        part = o.with_suffix(".part.mp4")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-threads", "2", "-ss", f"{a / fps:.6f}", "-i", str(src)]
+        if f:
+            cmd += ["-loop", "1", "-i", str(mask), "-filter_complex", vf,
+                    "-map", "[v]"]
+        else:
+            cmd += ["-map", "0:v"]
+        run(cmd + ["-frames:v", str(b - a)] + enc + [str(part)])
+        part.replace(o)
+        return o
+    print(f"  보정 조각 {len(segs)}개 (보정 {sum(b - a for a, b, f in segs if f) / fps / 60:.1f}분, 나머지는 그대로)")
+    with ThreadPoolExecutor(jobs) as ex:
+        files = list(ex.map(one, range(len(segs))))
+    lst = sd / "list.txt"
+    lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(src),
+         "-map", "0:v", "-map", "1:a", "-c", "copy", str(tmp)])
     tmp.replace(out)
     return out
 
