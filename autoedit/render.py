@@ -256,9 +256,10 @@ BEAUTY_SKIN_VF = ("[0:v]format=yuv444p,split=2[o][s];"
                   "[1:v]format=gray,scale=iw:ih,lut=y='val*{a}/255'[mk];"
                   "[sm][mk]alphamerge[sa];[o][sa]overlay=format=auto:shortest=1,format=yuv420p[v]")
 BEAUTY_SKIN = dict(ss=18, sr=0.10, gb=1.2, br=0.045, g=0.25)
-BEAUTY_SKIN_MAX = dict(ss=20, sr=0.08, gb=0.6, br=0.05, g=0.11)  # 2026-12-11 사용자: 얼굴이 아직 덜 밝다
-# 2026-12-12: br 0.07·g 0.14(얼굴 +25)는 '아주 강하다', 그보다 약간 약하게 → 얼굴 밝기 +18
-BEAUTY_MAX_A = 215
+BEAUTY_SKIN_MAX = dict(ss=18, sr=0.08, gb=0.5, br=0.045, g=0.10)  # 2026-12-11 사용자: 얼굴이 아직 덜 밝다
+# 2026-12-12: br 0.07·g 0.14(얼굴 +25)는 '아주 강하다', 그보다 약간 약하게 → 얼굴 밝기 +18 (br 0.05·g 0.11·a 215)
+# 2026-12-16 'AI와 한의사' v3: '보정이 너무 많이 들어갔다, 조금만 줄여' → br 0.045·g 0.10·a 200 (얼굴 +16 → +11)
+BEAUTY_MAX_A = 200
 
 
 def face_mask(src: Path, work: Path, samples: int = 40) -> Path:
@@ -308,7 +309,7 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     tag = (f"max_b{round(BEAUTY_SKIN_MAX['br'] * 100)}g{round(BEAUTY_SKIN_MAX['g'] * 100)}a{BEAUTY_MAX_A}" if strong
            else str(int(BEAUTY_MIX * 100)))
     out = work / f"beauty_face_{tag}.mp4"
-    cov = work / "beauty_segs" / "covered.json"   # 쓰는 구간만 보정했으면 그 범위(원본 초). 편집이 바뀌면 다시 본다
+    cov = work / "beauty_segs" / tag / "covered.json"   # 쓰는 구간만 보정했으면 그 범위(원본 초). 편집이 바뀌면 다시 본다
     if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
         if not ranges or not cov.exists():
             return out
@@ -352,6 +353,8 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     segs = [(x, min(x + step, b), f) for a, b, f in segs for x in range(a, b, step)]
     sd = work / "beauty_segs"
     sd.mkdir(exist_ok=True)
+    sdt = sd / tag
+    sdt.mkdir(exist_ok=True)
     enc = ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p", "-r", f"{num}/{den}"]
 
     # 얼굴 타원이 있는 네모만 잘라 보정하고 제자리에 덮는다 (1080p 전체에 bilateral을 걸면 실시간의 10배 넘게 걸렸다)
@@ -371,7 +374,9 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
 
     def one(i):
         a, b, f = segs[i]
-        o = sd / f"f{a}_{b}_{int(f)}.mp4"   # 프레임 범위로 이름 (편집이 바뀌어도 같은 조각만 다시 쓴다)
+        # 프레임 범위로 이름 (편집이 바뀌어도 같은 조각만 다시 쓴다). 보정 조각은 세기별 폴더에
+        # (2026-12-16: 세기를 바꿔도 예전 세기 조각을 다시 쓸 뻔했다)
+        o = (sdt if f else sd) / f"f{a}_{b}_{int(f)}.mp4"
         if o.exists():
             return o
         part = o.with_suffix(".part.mp4")
@@ -388,7 +393,7 @@ def beautify_source(src: Path, work: Path, strong: bool = False, ranges: list | 
     with ThreadPoolExecutor(jobs) as ex:
         files = list(ex.map(one, range(len(segs))))
     lst = sd / "list.txt"
-    lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
+    lst.write_text("".join(f"file '{f.relative_to(sd)}'\n" for f in files), encoding="utf-8")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(src),
          "-map", "0:v", "-map", "1:a", "-c", "copy", str(tmp)])
     tmp.replace(out)

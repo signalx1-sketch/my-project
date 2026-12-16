@@ -1,0 +1,86 @@
+{
+ "bg": {
+  "src": "deliverables/AI와_한의사/썸네일_배경_로봇.jpg",
+  "scale": 1.05,
+  "anchor": [
+   400,
+   300
+  ],
+  "at": [
+   300,
+   330
+  ],
+  "blur": 0,
+  "dark": 0.95,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.5,
+  260
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 440,
+ "gap": 1.1,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "align": "center",
+ "cx": 640,
+ "lines": [
+  {
+   "parts": [
+    [
+     "내 자식은 ",
+     "white"
+    ],
+    [
+     "한의대",
+     "box:#E8262B:white"
+    ],
+    [
+     " 보냅니다",
+     "white"
+    ]
+   ],
+   "size": 104
+  },
+  {
+   "parts": [
+    [
+     "단, ",
+     "white"
+    ],
+    [
+     "이 경우만",
+     "#FFE600"
+    ]
+   ],
+   "size": 124
+  }
+ ],
+ "doc": {
+  "src": "deliverables/AI와_한의사/썸네일_원장님_크롭.png",
+  "mask": "deliverables/AI와_한의사/썸네일_원장님_누끼.png",
+  "beauty": true,
+  "h": 700,
+  "x": 580,
+  "y": -20,
+  "fade_bottom": 0
+ },
+ "hand": {
+  "lines": [
+   "전 한의사협회 이사가",
+   "솔직히 말합니다"
+  ],
+  "x": 50,
+  "y": 36,
+  "size": 74,
+  "color": "#3BE37A",
+  "angle": -3
+ },
+ "size": 124
+}
