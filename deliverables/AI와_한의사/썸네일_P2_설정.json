@@ -1,0 +1,76 @@
+{
+ "bg": {
+  "src": "deliverables/AI와_한의사/썸네일_배경_여성PC.jpg",
+  "scale": 0.7,
+  "anchor": [
+   960.0,
+   540.0
+  ],
+  "at": [
+   600,
+   360
+  ],
+  "blur": 0,
+  "dark": 0.94,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.55,
+  250
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 478,
+ "align": "center",
+ "cx": 640,
+ "gap": 1.03,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "lines": [
+  [
+   [
+    "AI 시대 ",
+    "white"
+   ],
+   [
+    "의치한약간",
+    "box:#E8262B:white"
+   ]
+  ],
+  [
+   [
+    "메디컬 ",
+    "white"
+   ],
+   [
+    "전망",
+    "#FFE600"
+   ]
+  ]
+ ],
+ "doc": {
+  "src": "deliverables/AI와_한의사/썸네일_원장님4_크롭.png",
+  "mask": "deliverables/AI와_한의사/썸네일_원장님4_누끼.png",
+  "beauty": true,
+  "h": 572,
+  "x": 520,
+  "y": 8,
+  "fade_bottom": 0
+ },
+ "hand": {
+  "lines": [
+   "강남개원 20년차",
+   "수능 0.1% 원장"
+  ],
+  "x": 860,
+  "y": 10,
+  "size": 54,
+  "color": "#3BE37A",
+  "angle": 4
+ },
+ "size": 122
+}
