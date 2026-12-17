@@ -131,7 +131,8 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
             t = min(max(0.0, total - dur, min(photo_end, total)), total + 2.0 - dur)  # 덧붙이는 건 2초까지
             tail = max(tail, round(t + dur - total, 3))
         elif kind == "point":
-            make_point_card(c["title"], c["items"], path, numbered=c.get("numbered", True))
+            make_point_card(c["title"], c["items"], path, numbered=c.get("numbered", True),
+                            y0=int(c.get("y0", 490)))
             t = to_output_time(parts, float(c["at"]))
             if t is None:
                 continue
