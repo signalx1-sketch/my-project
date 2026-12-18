@@ -55,6 +55,24 @@ def write_transcript(analysis: dict, path: Path) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def opening_record(plan: ShortPlan, parts: list, words: list[dict], duration: float) -> dict:
+    """첫 2초 기록: 상단 문구, 결과 영상 0~3초에 나오는 말, 말이 시작되는 시각, 길이, 라벨."""
+    live = [p for p in parts if not getattr(p, "teaser", False)]
+    first = []
+    for w in words:
+        if not any(p.start <= w["start"] < p.end for p in live):
+            continue
+        t = to_output_time(parts, w["start"])
+        if t is not None and t < 3.0:
+            first.append((t, w["text"]))
+    first.sort()
+    return {"hook": plan.hook_text.replace("\n", " / "),
+            "first_3s": " ".join(x for _, x in first).strip(),
+            "speech_starts": round(first[0][0], 2) if first else None,
+            "duration": round(duration, 1),
+            "opening_type": plan.opening_type, "structure": plan.structure, "cover_form": plan.cover_form}
+
+
 def all_words(analysis: dict) -> list[dict]:
     return [w for s in analysis.get("transcript", []) for w in s["words"]]
 
@@ -160,6 +178,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
     cover = out.with_suffix(".jpg")
     cover_image(out, cover, at=min(0.6, total / 2))
     return {
+        "opening": opening_record(plan, parts, words, total + tail),
         "index": index,
         "file": out.name,
         "cover": cover.name,

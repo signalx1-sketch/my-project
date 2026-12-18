@@ -39,6 +39,10 @@ class ShortPlan:
     ig_fill: list[float] = field(default_factory=list)
     # 인스타 전용 카드 (igcards.py): {"kind": "cover"|"save"|"comment", "at": 원본 시각, ...}
     ig_cards: list[dict] = field(default_factory=list)
+    # 성과 분석용 라벨 (시트 S·T열과 맞춤): 첫 문장 유형(결론·질환명·질문·우화·통계), 구조 코드(SH-1 등), 커버 형태
+    opening_type: str = ""
+    structure: str = ""
+    cover_form: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
