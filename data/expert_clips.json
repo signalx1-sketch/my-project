@@ -254,5 +254,37 @@
   "ko": "AI와 디지털로 환자와 의사의 관계를 되살려야 합니다. 가장 큰 걸음은 시간이라는 선물입니다. 환자와 더 오래 함께하며 이야기를 들을 시간이죠.",
   "video": "expert_TVjUlcLVVEM.mp4",
   "status": "영상 받기 전"
+ },
+ {
+  "id": "ex17",
+  "youtube": "5Yw_m-fXAkw",
+  "url": "https://youtu.be/5Yw_m-fXAkw?t=146",
+  "name": "찰리 던",
+  "affiliation": "피부과 전문의 · 미국피부과학회(AAD) 공식 영상",
+  "source": "American Academy of Dermatology",
+  "date": "2026.02.06",
+  "start": "2:26",
+  "end": "2:47",
+  "topic": "각질 제거는 강할수록 드물게, 지나치면 붉어지고 자극",
+  "en": "How often you exfoliate depends on your skin type and your exfoliation method... Generally, the more aggressive the exfoliation, the less often it needs to be done. Be careful not to over-exfoliate as this could lead to skin that is red and irritated.",
+  "ko": "각질 제거를 얼마나 자주 할지는 피부 타입과 방법에 따라 다릅니다. 보통 각질 제거가 강할수록 더 드물게 해야 합니다. 지나치게 하면 피부가 붉어지고 자극받을 수 있습니다.",
+  "video": "expert_5Yw_m-fXAkw.mp4",
+  "note": "파일은 원본 138~178초 구간(vidIQ trim). 영어 자막이 구워져 있어 band 832. 속건조_세가지 v2에 사용"
+ },
+ {
+  "id": "ex18",
+  "youtube": "biIzSPOEQgQ",
+  "url": "https://youtu.be/biIzSPOEQgQ?t=30",
+  "name": "프리타 아가왈",
+  "affiliation": "피부과 전문의 · 미국피부과학회(AAD) 공식 영상",
+  "source": "American Academy of Dermatology",
+  "date": "2026.01.02",
+  "start": "0:30",
+  "end": "0:43",
+  "topic": "씻은 뒤 두드려 말리고 몇 분 안에 보습",
+  "en": "After your shower or bath, gently pat your skin dry. Within a few minutes of drying off, apply moisturizer to your skin. Moisturizers work by trapping existing moisture in your skin.",
+  "ko": "씻고 난 뒤에는 가볍게 두드려 말리세요. 물기를 말리고 몇 분 안에 보습제를 바르세요. 보습제는 피부에 이미 있는 수분을 가둡니다.",
+  "video": "expert_biIzSPOEQgQ.mp4",
+  "note": "파일은 원본 0~52초 구간(vidIQ trim). band 832. 속건조_세가지 v2에 사용"
  }
 ]

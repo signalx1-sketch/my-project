@@ -129,8 +129,14 @@ def _clip_ass(clip: dict, words: list[dict], ass_path: Path):
                                     "Style: IvSrc,Pretendard,26,&H00E0E0E0,&H00E0E0E0,&H60101010,&H60101010,0,0,0,0,"
                                     "100,100,0,0,3,8,0,9,48,48,40,1\n\n[Events]")
     dur = clip["end"] - clip["start"]
-    ev = [f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvTag,,0,0,0,,{subtitles.esc(clip.get('tag', LABEL_PREFIX))}",
-          f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSub,,0,0,0,,{subtitles.esc(clip.get('label', ''))}"]
+    # "band": 원본에 구워진 외국어 자막 띠를 어두운 띠(y=band 아래)로 덮고, 그 안 윗줄에 이름표, 아랫줄에 번역 자막을 둔다.
+    # 이름표가 왼쪽 위 얼굴을 가리는 영상(AAD)에서 쓴다 (2026-12-21 속건조 편)
+    band = int(clip.get("band", 0))
+    tag_pos = f"{{\\an7\\pos(64,{band + 30})}}" if band else ""
+    lab_pos = f"{{\\an7\\pos({64 + 44 * len(clip.get('tag', LABEL_PREFIX)) + 40},{band + 34})}}" if band else ""
+    cap_pos = f"{{\\an2\\pos(960,{min(1056, band + 190)})}}" if band else ""
+    ev = [f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvTag,,0,0,0,,{tag_pos}{subtitles.esc(clip.get('tag', LABEL_PREFIX))}",
+          f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSub,,0,0,0,,{lab_pos}{subtitles.esc(clip.get('label', ''))}"]
     if clip.get("source"):  # 석학 인용 출처 (오른쪽 위)
         ev.append(f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSrc,,0,0,0,,{subtitles.esc('출처: ' + clip['source'])}")
     for i, ln in enumerate(lines):
@@ -138,7 +144,7 @@ def _clip_ass(clip: dict, words: list[dict], ass_path: Path):
         nxt = lines[i + 1][0].s if i + 1 < len(lines) else dur
         end = min(dur, nxt, ln[-1].e + 0.25)  # 다음 줄과 겹쳐 두 줄이 뜨지 않게
         ev.append(f"Dialogue: 1,{subtitles.ts(max(0, ln[0].s))},{subtitles.ts(end)},Cap,,0,0,0,,"
-                  f"{subtitles.esc(text.rstrip('.,'))}")
+                  f"{cap_pos}{subtitles.esc(text.rstrip('.,'))}")
     ass_path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
@@ -161,7 +167,9 @@ def _render_clip(clip: dict, lib: Path, words_dir: Path, gain_db: float, out: Pa
     # "vstart": 말은 start부터 쓰되 화면은 vstart부터 (원본이 그 사이에 앞 장면에서 넘어가는 중이면, 새 장면 첫 프레임을 멈춰 채운다. 2026-12-02)
     vs = max(0.0, float(clip.get("vstart", clip["start"])) - clip["start"])
     hold = f"trim=start={vs:.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration={vs:.3f}," if vs > 0 else ""
-    vf = (f"{hold}{crop}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,fps=30,"
+    band = int(clip.get("band", 0))
+    cover = f"drawbox=x=0:y={band}:w=1920:h={1080 - band}:color=0x101412@1:t=fill," if band else ""
+    vf = (f"{hold}{crop}scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,fps=30,{cover}"
           f"ass={ass}:fontsdir={Path(__file__).resolve().parent.parent / 'assets' / 'fonts'},"
           f"fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.3f}:d={FADE}")
     af = (f"aresample=48000,aformat=channel_layouts=stereo,volume={gain_db:.2f}dB,"
@@ -330,9 +338,10 @@ def _write_srt(work: Path, cuts_at: list, real_dur: dict, srt: Path) -> None:
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     ivs = []   # (본편 시각, 이 자리에 들어간 클립들 [(길이, 글)])
     for i, (t, group) in enumerate(cuts_at):
-        ivs.append((t, [(real_dur.get((i, j), c["end"] - c["start"]), c.get("text", "")) for j, c in enumerate(group)]))
+        ivs.append((t, [(real_dur.get((i, j), c["end"] - c["start"]), c.get("text", ""), c.get("subs") or [])
+                        for j, c in enumerate(group)]))
     def out_t(x):   # 본편 시각 → 최종 시각 (그 앞에 들어간 인터뷰 길이만큼 밀림)
-        return x + sum(sum(d for d, _ in g) for t, g in ivs if t <= x + 1e-6)
+        return x + sum(sum(d for d, _, _ in g) for t, g in ivs if t <= x + 1e-6)
     rows = []
     for line in (work / "subs.ass").read_text(encoding="utf-8").splitlines():
         if not line.startswith("Dialogue:"):
@@ -347,11 +356,13 @@ def _write_srt(work: Path, cuts_at: list, real_dur: dict, srt: Path) -> None:
     shift = 0.0
     for t, g in ivs:
         at = t + shift
-        for d, txt in g:
-            if txt:
+        for d, txt, subs in g:
+            if subs:   # 석학 인용: 번역 자막 줄을 그대로 넣는다 (2026-12-21)
+                rows += [(at + a, at + min(b, d), s) for a, b, s in subs if a < d]
+            elif txt:
                 rows.append((at, at + d, txt))
             at += d
-        shift += sum(d for d, _ in g)
+        shift += sum(d for d, _, _ in g)
     rows.sort()
     with open(srt, "w", encoding="utf-8") as f:
         for n, (a, b, txt) in enumerate(rows, 1):
