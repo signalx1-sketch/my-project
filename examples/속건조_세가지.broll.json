@@ -82,7 +82,7 @@
   "asset": "영상_세면대_앰플세럼크림_겹겹이_바르다_따끔.mp4",
   "mode": "full",
   "keep": true,
-  "len": 2.8
+  "len": 3.0
  },
  {
   "at": 30,
@@ -99,8 +99,8 @@
   "keep": true
  },
  {
-  "at": 34,
-  "offset": 0.0,
+  "at": 33,
+  "offset": 6.2,
   "asset": "자료-ai클립/영상_밝은욕실_고체비누_거품내어_볼_문지르는_여성_minimax.mp4",
   "mode": "full",
   "keep": true,
@@ -126,14 +126,6 @@
   "asset": "영상_코_피부_각질_만지는_여성_클로즈업.mp4",
   "mode": "full",
   "keep": true
- },
- {
-  "at": 46,
-  "offset": 0.0,
-  "asset": "영상_붉은볼에_스크럽_문지르는_여성.mp4",
-  "mode": "full",
-  "keep": true,
-  "len": 2.6
  },
  {
   "at": 48,
@@ -201,14 +193,15 @@
   "asset": "자료-ai클립/영상_밝은화장대_앰플병_들고_걱정_슬립원피스_grok.mp4",
   "mode": "full",
   "keep": true,
-  "len": 2.3
+  "len": 3.2
  },
  {
   "at": 83,
   "offset": 0.0,
   "asset": "영상_벽달력_날짜에_동그라미_치는_여성.mp4",
   "mode": "full",
-  "keep": true
+  "keep": true,
+  "len": 3.0
  },
  {
   "at": 91,
@@ -223,6 +216,7 @@
   "offset": 0.0,
   "asset": "영상_창가거울_볼_만지며_안도_미소_여성.mp4",
   "mode": "full",
-  "keep": true
+  "keep": true,
+  "len": 3.0
  }
 ]
