@@ -5121,5 +5121,60 @@
   "exclude": false,
   "author": "Edmond Dantès",
   "url": "https://www.pexels.com/video/people-working-using-their-laptop-8643568/"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_고체비누_거품내어_볼_문지르는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 욕실, 고체 비누로 거품 내어 볼을 문질러 세안하는 한국인 여성",
+  "tags": [
+   "wash"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_창가_손거울_화장_들뜬_볼_눌러보는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "창가, 손거울 보며 화장이 들뜬 볼을 눌러 보고 걱정하는 한국인 여성",
+  "tags": [
+   "worry"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_밝은화장대_필링패드로_볼_닦는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 화장대, 필링 패드(화장솜)로 볼을 닦아 내는 한국인 여성",
+  "tags": [
+   "product"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_수건으로_톡톡_눌러_닦는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 욕실, 세안 뒤 흰 수건으로 톡톡 눌러 물기를 닦는 한국인 여성",
+  "tags": [
+   "wash"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_밝은화장대_스포이드_수분앰플_볼에_바르는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 화장대, 스포이드 수분 앰플을 볼에 바르며 걱정하는 한국인 여성",
+  "tags": [
+   "product"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
  }
 ]
