@@ -5176,5 +5176,27 @@
   "mood": "중립",
   "dur": 8,
   "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_클렌징오일_볼_문지르는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 욕실, 새틴 셔츠 한국인 여성이 클렌징 오일을 양 볼에 둥글게 문지름 (이중세안, 오일 세안)",
+  "tags": [
+   "product"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_밝은화장대_크림_향_맡는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 화장대, 꽃병 옆 실크 슬립 원피스 한국인 여성이 흰 크림 통 향을 맡음 (향 좋은 화장품, 향료)",
+  "tags": [
+   "product"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
  }
 ]
