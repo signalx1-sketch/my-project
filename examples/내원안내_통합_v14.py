@@ -33,7 +33,10 @@ INTRO_CUTS = [(26.91, 32.20),    # 원장 소개를 네이버에 제 이름 치�
               (176.25, 209.44),  # 대학병원 가서 나으면 좋고 … 그냥 일상 관리 잘 하시면 됩니다 (뒤 '일상 관리' 장과 겹침)
               (1265.16, 1272.69),  # 근데 다른 피부과에서도 안 나을 정도의 … 맞지 않습니다 (바로 뒤 문장과 같은 말)
               (1285.93, 1295.90)]  # 선크림 바르면 … 어떻게 해요? 세 질문
-CARD_FIX = (106.45, 113.75, 818, 434, 1108, 492, "엘리델·프로토픽")   # v10 시각, 카드 안 'Elidel·Protopic' 자리
+CARD_FIX = (105.88, 113.75, 818, 434, 1108, 492, "엘리델·프로토픽")   # v10 시각, 카드 안 'Elidel·Protopic' 자리
+# 인터뷰 뒤 v10으로 돌아오는 곳이 카드가 뒤집히며 들어오는 중간이면, 다 들어온 카드 한 장면을 검정에서 띄워 그 동안을 덮는다
+# (v10 시작, 멈춘 장면을 뽑을 v10 시각, 덮기 끝 v10 시각). 2026-12-23 사용자: '1:57 화면 전환이 이상하다'
+STILLS = [(105.88, 107.0, 106.6)]
 FACE_SRC = "yt_E-j4Im05o9I.mp4"   # 어마어마한 홍조 주사피부염양 (얼굴공개)
 FACE_LABEL = "마스크·스테로이드 부작용 · 얼굴 공개 인터뷰"
 G1 = {"id": "v14g1", "video": FACE_SRC, "start": 0.0, "end": 3.75, "keep_h": 940, "mode": "video", "label": FACE_LABEL,
@@ -399,6 +402,18 @@ def main(v10, lib, srt_in, subs25, case_dir, out):
             fc.append(f"[{n}:v]format=rgba,fade=t=in:d=0.25:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[cp{j}]")
             fc.append(f"[{cur}][cp{j}]overlay=x=(W-w)/2:y=318:enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[co{j}]")
             cur = f"co{j}"
+        for j, (t0, tf, t1) in enumerate(STILLS):
+            a = next((o for s, o, d in timeline if s[0] == "main" and abs(s[1] - t0) < 0.1), None)
+            if a is None:
+                continue
+            png = tmp / f"still_{j}.png"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{tf:.3f}", "-i", str(v10), "-frames:v", "1", str(png)], check=True)
+            b = out_t(t1)
+            n = inputs.count("-i")
+            inputs += ["-loop", "1", "-framerate", "30", "-t", f"{b - a:.3f}", "-i", str(png)]
+            fc.append(f"[{n}:v]format=yuv420p,fade=t=in:d=0.3,setpts=PTS-STARTPTS+{a:.3f}/TB[sp{j}]")
+            fc.append(f"[{cur}][sp{j}]overlay=0:0:enable='between(t,{a - 0.04:.3f},{b:.3f})':eof_action=pass[so{j}]")
+            cur = f"so{j}"
         for j, (png, a, b, x, y) in enumerate(wall):
             n = inputs.count("-i")
             inputs += ["-loop", "1", "-framerate", "30", "-t", f"{b - a:.3f}", "-i", str(png)]
