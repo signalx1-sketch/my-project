@@ -1,0 +1,157 @@
+[
+ {
+  "hook": 0,
+  "offset": 0.0,
+  "len": 5.0,
+  "asset": "영상_얼굴_홍조_화장품_당황한_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 0,
+  "offset": 2.81,
+  "asset": "영상_화장대_화장품_고르는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 1,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_밝은창가_화장품병_상자에_정리하는_걱정스러운_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 6,
+  "offset": 2.09,
+  "asset": "자료-ai클립/영상_밝은욕실_클렌징오일_볼_문지르는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 9,
+  "offset": 0.0,
+  "asset": "영상_세면대_클렌저_덜어_세안_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 12,
+  "offset": 1.71,
+  "asset": "자료-ai클립/영상_세안후_볼_화끈거려_손바닥_대는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 13,
+  "offset": 0.0,
+  "asset": "영상_볼에_크림_바르는_여성_거울.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 15,
+  "offset": 0.0,
+  "asset": "영상_미지근한물_문지르지않고_세안하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 16,
+  "offset": 1.23,
+  "asset": "자료-ai클립/영상_밝은화장대_크림_향_맡는_여성_minimax.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 17,
+  "offset": 1.25,
+  "asset": "영상_욕실_오일_손에_바르는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 21,
+  "offset": 1.09,
+  "asset": "영상_세안후_볼코_붉어져_눈감는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 22,
+  "offset": 3.39,
+  "asset": "영상_화장대_라벨없는_화장품_뒤집어보는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 24,
+  "offset": 0.0,
+  "asset": "자료-ai클립/영상_밝은화장대_앰플병_들고_걱정_슬립원피스_grok.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 25,
+  "offset": 0.0,
+  "asset": "영상_세면대_앰플세럼크림_겹겹이_바르다_따끔.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 27,
+  "offset": 1.95,
+  "asset": "영상_화장솜_토너_볼_닦는_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 28,
+  "offset": 2.71,
+  "asset": "영상_볼에_세럼_바르는_여성_미소.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 29,
+  "offset": 0.0,
+  "asset": "영상_욕실_샴푸_세안제_크림_나란히_세우는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 33,
+  "offset": 1.17,
+  "asset": "영상_욕실_손에_크림_덜어_미소짓는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 35,
+  "offset": 1.09,
+  "asset": "영상_크림_통_들고_볼에_바르는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 37,
+  "offset": 0.0,
+  "asset": "영상_세안_후_미소_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 38,
+  "offset": 2.47,
+  "asset": "영상_욕실_거울_앞_크림_바르는_여성_미소.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 39,
+  "offset": 0.0,
+  "asset": "영상_거울_앞_튜브_크림_짜는_여성_미소.mp4",
+  "mode": "full",
+  "keep": true
+ }
+]
