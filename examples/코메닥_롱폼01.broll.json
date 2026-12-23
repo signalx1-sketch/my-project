@@ -3,13 +3,13 @@
   "hook": 0,
   "offset": 0.0,
   "len": 5.0,
-  "asset": "영상_얼굴_홍조_화장품_당황한_여성.mp4",
+  "asset": "영상_세면대_앰플세럼크림_겹겹이_바르다_따끔.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 0,
-  "offset": 2.81,
+  "offset": 0.0,
   "asset": "영상_화장대_화장품_고르는_여성.mp4",
   "mode": "full",
   "keep": true
@@ -22,22 +22,43 @@
   "keep": true
  },
  {
-  "at": 6,
-  "offset": 2.09,
+  "at": 2,
+  "offset": 0.0,
+  "asset": "영상_거울_앞_튜브_크림_짜는_여성_미소.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 5,
+  "offset": 2.55,
+  "asset": "영상_얼굴_홍조_화장품_당황한_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 7,
+  "offset": 0.0,
   "asset": "자료-ai클립/영상_밝은욕실_클렌징오일_볼_문지르는_여성_minimax.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 9,
-  "offset": 0.0,
+  "at": 8,
+  "offset": 1.93,
   "asset": "영상_세면대_클렌저_덜어_세안_홍조_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
+  "at": 10,
+  "offset": 0.0,
+  "asset": "영상_피부_장벽_수분_보습_vs_건조_도식.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 12,
-  "offset": 1.71,
+  "offset": 0.0,
   "asset": "자료-ai클립/영상_세안후_볼_화끈거려_손바닥_대는_여성_minimax.mp4",
   "mode": "full",
   "keep": true
@@ -57,29 +78,36 @@
   "keep": true
  },
  {
-  "at": 16,
-  "offset": 1.23,
+  "at": 17,
+  "offset": 0.0,
   "asset": "자료-ai클립/영상_밝은화장대_크림_향_맡는_여성_minimax.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 17,
-  "offset": 1.25,
+  "at": 19,
+  "offset": 0.0,
   "asset": "영상_욕실_오일_손에_바르는_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
+  "at": 20,
+  "offset": 0.0,
+  "asset": "영상_볼에_크림_바르는_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 21,
-  "offset": 1.09,
+  "offset": 0.0,
   "asset": "영상_세안후_볼코_붉어져_눈감는_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 22,
-  "offset": 3.39,
+  "offset": 0.0,
   "asset": "영상_화장대_라벨없는_화장품_뒤집어보는_여성.mp4",
   "mode": "full",
   "keep": true
@@ -94,21 +122,28 @@
  {
   "at": 25,
   "offset": 0.0,
-  "asset": "영상_세면대_앰플세럼크림_겹겹이_바르다_따끔.mp4",
+  "asset": "영상_볼에_세럼_바르는_여성_미소.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 26,
+  "offset": 0.0,
+  "asset": "영상_거울_앞_수건_여성_얼굴_홍조_만지기.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 27,
-  "offset": 1.95,
+  "offset": 0.0,
   "asset": "영상_화장솜_토너_볼_닦는_홍조_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 28,
-  "offset": 2.71,
-  "asset": "영상_볼에_세럼_바르는_여성_미소.mp4",
+  "offset": 0.0,
+  "asset": "영상_크림_통_들고_볼에_바르는_여성.mp4",
   "mode": "full",
   "keep": true
  },
@@ -120,21 +155,35 @@
   "keep": true
  },
  {
+  "at": 31,
+  "offset": 0.0,
+  "asset": "영상_욕실_세면대_세안_홍조_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 32,
+  "offset": 0.0,
+  "asset": "영상_피부_위_젤_크림_방울_클로즈업.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 33,
-  "offset": 1.17,
+  "offset": 0.0,
   "asset": "영상_욕실_손에_크림_덜어_미소짓는_여성.mp4",
   "mode": "full",
   "keep": true
  },
  {
   "at": 35,
-  "offset": 1.09,
-  "asset": "영상_크림_통_들고_볼에_바르는_여성.mp4",
+  "offset": 0.0,
+  "asset": "영상_욕실_거울_앞_크림_바르는_여성_미소.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 37,
+  "at": 36,
   "offset": 0.0,
   "asset": "영상_세안_후_미소_홍조_여성.mp4",
   "mode": "full",
@@ -142,15 +191,15 @@
  },
  {
   "at": 38,
-  "offset": 2.47,
-  "asset": "영상_욕실_거울_앞_크림_바르는_여성_미소.mp4",
+  "offset": 0.0,
+  "asset": "영상_얼굴_감싸는_여성_세안_후.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 39,
+  "at": 41,
   "offset": 0.0,
-  "asset": "영상_거울_앞_튜브_크림_짜는_여성_미소.mp4",
+  "asset": "영상_세면대_세안_목_만지는_여성.mp4",
   "mode": "full",
   "keep": true
  }
