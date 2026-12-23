@@ -67,26 +67,27 @@ def main():
     STROKE.update(w=cfg.get("stroke", 8), c=cfg.get("stroke_color", "#111111"))
     img = background(cfg["bg"])
 
-    d = cfg["doc"]
-    doc = Image.open(d["src"]).convert("RGB")
-    if d.get("beauty"):
-        doc = beautify(doc)
-    # 누끼 바깥의 옅은 회색은 상자 테두리처럼 비치니 잘라 낸다
-    mask = Image.open(d["mask"]).convert("L").point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.GaussianBlur(1.2))
-    s = d["h"] / doc.height
-    doc = doc.resize((round(doc.width * s), d["h"]), Image.LANCZOS)
-    mask = mask.resize(doc.size, Image.LANCZOS)
-    if d.get("fade_bottom"):  # 아래가 잘린 경계선이 안 보이게 아래쪽을 서서히 지운다 (2026-11-30)
-        fh = int(doc.height * d["fade_bottom"])
-        g = Image.linear_gradient("L").rotate(180).resize((doc.width, fh))
-        fade = Image.new("L", doc.size, 255); fade.paste(g, (0, doc.height - fh))
-        from PIL import ImageChops
-        mask = ImageChops.multiply(mask, fade)
-    # 원장님 뒤 은은한 그림자로 배경과 떼어 놓는다
-    sh = Image.new("L", img.size, 0)
-    sh.paste(mask, (d["x"] + 10, d["y"] + 10))
-    img = Image.composite(Image.new("RGB", img.size, "black"), img, sh.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * 0.55))
-    img.paste(doc, (d["x"], d["y"]), mask)
+    d = cfg.get("doc")  # 원장님 없는 채널(코메닥)은 doc을 빼면 사진만 깐다 (2026-12-23)
+    if d:
+        doc = Image.open(d["src"]).convert("RGB")
+        if d.get("beauty"):
+            doc = beautify(doc)
+        # 누끼 바깥의 옅은 회색은 상자 테두리처럼 비치니 잘라 낸다
+        mask = Image.open(d["mask"]).convert("L").point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.GaussianBlur(1.2))
+        s = d["h"] / doc.height
+        doc = doc.resize((round(doc.width * s), d["h"]), Image.LANCZOS)
+        mask = mask.resize(doc.size, Image.LANCZOS)
+        if d.get("fade_bottom"):  # 아래가 잘린 경계선이 안 보이게 아래쪽을 서서히 지운다 (2026-11-30)
+            fh = int(doc.height * d["fade_bottom"])
+            g = Image.linear_gradient("L").rotate(180).resize((doc.width, fh))
+            fade = Image.new("L", doc.size, 255); fade.paste(g, (0, doc.height - fh))
+            from PIL import ImageChops
+            mask = ImageChops.multiply(mask, fade)
+        # 원장님 뒤 은은한 그림자로 배경과 떼어 놓는다
+        sh = Image.new("L", img.size, 0)
+        sh.paste(mask, (d["x"] + 10, d["y"] + 10))
+        img = Image.composite(Image.new("RGB", img.size, "black"), img, sh.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * 0.55))
+        img.paste(doc, (d["x"], d["y"]), mask)
 
     if cfg.get("shade_bottom"):  # 아래 글자 자리만 어둡게 (원장님 가운 위 흰 글자도 읽히게 원장님을 붙인 뒤에)
         st, al = cfg["shade_bottom"]
