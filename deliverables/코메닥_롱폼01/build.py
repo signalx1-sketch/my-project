@@ -85,7 +85,7 @@ th{{font-size:13px;color:var(--mut);font-weight:600}}
 <table>{flow_html}</table>
 
 <h2>도입부 세 가지 안</h2>
-<p class="meta">고르신 안으로 원고 첫머리를 바꿉니다. 아래 원고는 A안으로 썼습니다.</p>
+<p class="meta">추천은 A안입니다. 우리 쇼츠에서 가장 잘된 "흔한 행동 뒤집기" 첫 문장과 같은 틀이고, 확인할 사실이 없어 바로 만들 수 있습니다. B안은 레퍼런스에서 가장 강한 틀이지만 원장님 실제 습관이어야 쓸 수 있습니다. 아래 원고는 A안으로 썼습니다.</p>
 {intro_html}
 
 <h2>전체 원고 (A안)</h2>
@@ -96,6 +96,15 @@ th{{font-size:13px;color:var(--mut);font-weight:600}}
 <p class="meta">도입부는 위 세 가지 안에 적었습니다. 장치는 문단마다 한두 개만 쓰고, 나머지 문장은 쉽게 흘러가게 두었습니다.</p>
 {body_tables}
 
+<h2>논문 카드</h2>
+<div class="sum"><dl>
+<dt>띄울 문장</dt><dd>"화장품 때문에 생기는 알레르기에서 가장 흔한 원인이 바로 향료라고 논문에서도 정리돼 있어요."</dd>
+<dt>카드 한국어</dt><dd class="big">화장품 알레르기의 가장 흔한 원인<br>= <span style="color:var(--acc)">향료</span><br><span style="font-size:15px;font-weight:400">천연 성분도 예외 아님</span></dd>
+<dt>원문</dt><dd>González-Muñoz P, Conde-Salazar L, Vañó-Galván S. Allergic contact dermatitis caused by cosmetic products. <i>Actas Dermosifiliogr</i> 2014;105(9):822-32. <a href="https://doi.org/10.1016/j.ad.2013.12.018">doi:10.1016/j.ad.2013.12.018</a><br>
+<span class="meta">"Fragrances are the most common cause of allergy to cosmetics, followed by preservatives and hair dyes; however, all components, including natural ingredients, should be considered potential sensitizers."</span></dd>
+<dt>함께 본 논문</dt><dd class="meta">Alinaghi F 외, Contact Dermatitis 2019 (일반 인구 메타분석: 접촉 알레르기 원인 1위 니켈, 2위 향료 혼합물) <a href="https://doi.org/10.1111/cod.13119">doi:10.1111/cod.13119</a>. 카드에는 쓰지 않고 참고로만 둡니다.</dd>
+</dl></div>
+
 <h2>참고한 영상과 데이터</h2>
 <div style="overflow-x:auto"><table><tr><th>틀</th><th>참고 제목</th><th>성과</th><th>가져온 곳</th></tr>{ref_html}</table></div>
 <p class="meta">출처: Drive 롱폼 레퍼런스 폴더 「2026-12-23_롱폼_아웃라이어_원장님공유_건강·피부_광역」, 본채널 쇼츠 수치(총괄 세션 정리). 주제는 따라 하지 않고 제목·도입 틀만 가져왔습니다.</p>
@@ -104,7 +113,7 @@ th{{font-size:13px;color:var(--mut);font-weight:600}}
 <ul class="note">
 <li><b>주황 문장 네 곳:</b> 원장님 실제 습관(B안 "저는 이중세안을 하지 않습니다"), 진료실 사례("범인이 매일 쓰던 토너"), 기간 약속("이 주만 지켜보세요"), 다음 편 예고. 모두 제가 지어 넣은 문장이라 사실과 맞는지 봐 주세요.</li>
 <li><b>길이:</b> 전달받은 기준은 3~4분에 900~1,300자였는데, 지난 환절기 편 실측(약 3,600자에 6분 10초)으로 보면 1,300자는 2분 20초 정도입니다. 그래서 1,500자 남짓으로 늘렸습니다. 4분에 가깝게 가려면 2,200자 정도가 필요합니다.</li>
-<li><b>근거 문장:</b> 이번 편은 논문을 인용하지 않았습니다. "향료는 피부가 가장 흔하게 반응하는 성분 중 하나"는 접촉피부염 연구에서 반복해 보고된 내용이라, 원하시면 그 문장에 논문 카드를 붙이겠습니다.</li>
+<li><b>근거 문장:</b> 향료 문장에 논문 카드 한 장을 붙였습니다(위 "논문 카드"). 이중세안·다섯 단계 문장은 원리 설명이라 카드를 붙이지 않았습니다.</li>
 <li><b>화면:</b> 생성형 장면(클렌징 오일로 세안, 향 좋은 크림 냄새 맡기, 화장품 뒷면 성분표, 다섯 병 늘어놓기)과 카드 위주로 만들 계획입니다. 자료 폴더의 세안·클렌저·성분표 읽는 영상도 쓸 수 있습니다.</li>
 </ul>
 </main>
