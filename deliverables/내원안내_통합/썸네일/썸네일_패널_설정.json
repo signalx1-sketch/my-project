@@ -1,0 +1,40 @@
+{
+ "before": "/tmp/claude-0/s/803802698624/scratchpad/nw/thumb/ba_before.jpg",
+ "after": "/tmp/claude-0/s/803802698624/scratchpad/nw/thumb/ba_after.jpg",
+ "crop": [
+  0,
+  0,
+  640,
+  720
+ ],
+ "circle": [
+  455,
+  440,
+  100
+ ],
+ "after_circle_dx": 0,
+ "arrow_y": 440,
+ "fx": {
+  "after": {
+   "bright": 1.03
+  }
+ },
+ "labels": {
+  "items": [
+   [
+    "치료 전",
+    "#C8141E"
+   ],
+   [
+    "11개월 후",
+    "#12924A"
+   ]
+  ],
+  "size": 42,
+  "y": 640
+ },
+ "tint": {
+  "before": "#5A0D12",
+  "after": "#103B22"
+ }
+}
