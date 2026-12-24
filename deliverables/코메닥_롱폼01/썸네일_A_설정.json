@@ -1,0 +1,9 @@
+{
+ "photo": {"src": "deliverables/코메닥_롱폼01/thumb/f2.jpg", "scale": 1.12, "anchor": [640, 300], "at": [640, 300]},
+ "shade": [{"dir": "bottom", "start": 0.5, "alpha": 240}],
+ "circle": {"box": [0, 330, 330, 520], "color": "#FF2020", "width": 9},
+ "texts": [
+  {"parts": [["비싼 거 사지 말고", "white"]], "x": 640, "y": 560, "size": 104, "align": "center", "stroke": 13},
+  {"parts": [["화장대에서 ", "white"], ["이 3개", "#FFE600"], ["부터 버리세요", "white"]], "x": 640, "y": 672, "size": 104, "align": "center", "stroke": 13}
+ ]
+}

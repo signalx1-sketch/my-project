@@ -1,0 +1,55 @@
+{
+ "bg": {
+  "src": "deliverables/코메닥_롱폼01/thumb/f2.jpg",
+  "scale": 1.05,
+  "anchor": [
+   640,
+   360
+  ],
+  "at": [
+   600,
+   320
+  ],
+  "blur": 0,
+  "dark": 0.95,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.5,
+  235
+ ],
+ "x": 40,
+ "y": 430,
+ "align": "center",
+ "cx": 640,
+ "gap": 1.03,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "size": 112,
+ "lines": [
+  [
+   [
+    "비싼 거 사지 말고",
+    "white"
+   ]
+  ],
+  [
+   [
+    "이 ",
+    "white"
+   ],
+   [
+    "3개",
+    "#FFE600"
+   ],
+   [
+    "부터 ",
+    "white"
+   ],
+   [
+    "버리세요",
+    "box:#E8262B:white"
+   ]
+  ]
+ ]
+}

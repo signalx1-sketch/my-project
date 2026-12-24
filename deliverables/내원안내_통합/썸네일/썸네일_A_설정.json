@@ -1,0 +1,61 @@
+{
+ "bg": {
+  "src": "/tmp/claude-0/s/803802698624/scratchpad/nw/thumb/panel.jpg",
+  "scale": 1.0,
+  "anchor": [
+   640,
+   360
+  ],
+  "at": [
+   640,
+   360
+  ],
+  "blur": 0,
+  "dark": 1.0,
+  "left_dark": 0
+ },
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 36,
+ "gap": 1.08,
+ "stroke": 12,
+ "stroke_color": "#111111",
+ "align": "center",
+ "lines": [
+  {
+   "parts": [
+    [
+     "스킨룩스 한의원 ",
+     "white"
+    ],
+    [
+     "내원전",
+     "box:#E8262B:white"
+    ]
+   ],
+   "fit": 1130
+  },
+  {
+   "parts": [
+    [
+     "진료 안내 ",
+     "white"
+    ],
+    [
+     "필수시청",
+     "#FFE600"
+    ]
+   ],
+   "fit": 1130
+  }
+ ],
+ "shade_top": [
+  0.5,
+  235
+ ],
+ "cx": 640
+}
