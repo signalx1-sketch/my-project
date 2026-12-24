@@ -1,0 +1,82 @@
+{
+ "bg": {
+  "src": "deliverables/환절기_고리/썸네일_생성_1.jpg",
+  "scale": 0.66,
+  "anchor": [
+   1100,
+   500
+  ],
+  "at": [
+   620,
+   300
+  ],
+  "blur": 0,
+  "dark": 1.0,
+  "left_dark": 0
+ },
+ "shade_bottom": [
+  0.6,
+  240
+ ],
+ "frame": {
+  "color": "#2F9E6E",
+  "width": 14,
+  "radius": 36
+ },
+ "x": 40,
+ "y": 478,
+ "gap": 1.06,
+ "stroke": 13,
+ "stroke_color": "#111111",
+ "align": "center",
+ "cx": 640,
+ "tag": "풀버전 · 38분 몰아보기",
+ "doc": {
+  "src": "deliverables/입주위염/썸네일_원장님3_크롭.png",
+  "mask": "deliverables/입주위염/썸네일_원장님3_누끼.png",
+  "beauty": true,
+  "h": 430,
+  "x": 870,
+  "y": 110,
+  "fade_bottom": 0.22
+ },
+ "hand": {
+  "lines": [
+   "피부과에서 포기한",
+   "환자만 보는 원장"
+  ],
+  "x": 930,
+  "y": 18,
+  "size": 50,
+  "color": "#3BE37A",
+  "angle": 4
+ },
+ "lines": [
+  {
+   "parts": [
+    [
+     "스테로이드 ",
+     "white"
+    ],
+    [
+     "없이",
+     "box:#E8262B:white"
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "parts": [
+    [
+     "아토피 ",
+     "white"
+    ],
+    [
+     "끝내는 법",
+     "#FFE600"
+    ]
+   ],
+   "size": 108
+  }
+ ]
+}
