@@ -232,7 +232,7 @@ def snap_quiet(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: lis
             for a, z in hard_holes:
                 if a >= b - 0.01:
                     lim = min(lim, a + 0.12)
-            k0, k1 = int(round(b / hop)), int(round(lim / hop))
+            k0, k1 = max(0, int(round(b / hop))), min(len(env), int(round(lim / hop)))
             k = k0 + int(np.argmin(env[k0:k1])) if k1 > k0 + 1 else -1
             if k >= 0 and env[k] < lvl(b) - SNAP_DROP:
                 c.src_end = snap(k * hop + 0.02)
@@ -252,7 +252,7 @@ def snap_quiet(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: lis
             for a, z in hard_holes:
                 if z <= a0 + 0.01:
                     lim = max(lim, z - 0.12)
-            k0, k1 = int(round(lim / hop)), int(round(a0 / hop))
+            k0, k1 = max(0, int(round(lim / hop))), min(len(env), int(round(a0 / hop)))   # 0초 앞·끝 뒤로 나가면 빈 구간 (2026-12-24)
             if k1 > k0 + 1:
                 k = k0 + int(np.argmin(env[k0:k1]))
                 if env[k] < lvl(a0) - SNAP_DROP:

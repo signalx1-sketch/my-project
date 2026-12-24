@@ -74,7 +74,7 @@ def _quiet_cut(video: Path, t: float, before: float = 0.4, after: float = 0.1, q
     return round(a0 + (k * n / 2 + n / 2) / 16000, 3)
 
 
-def _seam_cut(video: Path, t: float, tmp: Path) -> float:
+def _seam_cut(video: Path, t: float, tmp: Path, first: str = "") -> float:
     """끼울 자리 t 앞뒤 2초를 다시 받아 적어, t에 가장 가까운 낱말 사이 틈의 가장 조용한 곳을 돌려준다.
     문장 시작 시각은 원본 인식을 배속·컷으로 옮긴 추정치라 0.1초쯤 어긋나 앞말 끝('보실까요'의 '까요')을 먹었다 (2026-11-29)."""
     from . import transcribe
@@ -90,6 +90,14 @@ def _seam_cut(video: Path, t: float, tmp: Path) -> float:
     if not gaps:
         return _quiet_cut(video, t)
     g0, g1 = min(gaps, key=lambda g: abs((g[0] + g[1]) / 2 - t))
+    # 다음 문장 첫 낱말 바로 앞 틈이 가까이 있으면 그 틈을 쓴다 (2026-12-24: 바짝 붙은 '낫는 게 / 아니죠. 다른 하나는'에서
+    # 가장 가까운 틈이 '게'와 '아니죠' 사이라 인터뷰가 문장 가운데 끼었다)
+    key = re.sub(r"[^0-9A-Za-z가-힣]", "", first)[:2]
+    if key:
+        hit = [g for g, w in zip(gaps, words[1:]) if re.sub(r"[^0-9A-Za-z가-힣]", "", w["w"]).startswith(key)
+               and abs((g[0] + g[1]) / 2 - t) <= 1.0]
+        if hit:
+            g0, g1 = min(hit, key=lambda g: abs((g[0] + g[1]) / 2 - t))
     if abs((g0 + g1) / 2 - t) > 0.6:
         return _quiet_cut(video, t)
     mid = (g0 + g1) / 2
@@ -248,6 +256,11 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
     cat = {c["id"]: c for c in json.loads(catalog.read_text(encoding="utf-8"))}
     clips_tl = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
     starts = _sentence_starts(work)
+    firsts = {}
+    for line in (work / "sentences.txt").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\[(\d+)\] \([\d.]+s\) (\S+)", line)
+        if m:
+            firsts[int(m.group(1))] = m.group(2)
     target = _loudness(video)
     cuts_at = []
     for it in items:
@@ -269,7 +282,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         t = _out_time(starts[it["at"]], clips_tl)
         if t is None:
             continue
-        t = _seam_cut(video, t, Path(tempfile.mkdtemp()))   # 실제 낱말 사이 틈에서 자른다 (2026-11-29)
+        t = _seam_cut(video, t, Path(tempfile.mkdtemp()), firsts.get(it["at"], ""))   # 실제 낱말 사이 틈에서 자른다 (2026-11-29)
         if cuts_at and abs(cuts_at[-1][0] - t) < 0.01:   # 같은 자리에 적은 항목은 하나의 몽타주로 잇는다
             cuts_at[-1][1].extend(group)
         else:
@@ -352,6 +365,9 @@ def _write_srt(work: Path, cuts_at: list, real_dur: dict, srt: Path) -> None:
         text = re.sub(r"\{[^}]*\}", "", parts[9]).replace("\\N", "\n").replace("\\h", " ").strip()
         if text:
             a, b = sec(parts[1]), sec(parts[2])
+            seam = [t for t, _ in ivs if a < t <= min(b, a + 0.5)]
+            if seam:   # 자막이 이음매보다 조금 먼저 시작해도 인터뷰 뒤 문장이면 이음매 뒤에서 시작한다 (2026-12-24)
+                a = seam[0] + 0.001
             rows.append((out_t(a), out_t(a) + (b - a), text))
     shift = 0.0
     for t, g in ivs:

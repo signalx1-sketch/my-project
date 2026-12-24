@@ -109,6 +109,9 @@ def map_words(words: list[dict], tl: Timeline, fixes: dict[str, str]) -> list[Ou
             if best is None:
                 continue
             c = best
+            # 하이라이트 끝에 걸친 다음 문장 첫 낱말('그럼')은 소리가 안 들리는데 자막만 0.2초 비친다 (2026-12-24)
+            if kind == "hook" and w["e"] > c.src_end + 0.05 and w["s"] > c.src_end - 0.4:
+                continue
             s = c.to_out(max(w["s"], c.src_start))
             e = min(c.out_start + c.dur, c.to_out(w["e"]))
             out.append(OutWord(fix_text(w["w"], fixes), s, max(e, s + 0.05), c.kind))
