@@ -70,8 +70,9 @@ BROLL_HOOK = [
     {"hook": 0, "offset": 0.0, "len": 6.0, "asset": "영상_목욕탕_수증기_홍조_우는_여성_열감.mp4", "mode": "full", "keep": True},
 ]
 INTERVIEWS = [
-    {"at": "바르는 것마다 따갑다면", "clips": [{"video": "yt_3OG8AQ4MFe8.mp4", "start": 346.2, "end": 353.0, "label": "피부과·한의원 7곳 뒤 · 주사피부염", "keep_h": 770}]},
-    {"at": "세안 직후 몇 분만", "clips": [{"video": "yt_2NIz7f4crX0.mp4", "start": 16.6, "end": 24.5, "label": "스테로이드 10년 · 지루성 유사 부작용", "keep_h": 770}]},
+    # v2: 원본 큰 자막 띠가 보여 keep_h 700. 2번째(yt_2NIz7f4crX0)는 침대 화면만 8초라 뺌 (2026-12-25)
+    {"at": "바르는 것마다 따갑다면", "clips": [{"video": "yt_3OG8AQ4MFe8.mp4", "start": 346.2, "end": 354.9, "label": "피부과·한의원 7곳 뒤 · 주사피부염", "keep_h": 700,
+                                          "fix": {"자연수에": "자윤수액", "자연수에만": "자윤수액만", "일정하지": "일절 하지"}}]},
 ]
 
 FIX = {
