@@ -121,6 +121,11 @@ def main():
     for w in words:  # 통째로 잘린 군말 단어는 자막에도 안 나오게
         if any(a <= w["s"] + 0.05 and w["e"] - 0.06 <= b for a, b in drawls):
             w["drop"] = True
+        # 인식기 낱말 시각이 소리보다 일러 컷에 반만 걸친 군말('그러니까', '좀')은 소리는 잘렸는데 자막에 남는다 (2026-12-25).
+        # 낱말 가운데가 계획 컷 안이면 자막에서 뺀다. 그래도 남는 낱말은 계획 "sub_drop": [원본 초]로.
+        m = (w["s"] + w["e"]) / 2
+        if any(a <= m <= b for a, b in manual) or any(w["s"] <= t < w["e"] for t in plan.get("sub_drop", [])):
+            w["nosub"] = True
     cuts.HARD_HOLES = sorted(drawls)
     silences = sorted(set(silences) | set(nonspeech) | set(drawls))
     retakes = [i for i in cuts.find_retakes(sentences, words) if i not in set(plan.get("keep_sentences", []))]

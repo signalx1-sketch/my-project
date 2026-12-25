@@ -260,7 +260,7 @@ def main(work, pptx):
         "progress": {"labels": ["섞인 병", "바뀐 균", "스테로이드", "구별법"], "chapters": [1, 2, 3, 4]},
         "hook_text": "잘 듣던 연고가\n**왜 갑자기 안 들을까?**",
         "speed": [{"from": 0, "to": len(sents) - 1, "rate": 1.25}], "pip": True,
-        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [44], "interviews": INTERVIEWS,
+        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [44], "sub_drop": [390.6], "interviews": INTERVIEWS,
         "slide_max": {str(len(C)): 3.6, "04": 4.6, "11": 3.0, "21": 3.4, "26": 3.0, "35": 3.8, "38": 3.5, "40": 4.0, "43": 5.0},   # 긴 카드를 줄이고 뒤에 자료 (2026-12-25 전환 평균 5초 아래)
           # 마지막 카드는 끝 인터뷰 앞에서 끝낸다 (CTA 얼굴 위로 남지 않게)
     }

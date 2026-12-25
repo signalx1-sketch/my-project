@@ -93,7 +93,7 @@ def map_words(words: list[dict], tl: Timeline, fixes: dict[str, str]) -> list[Ou
     out: list[OutWord] = []
     clips = [c for c in tl.clips if c.kind != "bumper"]
     for w in words:
-        if is_filler(w["w"]) or w.get("drop"):
+        if is_filler(w["w"]) or w.get("drop") or w.get("nosub"):
             continue
         for kind in ("hook", "body"):  # 콜드 오픈에 쓰인 문장은 본편에도 한 번 더 나온다
             # 0.05초보다 짧게 인식된 낱말('안', '세')도 빠지지 않게 (2026-11-21: '조절이 안 되니까'가 '조절이 되니까'로 나옴)
