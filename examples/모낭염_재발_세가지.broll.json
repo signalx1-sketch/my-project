@@ -1,15 +1,15 @@
 [
  {
-  "at": 1,
+  "at": 5,
   "offset": 0.0,
-  "asset": "영상_연고튜브들_상자에_담아_정리하는_여성.mp4",
+  "asset": "영상_연고_튜브_쌓인_선반_볼에_연고_바르는_여성_구진.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 5,
-  "offset": 0.0,
-  "asset": "영상_연고_튜브_쌓인_선반_볼에_연고_바르는_여성_구진.mp4",
+  "at": 6,
+  "offset": 7.0,
+  "asset": "영상_욕실_거울_앞_볼_눌러보며_혼란스러운_여성.mp4",
   "mode": "full",
   "keep": true
  },
@@ -43,7 +43,7 @@
  },
  {
   "at": 23,
-  "offset": 0.0,
+  "offset": 0.55,
   "asset": "영상_다리_피부_긁는_수건_여성_가려움.mp4",
   "mode": "full",
   "keep": true
@@ -56,16 +56,23 @@
   "keep": true
  },
  {
-  "at": 30,
-  "offset": 0.0,
-  "asset": "영상_연고_바르고_가라앉았다_다시_붉어지는_여성.mp4",
+  "at": 34,
+  "offset": 1.95,
+  "asset": "자료-ai클립/영상_진료실책상_가방에서_연고튜브_네개_꺼내놓는_손_minimax.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 34,
-  "offset": 1.95,
-  "asset": "자료-ai클립/영상_진료실책상_가방에서_연고튜브_네개_꺼내놓는_손_minimax.mp4",
+  "at": 41,
+  "offset": 0.0,
+  "asset": "영상_연고튜브들_상자에_담아_정리하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 50,
+  "offset": 3.74,
+  "asset": "영상_말라세지아_곰팡이_현미경.mp4",
   "mode": "full",
   "keep": true
  },
@@ -92,7 +99,7 @@
  },
  {
   "at": 69,
-  "offset": 2.32,
+  "offset": 0.22,
   "asset": "영상_피부과_진료실_의사_컴퓨터_여성_환자.mp4",
   "mode": "full",
   "keep": true
@@ -105,9 +112,23 @@
   "keep": true
  },
  {
+  "at": 73,
+  "offset": 5.56,
+  "asset": "영상_욕실_거울_홍조_얼굴_걱정_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
   "at": 77,
   "offset": 0.0,
   "asset": "영상_진료실_의사에게_또박또박_질문하는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 78,
+  "offset": 0.0,
+  "asset": "영상_창가거울_볼_만지며_안도_미소_여성.mp4",
   "mode": "full",
   "keep": true
  },
@@ -129,6 +150,27 @@
   "at": 84,
   "offset": 0.0,
   "asset": "영상_진료실_의사에게_휴대폰_메모_보여주는_여성.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 87,
+  "offset": 4.6,
+  "asset": "영상_피부_위_세균_미생물_3D_클로즈업.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 87,
+  "offset": 9.28,
+  "asset": "영상_볼에_크림_바르는_여성_거울.mp4",
+  "mode": "full",
+  "keep": true
+ },
+ {
+  "at": 89,
+  "offset": 0.0,
+  "asset": "영상_연고_바르고_가라앉았다_다시_붉어지는_여성.mp4",
   "mode": "full",
   "keep": true
  }
