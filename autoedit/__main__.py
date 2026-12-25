@@ -124,7 +124,9 @@ def main():
         # 인식기 낱말 시각이 소리보다 일러 컷에 반만 걸친 군말('그러니까', '좀')은 소리는 잘렸는데 자막에 남는다 (2026-12-25).
         # 낱말 가운데가 계획 컷 안이면 자막에서 뺀다. 그래도 남는 낱말은 계획 "sub_drop": [원본 초]로.
         m = (w["s"] + w["e"]) / 2
-        if any(a <= m <= b for a, b in manual) or any(w["s"] <= t < w["e"] for t in plan.get("sub_drop", [])):
+        if any(a <= m <= b for a, b in manual):
+            w["drop"] = True  # 안 그러면 '작게 말한 낱말 되살리기'가 컷 안의 '좀'을 도로 살린다
+        if w.get("drop") or any(w["s"] <= t < w["e"] for t in plan.get("sub_drop", [])):
             w["nosub"] = True
     cuts.HARD_HOLES = sorted(drawls)
     silences = sorted(set(silences) | set(nonspeech) | set(drawls))

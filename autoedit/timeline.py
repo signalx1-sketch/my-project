@@ -173,6 +173,12 @@ def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: l
         if nxt is not None and nxt.joined:
             continue
         b = c.src_end
+        # 클립 끝이 이미 계획 컷·군말 구간 안에 들어가 있으면 (낱말 끝 시각이 컷 시작보다 조금 늦을 때) 구간 시작으로 당기고
+        # 늘리지 않는다 (2026-12-25: 여운 늘리기가 컷 안의 '좀'을 0.2~0.3초 도로 살렸다)
+        inside = [a for a, z in hard_holes if a < b <= z + 0.01 and a > c.src_start + 0.1]
+        if inside:
+            c.src_end = snap(max(inside))
+            continue
         later = [x for x in starts if x >= b - 0.01]
         limit = min(later[0] - 0.03 if later else 1e9, b + TAIL_MAX)
         for a, z in list(hard_holes) + list(nonspeech):
