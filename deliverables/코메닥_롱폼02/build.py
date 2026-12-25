@@ -6,25 +6,25 @@ def sents(lst, num0=1):
     for i,(t,role,why,fab) in enumerate(lst):
         rows+=f'<tr><td class="t{" fab" if fab else ""}">{e(t)}</td><td class="r">{e(role)}</td><td class="w">{e(why)}</td></tr>'
     return rows
-full=INTRO["A"][1]+[x for _,ss in BODY for x in ss]
+full=INTRO["B"][1]+[x for _,ss in BODY for x in ss]
 plain=" ".join(x[0] for x in full)
 n=len(plain)
 intro_html=""
 for k,(name,lst) in INTRO.items():
-    intro_html+=f'<div class="opt"><div class="oh"><b>{k}안</b> {e(name)}{" · 추천" if k=="A" else ""}</div><table>{sents(lst)}</table></div>'
+    intro_html+=f'<div class="opt"><div class="oh"><b>{k}안</b> {e(name)}{" · 채택" if k=="B" else ""}</div><table>{sents(lst)}</table></div>'
 body_tables=""
 for name,lst in BODY:
     body_tables+=f'<h3>{e(name)}</h3><table class="an">{sents(lst)}</table>'
-script_html="".join(f'<p class="{"fab" if fab else ""}">{e(t)}</p>' for t,_,_,fab in INTRO["A"][1])
+script_html="".join(f'<p class="{"fab" if fab else ""}">{e(t)}</p>' for t,_,_,fab in INTRO["B"][1])
 for name,lst in BODY:
     script_html+=f'<h4>{e(name)}</h4>'+"".join(f'<p class="{"fab" if fab else ""}">{e(t)}</p>' for t,_,_,fab in lst)
-flow=[("0:00","도입 (A안)","비싼 앰플 부정 → 화장품 만드는 18년 관찰 → 답: 세안 직후 몇 분 (1편 예고 회수)"),
+flow=[("0:00","도입 (B안)","비싼 앰플 부정 → 화장품 만드는 18년 관찰 → 답: 세안 직후 몇 분 (1편 예고 회수)"),
       ("0:20","왜 세안 직후인가","물만 닿아도 보습 성분이 빠짐(논문 카드) → 물기가 마르며 수분을 끌고 감 → 예민 피부는 더 많이"),
       ("0:55","1. 물 온도","뜨거운 물은 수분 손실 두 배 넘게(논문 카드) → 손등에 미지근한 물"),
       ("1:15","2. 수건","젖은 피부는 마찰에 약함 → 눌러서 물기만, 촉촉함 남기기"),
-      ("1:35","3. 바로 바르기","남은 물기를 보습제로 가두기 → 욕실에서 나오기 전에, 보습제를 욕실에"),
+      ("1:35","3. 바를 거면 마르기 전에","남은 물기를 덮어 가두기 → 붉고 따가울 땐 안 바르는 것도 방법"),
       ("2:00","그럼 앰플은?","반론 → 무너진 벽에 앰플은 자극 → 순서가 먼저"),
-      ("2:20","마무리","세 가지 요약 + 돈 안 듦 → 구독 + 다음 편 예고")]
+      ("2:20","마무리","세 가지 요약 + 돈 안 듦 → 구독 + 다음 편 예고(노보습)")]
 flow_html="".join(f'<tr><td class="tm">{a}</td><td><b>{e(b)}</b></td><td>{e(c)}</td></tr>' for a,b,c in flow)
 refs=[("OO 아닙니다, 가장 중요한 것","레티놀, 비타민C 아닙니다. 노화 관리에 가장 중요한 것 | 14년차 대기업 화장품 연구원","10.3만 / 구독 대비 67.5배","제목·A안 첫 문장, 직함을 제목에"),
       ("돈 아끼는 약속","10만원 보톡스가 100만원 리프팅을 대신합니다","41.4만 / 채널 중앙값 5.5배","B안, 마무리 '돈은 하나도 안 듭니다'"),
@@ -87,7 +87,7 @@ th{{font-size:13px;color:var(--mut);font-weight:600}}
 <p class="meta">추천은 A안입니다. 레퍼런스 틀(흔한 정답 부정 + 직함)을 그대로 쓰면서 1편 예고를 회수합니다. B안은 돈 약속이 세지만 "십만 원" 같은 가격이 들어가 확인이 필요합니다. 아래 원고는 A안으로 썼습니다.</p>
 {intro_html}
 
-<h2>전체 원고 (A안)</h2>
+<h2>전체 원고 (B안)</h2>
 <button class="copy" id="cp">원고 복사</button>
 <div class="script" id="sc">{script_html}</div>
 
