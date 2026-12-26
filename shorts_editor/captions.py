@@ -213,6 +213,8 @@ def build_ass(plan: ShortPlan, parts: list[Part], words: list[dict], *, layout: 
     widest = max((text_width(st.header_font, hdr_px, l) for l in hdr_lines), default=0)
     if widest > OUT_W - 100:  # 화면 폭에 맞게 축소 (좌우 여백 50px)
         hdr_px *= (OUT_W - 100) / widest
+    elif getattr(st, "header_fill", 0) and widest:  # 긴 줄이 980px에 닿도록 키움 (최대 header_fill배)
+        hdr_px *= min(st.header_fill, (OUT_W - 100) / widest)
     cap_px = st.caption_pt * st.pt_scale
     hdr_col, cap_col, hl_col = ass_color(st.header_color or "#FFFFFF"), ass_color(st.caption_color), \
         ass_color(st.highlight_color)

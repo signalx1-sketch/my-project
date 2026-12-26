@@ -35,6 +35,7 @@ class Options:
     caption_italic: bool = True
     caption_highlight: bool = False
     pt_scale: float = 0.33         # pt → 화면 픽셀 배율 (레퍼런스 실측: 350pt → 116px, 250pt → 83px)
+    header_fill: float = 1.35      # >0이면 상단 문구를 긴 줄이 화면 폭 980px에 닿도록 키움(최대 이 배율). 2026-12-26 사용자: 롱폼컷 노란 문구가 작다 → 1.35 (스토리형 enlarge_hook과 같은 기준)
     ig_talk_h: int = 0             # 인스타판 실사를 꽉 채우지 않고 이 높이(px)로 가운데에 (0=꽉 채움). 얼굴이 너무 크다는 피드백(2026-12-14)
     ig_talk_x: float = 0.5         # 그때 얼굴 가로 중심(원본 폭 비율) — 화면 가운데로 맞춤
     ig_talk_bottom: float = 0.86   # 그때 원본의 이 높이(비율)까지만 씀 — 원본에 박힌 자막이 반쯤 걸리면 0.82로
@@ -58,7 +59,7 @@ class Options:
                          header_bar=self.header_style == "bar", caption_font=self.caption_font,
                          caption_pt=self.caption_pt, caption_color=self.caption_color,
                          caption_italic=self.caption_italic, caption_highlight=self.caption_highlight,
-                         pt_scale=self.pt_scale)
+                         pt_scale=self.pt_scale, header_fill=self.header_fill)
 
     def to_dict(self) -> dict:
         return asdict(self)

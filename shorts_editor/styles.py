@@ -28,6 +28,7 @@ class TextStyle:
     caption_highlight: bool = False  # 강조 단어 색 바꾸기
     highlight_color: str = "#FFE400"
     pt_scale: float = 0.33          # pt → 1080×1920 화면 픽셀 (레퍼런스 실측: 350pt → 116px)
+    header_fill: float = 0          # >0: 긴 줄이 980px에 닿도록 키움 (최대 이 배율)
 
     def resolved(self) -> "TextStyle":
         """폰트 파일이 없으면 기본 폰트로 대체."""
