@@ -143,6 +143,9 @@ def main():
     n_tail = timeline.extend_tails(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES, nonspeech)
     if n_tail:
         print(f"  말끝 여운 되살림 {n_tail}곳")
+    n_join = timeline.close_small_gaps(tl, cuts.HARD_HOLES)
+    if n_join:
+        print(f"  0.1초 안 되는 틈 {n_join}곳은 자르지 않고 이음")
     placements, slide_items, items, assets = [], [], [], []
     if args.slides:
         sl = slides_mod.load(args.slides.resolve(), work, readable=args.slide_font == "readable")

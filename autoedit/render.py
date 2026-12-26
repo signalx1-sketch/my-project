@@ -140,6 +140,9 @@ def _zoom_filter(z: float) -> str:
             f"scale={W}:{H}:flags=lanczos")
 
 
+CLIP_FADE_OUT = 0.015
+
+
 def render_clip(src: Path, c: Clip, i: int, work: Path, next_joined: bool) -> tuple[Path, Path]:
     # 파일명에 구간과 줌을 넣어서, 계획을 바꿔 다시 돌리면 바뀐 클립만 새로 만든다
     # 원본 파일 이름도 넣는다 (2026-12-12: 보정 세기를 바꿔도 예전 클립을 다시 써서 얼굴 보정 톤이 앞뒤로 달랐다)
@@ -170,7 +173,9 @@ def render_clip(src: Path, c: Clip, i: int, work: Path, next_joined: bool) -> tu
     if not c.joined:
         af.append("afade=t=in:d=0.012")
     if not next_joined:
-        af.append(f"afade=t=out:st={max(0.0, c.dur - 0.05)}:d=0.05")  # 0.03 → 0.05: 끈 모음에서 자른 끝이 뚝 끊기지 않게 (2026-12-26)
+        # 끝 페이드는 짧게: 컷은 소리 골짜기(20~40ms)에 있어서 0.05초 페이드는 앞 낱말의 마지막 50ms를 줄여 말끝이 먹혔다
+        # (2026-12-26 사용자 '아직도 말끄트머리 잘라먹는다'. 0.03 → 0.05로 늘린 게 오히려 나빴다)
+        af.append(f"afade=t=out:st={max(0.0, c.dur - CLIP_FADE_OUT)}:d={CLIP_FADE_OUT}")
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{c.src_start}", "-i", str(src), "-t", f"{c.src_dur}",
          "-vn", "-ac", "2", "-ar", str(SR), "-af", ",".join(af), "-c:a", "pcm_s16le", str(a)])
     return v, a

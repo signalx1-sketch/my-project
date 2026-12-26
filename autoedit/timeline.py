@@ -162,6 +162,35 @@ TAIL_PAD = 0.08   # 여운이 잦아든 뒤 더 남기는 길이 (0.04 → 0.08)
 TAIL_REST = 0.05  # 조용한 데서 끝난 클립 뒤에 남기는 길이
 
 
+JOIN_GAP = 0.10   # 클립 사이 틈이 이보다 짧으면 자르지 않고 잇는다
+
+
+def close_small_gaps(tl: "Timeline", hard_holes: list) -> int:
+    """낱말 사이 0.03~0.1초짜리 틈은 잘라 봐야 길이는 안 줄고, 말 한가운데에 페이드만 생겨 말끝이 먹힌다
+    (2026-12-26 모낭염 재발편 '똑같죠 / 근데', '올라오거든요' 7곳). 계획 컷·군말 구간이 아니면 그대로 잇는다."""
+    n = 0
+    for c, nxt in zip(tl.clips, tl.clips[1:]):
+        if c.kind != "body" or nxt.kind != "body" or nxt.joined:
+            continue
+        gap = nxt.src_start - c.src_end
+        if abs(gap) < 0.005 and c.speed == nxt.speed:
+            nxt.joined = True   # 원본에서 바로 이어지는데(줌·챕터만 바뀜) 소리 페이드가 들어가 말이 눌렸다
+            n += 1
+            continue
+        if nxt.chapter is not None:
+            continue
+        if 0 < gap <= JOIN_GAP and c.speed == nxt.speed and c.zoom == nxt.zoom \
+                and not any(a < nxt.src_start and z > c.src_end for a, z in hard_holes):
+            c.src_end = nxt.src_start
+            nxt.joined = True
+            n += 1
+    t = 0.0
+    for c in tl.clips:
+        c.out_start = snap(t)
+        t += c.dur
+    return n
+
+
 def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list, nonspeech: list) -> int:
     """말끝 여운 살리기 (2026-12-12 사용자: '말끝이 조금 잘린 것들이 있다').
     인식기 단어 끝 시각이 이르고 무음 기준(-42dB)보다 작은 '-요/-다' 꼬리는 무음으로 잘렸다.
