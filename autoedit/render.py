@@ -484,7 +484,9 @@ def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]
 
     # 자료 화면을 먼저 얹고 그 위에 자막을 입힌다 (자료 화면 위에서도 자막이 보이게)
     base = "0:v"
-    pip_wins = [(p.start, p.start + p.dur + p.extend) for p in placements or [] if p.mode == "slide"] if pip else []
+    # 얼굴 동그라미: 카드와 생성 클립(전체 화면 자료) 위. 스톡은 뺀다 (2026-12-26 사용자: 카드·생성 클립에는 불가피하지 않으면 꼭)
+    pip_wins = [(p.start, p.start + p.dur + p.extend) for p in placements or []
+                if p.mode == "slide" or (p.mode == "full" and "스톡_" not in str(p.asset.path))] if pip else []
     if placements and len(placements) > OVERLAY_BATCH:
         # 자료·카드가 많으면 입력마다 디코더가 떠서 메모리가 넘친다 (2026-12-08: 160개 겹치기에 13GB로 OOM).
         # 몇십 개씩 나눠 미리 얹어 두고, 마지막에 자막과 소리만 입힌다

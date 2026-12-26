@@ -62,6 +62,7 @@ def main():
     p.add_argument("--keep-squint", action="store_true", help="실눈 얼굴 구간도 그대로 얼굴로 둔다 (눈 크기 측정 안 함)")
     p.add_argument("--no-beauty", action="store_true", help="얼굴 피부 보정(뽀샤시)을 하지 않는다")
     p.add_argument("--pip", action="store_true", help="슬라이드 카드 위 오른쪽 아래에 얼굴 동그라미 (계획 \"pip\": true 도 같다)")
+    p.add_argument("--no-pip", action="store_true", help="카드·생성 클립 위 얼굴 동그라미를 끈다 (기본은 켬, 계획 \"pip\": false 도 같다)")
     p.add_argument("--beauty-max", action="store_true", help="얼굴 보정을 최대로 (더 밝고 매끈하게)")
     p.add_argument("--no-ai", action="store_true", help="Claude API를 쓰지 않는다")
     p.add_argument("--model", default="large-v3-turbo", help="음성 인식 모델")
@@ -284,7 +285,7 @@ def main():
         from . import interviews
         main_out = work / "main_no_interviews.mp4"
         render.render(src, tl, ass, sfx, main_out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs,
-                      pip=args.pip or bool(plan.get("pip")))
+                      pip=not args.no_pip and bool(plan.get("pip", True)))
         root = Path(__file__).resolve().parent.parent
         placed = interviews.insert(main_out, work, user_plan, args.interviews.resolve(), root / "data" / "interview_clips.json",
                                    out, root / "data" / "interviews",
@@ -293,7 +294,7 @@ def main():
             print(f"  환자 인터뷰 {cid}: {t:.1f}초에 {d:.1f}초")
     else:
         render.render(src, tl, ass, sfx, out, work, bgm=args.bgm, jobs=args.jobs, placements=placements, tabs=tabs,
-                      pip=args.pip or bool(plan.get("pip")))
+                      pip=not args.no_pip and bool(plan.get("pip", True)))
     print(f"완료: {out}  ({(time.time() - t0) / 60:.1f}분 걸림)")
 
 
