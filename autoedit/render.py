@@ -170,7 +170,7 @@ def render_clip(src: Path, c: Clip, i: int, work: Path, next_joined: bool) -> tu
     if not c.joined:
         af.append("afade=t=in:d=0.012")
     if not next_joined:
-        af.append(f"afade=t=out:st={max(0.0, c.dur - 0.03)}:d=0.03")
+        af.append(f"afade=t=out:st={max(0.0, c.dur - 0.05)}:d=0.05")  # 0.03 → 0.05: 끈 모음에서 자른 끝이 뚝 끊기지 않게 (2026-12-26)
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{c.src_start}", "-i", str(src), "-t", f"{c.src_dur}",
          "-vn", "-ac", "2", "-ar", str(SR), "-af", ",".join(af), "-c:a", "pcm_s16le", str(a)])
     return v, a

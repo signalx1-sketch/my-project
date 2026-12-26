@@ -154,7 +154,12 @@ def build(words: list[dict], sentences: list[Sentence], plan: dict,
     return tl
 
 
-TAIL_MAX = 0.30   # 말끝 여운을 되살리는 최대 길이 (초)
+TAIL_MAX = 0.40   # 말끝 여운을 되살리는 최대 길이 (초)
+
+
+TAIL_THR = 5      # 바닥 잡음보다 이만큼(dB) 위까지를 말끝 여운으로 본다 (2026-12-26 '끄트머리 잘리는 것 살려 달라': 8 → 5)
+TAIL_PAD = 0.08   # 여운이 잦아든 뒤 더 남기는 길이 (0.04 → 0.08)
+TAIL_REST = 0.05  # 조용한 데서 끝난 클립 뒤에 남기는 길이
 
 
 def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list, nonspeech: list) -> int:
@@ -163,7 +168,7 @@ def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: l
     클립 끝 뒤 소리가 바닥 잡음+8dB 위로 남아 있다가 TAIL_MAX 안에 잦아들면 그만큼 늘린다.
     계속 소리가 이어지는 곳(군말·끈 모음)이나 군말·계획 컷·숨소리 구간, 다음에 쓰는 원본 구간에는 들어가지 않는다."""
     import numpy as np
-    thr = floor_db + 8
+    thr = floor_db + TAIL_THR
     starts = sorted(c.src_start for c in tl.clips if c.kind in ("body", "hook"))
     n = 0
     for i, c in enumerate(tl.clips):
@@ -194,8 +199,11 @@ def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: l
             k += 1
             t += hop
         if decayed and t - b >= 0.04:
-            c.src_end = snap(min(limit, t + 0.04))
+            c.src_end = snap(min(limit, t + TAIL_PAD))
             n += 1
+        elif decayed and limit - b >= 0.03:
+            # 이미 조용한 데서 끝난 클립도 숨 한 번만큼 남긴다 (말끝이 바짝 잘린 느낌, 2026-12-26)
+            c.src_end = snap(min(limit, b + TAIL_REST))
     t = 0.0
     for c in tl.clips:
         c.out_start = snap(t)
