@@ -407,6 +407,9 @@ PIP_RING = 6       # 테두리 두께
 PIP_RING_RGB = (82, 183, 136)  # 더마허브 초록
 
 
+PIP_JOIN = 0.6   # 화면 사이 틈이 이보다 짧으면 동그라미를 끊지 않는다
+
+
 def pip_filters(video: Path, work: Path, wins: list, idx: int, base: str):
     """슬라이드 카드 위 오른쪽 아래에 얼굴 동그라미 (레퍼런스 JrUEK_yzEOA 형태, 2026-12-16 사용자).
     얼굴 자리는 face_mask.png(보정 마스크)의 범위로 정사각형을 잘라 쓴다. 카드가 들어온 직후부터 나가기 직전까지."""
@@ -432,7 +435,14 @@ def pip_filters(video: Path, work: Path, wins: list, idx: int, base: str):
     cv2.imwrite(str(work / "pip_circle.png"), circ)
     cv2.imwrite(str(work / "pip_ring.png"), rgba)
     px, py = W - PIP_MARGIN[0] - D - R, H - PIP_MARGIN[1] - D - R
-    en = "+".join(f"between(t,{a + 0.35:.3f},{b - 0.15:.3f})" for a, b in wins if b - a > 1.0)
+    # 카드·자료가 이어지는 동안은 동그라미를 그대로 둔다: 이어진 창을 하나로 합친다 (2026-12-26 사용자: 화면 바뀔 때마다 넣었다 뺐다 하지 말고 유지)
+    merged = []
+    for a, b in sorted(wins):
+        if merged and a - merged[-1][1] < PIP_JOIN:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    en = "+".join(f"between(t,{a + 0.35:.3f},{b - 0.15:.3f})" for a, b in merged if b - a > 1.0)
     args = ["-i", str(video), "-loop", "1", "-i", str(work / "pip_circle.png"), "-loop", "1", "-i", str(work / "pip_ring.png")]
     filt = (f"[{idx}:v]crop={side}:{side}:{x0}:{y0},scale={D}:{D},format=rgba[pf];"
             f"[{idx + 1}:v]format=gray,scale={D}:{D}[pm];[pf][pm]alphamerge[pc];"

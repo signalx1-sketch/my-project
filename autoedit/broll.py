@@ -888,7 +888,7 @@ BETWEEN = {"slide-slide": ["cut", "push"], "full-full": ["cut", "dissolve"], "mi
 CUT_MAX = 1 / 3  # 그냥 컷으로 넘기는 전환은 전체의 1/3까지
 
 
-def assign_transitions(placements: list[Placement]):
+def assign_transitions(placements: list[Placement], cut_at: tuple = ()):
     """화면 전환 종류를 정한다. 같은 전환이 연달아 나오지 않게 돌려 쓰고, 컷은 1/3을 넘지 않게 한다.
     파트 표지 카드는 초록 패널이 쓸고 지나가는 것 자체가 전환이라 컷으로 들어간다."""
     full = sorted((p for p in placements if p.mode != "side"), key=lambda p: p.start)
@@ -921,6 +921,9 @@ def assign_transitions(placements: list[Placement]):
         if prev is not None and p.tin != "cut":
             prev.extend = TRANS
         p.tout = pick("out-" + kind, OUT_TO_FACE[kind]) if nxt is None else ""
+        if p.tout and any(abs(p.start + p.dur - t) < 0.4 for t in cut_at):
+            # 훅 끝에서 끝나는 자료는 그냥 컷: 와이프로 걷히면 얼굴이 0.3초 비쳤다 바로 다음 장면으로 넘어간다 (2026-12-26 '0:04~05 전환이 애매하다')
+            p.tout = "cut"
     # 컷이 너무 많으면 디졸브로 바꾼다
     ts = [p for p in full if p.tin] + [p for p in full if p.tout]
     def card_to_card(p):

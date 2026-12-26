@@ -233,7 +233,7 @@ def main():
             if pl.mode == "slide":
                 pl.card = card_kind.get(int(pl.asset.id.split("/")[-1]), "")
         if not args.no_transitions:
-            broll.assign_transitions(placements)
+            broll.assign_transitions(placements, cut_at=tuple(c.out_start + c.dur for c in tl.clips if c.kind == "hook"))
             tr = [x for pl in placements for x in (pl.tin, pl.tout) if x]
             print("  화면 전환: " + ", ".join(f"{k} {tr.count(k)}" for k in sorted(set(tr))))
         cnt = {m: [p for p in placements if p.mode == m] for m in ("slide", "full", "side")}
