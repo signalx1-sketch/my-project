@@ -40,6 +40,7 @@ FACE_BREAK = 3.2     # 그때 끼우는 얼굴 길이 (프레임 맞춤 뒤에�
 FACE_MIN = 1.0       # 이보다 짧은 얼굴 조각은 남기지 않는다 (앞뒤 자료를 늘려서 붙인다)
 FAMILY_RECENT = 5    # 최근 이만큼의 자료와 같은 종류(예: 욕조 홍조 여성 사진들)는 다시 쓰지 않는다
 MIN_SHOW = 3.0       # 얼굴·자료·카드 모두 한 화면은 최소 이만큼 (2026-10-30: 너무 짧게 지나가는 화면 없게)
+INTRO_FACE_AFTER_HOOK = 2.4   # 훅이 앞에 있을 때 본편 맨 앞 얼굴 길이
 INTRO_FACE = 3.5     # 영상 맨 앞은 얼굴로 최소 이만큼 시작한다
 HOLD_MAX = 9.0       # 짧은 화면을 메우려고 카드를 늘릴 때 최대 길이
 AVOID_AFTER_CHAPTER = 1.8  # 챕터 제목이 크게 뜨는 동안은 얼굴로 둔다
@@ -736,7 +737,9 @@ def enforce_min_show(placed: list[Placement], start: float, end: float) -> list[
     """화면 하나하나(얼굴 구간 포함)가 MIN_SHOW초보다 짧지 않게 고친다. 맨 앞은 얼굴로 INTRO_FACE초 시작한다."""
     placed = sorted(placed, key=lambda p: p.start)
     # 맨 앞: 얼굴 먼저. 그 안에서 끝나는 화면은 빼고, 걸치는 화면은 뒤로 민다
-    head = start + INTRO_FACE
+    # 하이라이트(훅)가 앞에 있으면 얼굴은 이미 그만큼 나왔다: 본편 첫 문장만 얼굴로 두고 바로 자료를 띄운다
+    # (2026-12-26 사용자 '앞 13초도 좀 더 액티브하게': 훅 뒤 본편 첫 세 문장이 얼굴로만 6초 갔다)
+    head = start + (INTRO_FACE if start < INTRO_FACE else INTRO_FACE_AFTER_HOOK)
     for p in list(placed):
         if p.start < head:
             if p.start + p.dur < head + MIN_SHOW:
@@ -752,7 +755,8 @@ def enforce_min_show(placed: list[Placement], start: float, end: float) -> list[
             t = p.start + p.dur
         if end > t + 0.05:
             segs.append((None, t, end))
-        bad = next((k for k, (p, a, b) in enumerate(segs) if b - a < MIN_SHOW - 1e-3 and not (p is None and k == len(segs) - 1)), None)
+        bad = next((k for k, (p, a, b) in enumerate(segs) if b - a < MIN_SHOW - 1e-3 and not (p is None and k == len(segs) - 1)
+                    and not (p is None and k == 0 and b - a >= head - start - 1e-3)), None)   # 훅 뒤 맨 앞 얼굴은 짧아도 둔다
         if bad is None:
             break
         p, a, b = segs[bad]

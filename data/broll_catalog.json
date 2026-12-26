@@ -5198,5 +5198,50 @@
   "mood": "중립",
   "dur": 8,
   "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_화장대_흰_연고튜브_다섯개_늘어놓고_걱정하는_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 화장대, 아이보리 새틴 블라우스 한국인 여성이 흰 연고 튜브 다섯 개를 늘어놓고 하나씩 집어 걱정스럽게 봄 (연고를 바꿔 보고 또 바꿔 봄, 연고 여러 개)",
+  "tags": [
+   "product",
+   "worry"
+  ],
+  "mood": "걱정",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_3D_모낭_속_세균_사라지고_효모로_바뀜_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 피부 단면, 모낭 속 파란 세균이 사라지고 주황 효모(말라세지아)로 바뀌어 가득 참 (연고는 그대로인데 균이 바뀜, 원인 미생물 교체)",
+  "tags": [
+   "science"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_3D_피부_구진_크림에_가라앉았다_다른_모양으로_올라옴_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 피부 표면, 붉은 구진이 크림에 가라앉았다가 더 작고 넓게 퍼진 다른 모양으로 다시 올라옴 (스테로이드 뒤 모양이 달라져 재발)",
+  "tags": [
+   "science"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
+ },
+ {
+  "file": "자료-ai클립/영상_3D_모낭_속_세균_효모_모낭충_함께_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 모낭 속, 파란 세균·주황 효모·투명한 모낭충이 털 옆에 함께 떠다님 (모낭염 원인 세 가지가 섞여 있음)",
+  "tags": [
+   "science"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false
  }
 ]
