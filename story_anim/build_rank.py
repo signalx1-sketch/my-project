@@ -52,11 +52,24 @@ def base(b):
     return im
 
 
-def frame(bg, b, on, cur, t_cur, banner):
+def stamp(d, cx, cy, ok, k, R=34):
+    """판정 도장: 빨간 X 또는 초록 O, k(0~1)로 커지며 찍힘."""
+    r = int(R * (1.25 - .25 * k))
+    col = (40, 170, 90) if ok else RED
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=8)
+    if ok:
+        return
+    a = int(r * .55)
+    for s in (1, -1):
+        d.line([cx - a, cy - a * s, cx + a, cy + a * s], fill=col, width=9)
+
+
+def frame(bg, b, on, cur, t_cur, banner, vk=None):
     im = bg.copy()
     d = ImageDraw.Draw(im)
     n = len(b["items"])
-    top, rh = 470, 86
+    top, rh = 470, b.get("row_h", 86)
+    fs = int(rh * .58)
     for i, (name, _) in enumerate(b["items"]):
         y = top + i * rh
         lit = i < on
@@ -71,11 +84,14 @@ def frame(bg, b, on, cur, t_cur, banner):
             d.rounded_rectangle(box, radius=22, fill=(30, 40, 78) if lit else (22, 30, 60))
         cy = (box[1] + box[3]) / 2
         num_col = NAVY if is_cur else (RED if lit else (70, 80, 115))
-        d.text((box[0] + 38, cy), f"{i + 1}", font=f(52), fill=num_col, anchor="lm")
-        d.text((box[0] + (132 if i >= 9 else 112), cy), "위", font=f(34), fill=num_col, anchor="lm")
+        d.text((box[0] + 38, cy), f"{i + 1}", font=f(int(fs * 1.04)), fill=num_col, anchor="lm")
+        if not b.get("verdicts"):
+            d.text((box[0] + (132 if i >= 9 else 112), cy), "위", font=f(34), fill=num_col, anchor="lm")
+        elif vk is not None and vk[i] is not None:
+            stamp(d, box[2] - rh * .7, cy, b["verdicts"][i] == "O", vk[i], int(rh * .36))
         txt = name if lit else "?"
         col = NAVY if is_cur else ((255, 255, 255) if lit else (70, 80, 115))
-        d.text((box[0] + 190, cy), txt, font=f(50), fill=col, anchor="lm")
+        d.text((box[0] + (int(rh * 1.3) if b.get("verdicts") else 190), cy), txt, font=f(fs), fill=col, anchor="lm")
     if banner:
         by = top + n * rh + 10
         d.rounded_rectangle([90, by, W - 90, by + 96], radius=26, fill=RED)
@@ -95,6 +111,9 @@ def main():
         return next(w["start"] for w in words if w["text"].startswith(prefix))
 
     on_at = [first(m) for m in b["markers"]]
+    v_at = []
+    for i, m in enumerate(b.get("verdict_words", [])):   # 판정 말이 나오는 시각 (해당 항목 뒤 첫 번째)
+        v_at.append(next(w["start"] for w in words if w["start"] > on_at[i] and w["text"].startswith(m)))
     banner_at = first(b["end_word"]) if b.get("end_word") else None
     bg = base(b)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -107,9 +126,10 @@ def main():
         banner = banner_at is not None and t >= banner_at - .05
         cur = on - 1 if on and not banner else -1
         tc = t - on_at[cur] if cur >= 0 else 1
-        key = (on, cur, banner, round(min(tc, .2), 2))
+        vk = tuple(None if t < a - .03 else round(min(1.0, (t - a) / .15), 2) for a in v_at) if v_at else None
+        key = (on, cur, banner, round(min(tc, .2), 2), vk)
         if key not in cache:
-            cache[key] = frame(bg, b, on, cur, tc, banner).tobytes()
+            cache[key] = frame(bg, b, on, cur, tc, banner, vk).tobytes()
         ff.stdin.write(cache[key])
     ff.stdin.close()
     ff.wait()
@@ -123,7 +143,7 @@ def main():
     ass = ass.replace(",1449", f",{b.get('sub_y', 1640)}")
     (work / "subs.ass").write_text(ass, encoding="utf-8")
 
-    fx = [("pop", .03)] + [("ding", a) for a in on_at] + ([("whoosh", banner_at - .2)] if banner_at else [])
+    fx = [("pop", .03)] + [("ding", a) for a in on_at] + [("pop", a) for a in v_at] + ([("whoosh", banner_at - .2)] if banner_at else [])
     ins, mix = [], []
     for i, (name, t0) in enumerate(fx):
         ins += ["-i", sfx_path(name)]
