@@ -76,7 +76,7 @@ INTERVIEWS = [
 ]
 
 FIX = {
-    "10만 원짜리": "십만 원짜리", "안 났는지": "안 낫는지", "바꿔보시면": "바꿔 보시면", "씻어냅니다": "씻어 냅니다", "재본": "재 본",
+    "10만 원짜리": "십만 원짜리", "2배": "두 배", "안 났는지": "안 낫는지", "바꿔보시면": "바꿔 보시면", "씻어냅니다": "씻어 냅니다", "재본": "재 본",
     "물에 부른": "물에 불은", "대봤을 때": "대 봤을 때", "남아있을": "남아 있을", "가둬두지만": "가둬 두지만", "바르면은": "바르면",
     "그 다음에야": "그다음에야", "해보세요": "해 보세요", "눌러주시고요": "눌러 주시고요", "자연수에": "자윤수액", "일정하지": "일절 하지",
 }
@@ -165,7 +165,18 @@ def make_pptx(path):
     prs.save(path)
 
 
+def fill_short_gaps(work, gap=0.35):
+    """문장 사이 0.35초 미만 틈을 앞 단어 끝으로 메운다. 음성 인식이 말끝을 일찍 끊어 편집기가 그 틈과 함께 말끝까지 잘라 먹었다 (2026-12-26 사용자 '끝부분 잘라먹음')."""
+    p = os.path.join(work, "words.json")
+    w = json.load(open(p, encoding="utf-8"))
+    for a, b in zip(w, w[1:]):
+        if 0 < b["s"] - a["e"] < gap:
+            a["e"] = b["s"]
+    json.dump(w, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def main(work, pptx):
+    fill_short_gaps(work)
     sents, words = load(work)
     make_pptx(pptx)
     broll_at = [(find(sents, words, a, None)[0], f) for a, _, f in BROLL]
@@ -186,9 +197,10 @@ def main(work, pptx):
         cards[str(no)] = spec
         slide_at[str(no)] = [sent, off] if off else sent
     hook = find(sents, words, HOOK_ANCHOR, None)[0]
+    hook_to = find(sents, words, "얼굴이 붉어지는 것도", None)[0]  # v2: 하이라이트가 문장 중간에서 끊겨 다음 문장까지 (2026-12-26)
     part = [find(sents, words, a, None)[0] for a in ("세안을 하면 얼굴에", "첫 번째는 물 온도", "두 번째는 수건", "세 번째가 제일 중요", "그럼 앰플은 버려야")]
     plan = {
-        "title": "비싼 앰플 아닙니다, 세안 직후가 먼저", "hooks": [{"from": hook, "to": hook}],
+        "title": "비싼 앰플 아닙니다, 세안 직후가 먼저", "hooks": [{"from": hook, "to": hook_to}],
         "keywords": [], "skip": [], "cut": [],
         "chapters": [{"from": 0, "label": "앰플보다 먼저"}, {"from": part[0], "label": "왜 세안 직후인가"},
                      {"from": part[1], "label": "물 온도"}, {"from": part[2], "label": "수건"},

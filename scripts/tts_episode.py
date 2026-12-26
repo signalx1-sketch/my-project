@@ -42,7 +42,8 @@ def main():
             continue
         j = paras.index(l)
         prev = sents(paras[j - 1])[-1] if j > 0 else None
-        nxt = sents(paras[j + 1])[0] if j + 1 < len(paras) else None
+        # next_text를 주면 일레븐랩스가 말이 이어질 줄 알고 문단 끝 음절을 잘라 먹는다 (2026-12-26 실측: 끝 -32dB에서 끊김 vs 없을 때 정상 감쇠)
+        nxt = None
         f = os.path.abspath(os.path.join(a.work, "tts", f"p{k:02d}.wav"))
         if not os.path.exists(f):
             _, f0 = tts_voice.tts_best(l, f, prev, nxt, True, a.takes)
