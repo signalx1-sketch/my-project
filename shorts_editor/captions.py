@@ -268,6 +268,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 bord = "\\bord6\\shad0" if layout == "ig" else "\\bord0\\shad0"
                 events.append(f"Dialogue: 2,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
                               f"{{\\q2\\pos({OUT_W // 2},{int(y0 + i * pitch)}){bord}{pop}}}{line}")
+            badge = getattr(plan, "badge", "")
+            if badge:  # 상단 문구 아래 주황 자격 배지 (외부 상위 쇼츠의 "교수·응급의학과" 배지처럼)
+                b_px = 50
+                bw = text_width(st.header_font, b_px, badge) + 64
+                bh = int(b_px * 1.55)
+                by = int(y0 + (len(styled) - 1) * pitch + hdr_px * 0.62 + 34)
+                bx = int((OUT_W - bw) / 2)
+                r = 14
+                shape = (f"m {r} 0 l {bw - r} 0 b {bw} 0 {bw} 0 {bw} {r} l {bw} {bh - r} b {bw} {bh} {bw} {bh} {bw - r} {bh} "
+                         f"l {r} {bh} b 0 {bh} 0 {bh} 0 {bh - r} l 0 {r} b 0 0 0 0 {r} 0")
+                events.append(f"Dialogue: 2,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
+                              f"{{\\an7\\pos({bx},{by})\\bord0\\shad0\\1c&H1D6BF2&\\1a&H00&\\p1}}{shape}{{\\p0}}")
+                events.append(f"Dialogue: 3,{_ts(0)},{_ts(total)},Hook,,0,0,0,,"
+                              f"{{\\an5\\q2\\pos({OUT_W // 2},{by + bh // 2})\\fs{ass_size(st.header_font, b_px):.0f}"
+                              f"\\c&HFFFFFF&\\bord0\\shad0}}{_esc(badge)}")
         elif st.header_bar:
             # 레퍼런스 채널처럼 화면 폭 전체 검은 바 위에 문구
             bar_h = int(hdr_px * 1.3 * len(lines) + 70)

@@ -110,14 +110,14 @@ def _bookmark(d: ImageDraw.ImageDraw, x: int, y: int, w: int, h: int, fill) -> N
     d.polygon([(x, y), (x + w, y), (x + w, y + h), (x + w / 2, y + h * .74), (x, y + h)], fill=fill)
 
 
-def make_save_card(title: str, items: list[str], out: Path, footer: str = "저장해 두고 꺼내 보세요") -> Path:
+def make_save_card(title: str, items: list[str], out: Path, footer: str = "저장해 두고 꺼내 보세요", top: int = MID_TOP) -> Path:
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # 카드 뒤 영상은 어둡게 눌러 카드만 보이게
     dim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(dim).rectangle([0, MID_TOP - 40, W, MID_BOTTOM + 30], fill=(0, 0, 0, 150))
+    ImageDraw.Draw(dim).rectangle([0, top - 40, W, MID_BOTTOM + 30], fill=(0, 0, 0, 150))
     im = Image.alpha_composite(im, dim.filter(ImageFilter.GaussianBlur(30)))
     x0, x1 = 70, W - 70
-    y0, y1 = MID_TOP + 20, MID_BOTTOM - 20
+    y0, y1 = top + 20, MID_BOTTOM - 20  # top: 상단 문구 아래 배지가 있으면 내림
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([x0 + 8, y0 + 14, x1 + 8, y1 + 14], radius=44, fill=(0, 0, 0, 160))
     im = Image.alpha_composite(im, shadow.filter(ImageFilter.GaussianBlur(14)))

@@ -143,7 +143,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
                 make_cover(Path(c["photo"]), path, c.get("box"))
             t, dur = 0.0, float(c.get("duration", 1.0))
         elif kind == "save":
-            make_save_card(c["title"], c["items"], path, c.get("footer", "저장해 두고 꺼내 보세요"))
+            make_save_card(c["title"], c["items"], path, c.get("footer", "저장해 두고 꺼내 보세요"), top=c.get("top", 560))
             dur = float(c.get("duration", 2.6))
             photo_end = max([pt + pd for _, pt, pd in images if pt > 0] + [0.0])
             t = min(max(0.0, total - dur, min(photo_end, total)), total + 2.0 - dur)  # 덧붙이는 건 2초까지

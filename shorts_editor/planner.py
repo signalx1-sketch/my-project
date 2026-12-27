@@ -43,6 +43,8 @@ class ShortPlan:
     opening_type: str = ""
     structure: str = ""
     cover_form: str = ""
+    # 상단 문구 바로 아래 주황 자격 배지 한 줄 (예: "화장품 개발 한의사"). 2026-12-27 코메닥 3주차 첫 화면 시험
+    badge: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
