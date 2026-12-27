@@ -6,6 +6,8 @@
 <dir>/build.json — {"title": ["줄1", "줄2"], "items": [["햇빛", "1위"], ...], "markers": ["1위", "2위", ...],
                     "end_banner": "전부 혈관을 넓히는 것", "end_word": "전부", "bgm": "...mp3", "out": "short_01.mp4"}
 markers[i]가 대본에 처음 나오는 시각에 items[i]가 켜짐.
+"countdown": true → markers는 말하는 순서(5위→1위), 표는 위에서부터 1위. 아래 칸부터 켜짐.
+"photo": {"path": "before_after/..jpg", "word": "1위", "dur": 4.5, "y": 1190, "h": 400} → 그 말부터 전·후 사진 카드.
 """
 import json
 import subprocess
@@ -64,16 +66,39 @@ def stamp(d, cx, cy, ok, k, R=34):
         d.line([cx - a, cy - a * s, cx + a, cy + a * s], fill=col, width=9)
 
 
-def frame(bg, b, on, cur, t_cur, banner, vk=None):
+def photo_card(b):
+    """전·후 합쳐진 사진을 둥근 흰 카드에 넣음 (화면 폭에 맞춤)."""
+    ph = b["photo"]
+    src = Image.open(ROOT / ph["path"]).convert("RGB")
+    if ph.get("crop"):
+        w0, h0 = src.size
+        l, t, r, bt = ph["crop"]
+        src = src.crop((int(l * w0), int(t * h0), int(r * w0), int(bt * h0)))
+    cw, ch = W - 120, ph.get("h", 400)
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    m = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, cw, ch], radius=30, fill=255)
+    white = Image.new("RGB", (cw, ch), (255, 255, 255))
+    pw, phh = cw - 24, ch - 24
+    s_ = max(pw / src.width, phh / src.height)
+    im = src.resize((int(src.width * s_), int(src.height * s_)))
+    im = im.crop(((im.width - pw) // 2, (im.height - phh) // 2, (im.width - pw) // 2 + pw, (im.height - phh) // 2 + phh))
+    white.paste(im, (12, 12))
+    card.paste(white, (0, 0), m)
+    return card
+
+
+def frame(bg, b, on, cur, t_cur, banner, vk=None, card=None):
     im = bg.copy()
     d = ImageDraw.Draw(im)
     n = len(b["items"])
     top, rh = 470, b.get("row_h", 86)
     fs = int(rh * .58)
+    cd = b.get("countdown")
     for i, (name, _) in enumerate(b["items"]):
         y = top + i * rh
-        lit = i < on
-        is_cur = i == cur
+        lit = (i >= n - on) if cd else i < on
+        is_cur = (cur >= 0 and i == n - 1 - cur) if cd else i == cur
         box = [90, y, W - 90, y + rh - 14]
         if is_cur:
             pop = min(1.0, t_cur / .15)
@@ -96,6 +121,8 @@ def frame(bg, b, on, cur, t_cur, banner, vk=None):
         by = top + n * rh + 10
         d.rounded_rectangle([90, by, W - 90, by + 96], radius=26, fill=RED)
         d.text((W / 2, by + 48), b["end_banner"], font=f(50), fill=(255, 255, 255), anchor="mm")
+    if card is not None:
+        im.paste(card, (60, b["photo"].get("y", 1190)), card)
     return im
 
 
@@ -116,6 +143,9 @@ def main():
         v_at.append(next(w["start"] for w in words if w["start"] > on_at[i] and w["text"].startswith(m)))
     banner_at = first(b["end_word"]) if b.get("end_word") else None
     bg = base(b)
+    card = photo_card(b) if b.get("photo") else None
+    ph_at = first(b["photo"]["word"]) if card is not None else None
+    ph_end = ph_at + b["photo"].get("dur", 4.5) if card is not None else None
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
                            "-pix_fmt", "yuv420p", str(work / "panel.mp4")], stdin=subprocess.PIPE)
@@ -127,9 +157,10 @@ def main():
         cur = on - 1 if on and not banner else -1
         tc = t - on_at[cur] if cur >= 0 else 1
         vk = tuple(None if t < a - .03 else round(min(1.0, (t - a) / .15), 2) for a in v_at) if v_at else None
-        key = (on, cur, banner, round(min(tc, .2), 2), vk)
+        show = card is not None and ph_at - .03 <= t < ph_end
+        key = (on, cur, banner, round(min(tc, .2), 2), vk, show)
         if key not in cache:
-            cache[key] = frame(bg, b, on, cur, tc, banner, vk).tobytes()
+            cache[key] = frame(bg, b, on, cur, tc, banner, vk, card if show else None).tobytes()
         ff.stdin.write(cache[key])
     ff.stdin.close()
     ff.wait()
@@ -143,7 +174,7 @@ def main():
     ass = ass.replace(",1449", f",{b.get('sub_y', 1640)}")
     (work / "subs.ass").write_text(ass, encoding="utf-8")
 
-    fx = [("pop", .03)] + [("ding", a) for a in on_at] + [("pop", a) for a in v_at] + ([("whoosh", banner_at - .2)] if banner_at else [])
+    fx = [("pop", .03)] + [("ding", a) for a in on_at] + [("pop", a) for a in v_at] + ([("whoosh", banner_at - .2)] if banner_at else []) + ([("ding", ph_at)] if ph_at else [])
     ins, mix = [], []
     for i, (name, t0) in enumerate(fx):
         ins += ["-i", sfx_path(name)]
