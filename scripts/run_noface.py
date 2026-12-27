@@ -10,6 +10,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from autoedit import broll, cuts
 broll.INTRO_FACE = 0.0          # 맨 앞 얼굴 3.5초 없음
+broll.INTRO_FACE_AFTER_HOOK = 0.0  # 하이라이트가 없는 편은 이 값이 맨 앞을 비웠다 (코메닥 롱폼03: 첫 4.5초가 빈 배경)
 broll.MAX_NO_FACE = 1e9         # 얼굴 없이 이어지는 구간 제한 없음
 broll.AVOID_AFTER_CHAPTER = 0.0  # 챕터 제목 뒤 얼굴 자리가 없으니 빈 배경이 된다 (환절기 편: 본편 첫 3.5초가 빔)
 broll.START_FACE = 0.0

@@ -1,0 +1,97 @@
+{
+ "1": {
+  "kind": "punch",
+  "lines": [
+   [
+    "앞면엔 크게",
+    "콜라겐"
+   ],
+   [
+    "뒷면엔 작게",
+    "몇 퍼센트"
+   ]
+  ],
+  "box": "몇 퍼센트",
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card1.jpg"
+ },
+ "2": {
+  "kind": "icontext",
+  "icon": "search",
+  "text": [
+   "이름에 콜라겐이 있으면",
+   "**몇 %인지 적게 돼 있다**"
+  ],
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card2.jpg"
+ },
+ "3": {
+  "kind": "punch",
+  "lines": [
+   [
+    "0.1%면",
+    "50g 한 통에"
+   ],
+   [
+    "0.05g,",
+    "쌀알 두세 알"
+   ]
+  ],
+  "box": "쌀알 두세 알",
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card3.jpg"
+ },
+ "4": {
+  "kind": "icontext",
+  "icon": "scan-search",
+  "text": [
+   "숫자가 없으면 찾을 이름",
+   "**페녹시에탄올**"
+  ],
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card4.jpg"
+ },
+ "5": {
+  "kind": "punch",
+  "lines": [
+   [
+    "방부제보다",
+    "뒤에 있으면"
+   ],
+   [
+    "콜라겐도",
+    "많아야 1%"
+   ]
+  ],
+  "box": "많아야 1%"
+ },
+ "6": {
+  "ko": [
+   "피부를 통과하는 크기",
+   "**500달톤 미만**",
+   "더 큰 분자는 각질층을 못 지나감"
+  ]
+ },
+ "7": {
+  "kind": "icontext",
+  "icon": "layers",
+  "text": [
+   "성분 줄에서",
+   "**맨 앞 다섯 개**"
+  ],
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card7.jpg"
+ },
+ "8": {
+  "kind": "checklist",
+  "items": [
+   "발랐을 때 **따갑지 않다**",
+   "저녁까지 **안 당긴다**"
+  ],
+  "caption": "나한테 좋은 크림"
+ },
+ "9": {
+  "kind": "icontext",
+  "icon": "message-circle",
+  "text": [
+   "몇 %라고 적혀 있나요?",
+   "**댓글로 알려 주세요**"
+  ],
+  "bg": "deliverables/코메닥_롱폼03/card_bg/card9.jpg"
+ }
+}
