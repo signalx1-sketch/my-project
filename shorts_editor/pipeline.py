@@ -138,7 +138,7 @@ def render_short(src: str, workdir: Path, analysis: dict, plan: ShortPlan, opts:
         path = workdir / f"{out.stem}_ig{k + 1}_{kind}.png"
         if kind in ("cover", "cover_ba"):
             if kind == "cover_ba":
-                make_cover_ba(Path(c["photo"]), path, c.get("box"), gap=float(c.get("gap", 0)))
+                make_cover_ba(Path(c["photo"]), path, c.get("box"), gap=float(c.get("gap", 0)), focus_y=float(c.get("focus_y", 0.5)))
             else:
                 make_cover(Path(c["photo"]), path, c.get("box"))
             t, dur = 0.0, float(c.get("duration", 1.0))
