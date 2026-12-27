@@ -14,6 +14,17 @@ DEMUFFLE_EQ = ("equalizer=f=3500:width_type=o:w=1:g=4.5,equalizer=f=9000:width_t
                "equalizer=f=800:width_type=o:w=1:g=-1.5,equalizer=f=16000:width_type=o:w=1:g=-2")
 
 
+# 롱폼 낭독 "calm" (2026-12-27 사용자 선택, 코메닥 롱폼03 샘플 B): 예전 설정은 34초 동안 쉼이 한 번도 없고 DEMUFFLE_EQ가 3~5kHz를 실제보다 6dB 키워 이질감이 났다.
+# 안정성을 낮춰 억양을 살리고, 1.0배로 읽고, 문장 사이에 쉼 0.35초를 넣고, EQ는 걸지 않는다. 신형 eleven_v4는 '내 목소리랑 많이 다르다'고 해서 쓰지 않는다.
+CALM = {"stability": 0.45, "similarity_boost": 0.85, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
+CALM_F0 = 140  # 고른 샘플의 높이 136Hz, 원장님 긴 녹음 142~165Hz
+
+
+def with_breaks(text, sec=0.35):
+    import re
+    return re.sub(r"([.?!]) +", rf'\1 <break time="{sec}s" /> ', text)
+
+
 TARGET_F0 = 155  # 원장님 가편 22개의 목소리 높이 중간값(127~169Hz, 2026-12-04 측정). 생성은 문장마다 110~196Hz로 들쭉날쭉해서 여러 번 만들어 가까운 것을 고른다.
 
 
@@ -28,23 +39,25 @@ def median_f0(path):
     return float(np.nanmedian(f0))
 
 
-def tts_best(text, out, prev=None, nxt=None, eq=True, takes=3, speed=None):
+def tts_best(text, out, prev=None, nxt=None, eq=True, takes=3, speed=None, calm=False):
     """takes번 만들어 목소리 높이가 TARGET_F0에 가장 가까운 것을 out에 남긴다 (2026-12-04: 낮게 처진 생성이 섞이면 다른 사람처럼 들린다)."""
     import shutil
-    best = None
+    best, goal = None, CALM_F0 if calm else TARGET_F0
     with tempfile.TemporaryDirectory() as d:
         for i in range(takes):
             f = os.path.join(d, f"t{i}.wav")
-            tts(text, f, prev, nxt, eq, speed)
+            tts(text, f, prev, nxt, eq, speed, calm)
             m = median_f0(f)
-            if best is None or abs(m - TARGET_F0) < abs(best[0] - TARGET_F0):
+            if best is None or abs(m - goal) < abs(best[0] - goal):
                 best = (m, f)
         shutil.copy(best[1], out)
     return out, round(best[0])
 
 
-def tts(text, out, prev=None, nxt=None, eq=True, speed=None):
-    vs = dict(SETTINGS, **({"speed": speed} if speed else {}))
+def tts(text, out, prev=None, nxt=None, eq=True, speed=None, calm=False):
+    vs = CALM if calm else dict(SETTINGS, **({"speed": speed} if speed else {}))
+    if calm:
+        text, eq = with_breaks(text), False
     body = {"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": vs}
     if prev: body["previous_text"] = prev
     if nxt: body["next_text"] = nxt
@@ -68,8 +81,9 @@ if __name__ == "__main__":
     ap.add_argument("--prev"); ap.add_argument("--next"); ap.add_argument("--no-eq", action="store_true")
     ap.add_argument("--takes", type=int, default=1, help="여러 번 만들어 원장님 목소리 높이에 가장 가까운 것 고르기 (쇼츠·중요 문장 3)")
     ap.add_argument("--speed", type=float, help="기본 1.1. 쇼츠 이야기체는 1.0")
+    ap.add_argument("--calm", action="store_true", help="롱폼 낭독 설정 (쉼 있음, EQ 없음)")
     a = ap.parse_args()
     if a.takes > 1:
-        print(tts_best(a.text, a.out, a.prev, a.next, not a.no_eq, a.takes, a.speed))
+        print(tts_best(a.text, a.out, a.prev, a.next, not a.no_eq, a.takes, a.speed, a.calm))
     else:
-        print(tts(a.text, a.out, a.prev, a.next, not a.no_eq, a.speed))
+        print(tts(a.text, a.out, a.prev, a.next, not a.no_eq, a.speed, a.calm))

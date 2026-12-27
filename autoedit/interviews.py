@@ -101,7 +101,30 @@ def _seam_cut(video: Path, t: float, tmp: Path, first: str = "") -> float:
     if abs((g0 + g1) / 2 - t) > 0.6:
         return _quiet_cut(video, t)
     mid = (g0 + g1) / 2
-    return _quiet_cut(video, mid, before=max(0.0, mid - g0), after=max(0.0, g1 - mid), quiet_db=200) if g1 - g0 > 0.04 else round(mid, 3)
+    cut = _quiet_cut(video, mid, before=max(0.0, mid - g0), after=max(0.0, g1 - mid), quiet_db=200) if g1 - g0 > 0.04 else round(mid, 3)
+    # 바로 뒤에 완전한 무음이 있으면 거기서 자른다: 인식기가 낱말 끝을 일찍 적어 '삽니다'의 '다' 꼬리 0.2초가 인터뷰 뒤로 넘어갔다 (2026-12-27)
+    return _quiet_cut(video, cut, before=0.05, after=0.3, quiet_db=28)
+
+
+def _past_caption(video: Path, work: Path, t: float) -> float:
+    """이음매 바로 뒤(0.08초 안)에서 앞 자막이 끝나면 그 뒤로 옮긴다: 인터뷰 다음 첫 프레임에 앞 자막이 비쳤다 (2026-12-27).
+    옮긴 자리도 무음일 때만 옮긴다 (말소리를 먹지 않게)."""
+    ends = []
+    for line in (work / "subs.ass").read_text(encoding="utf-8").splitlines():
+        f = line.split(",", 9)
+        if line.startswith("Dialogue:") and f[3] == "Cap":
+            h, m, x = f[2].split(":")
+            ends.append(int(h) * 3600 + int(m) * 60 + float(x))
+    e = min((x for x in ends if t - 1e-6 <= x <= t + 0.08), default=None)
+    if e is None:
+        return t
+    new = round(e + 0.01, 3)
+    # 옮겨 갈 구간 전체의 가장 큰 소리로 판단한다
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t:.3f}", "-t", f"{new - t:.3f}", "-i", str(video),
+                          "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
+    import numpy as np
+    x = np.abs(np.frombuffer(raw, np.int16).astype(float))
+    return new if len(x) and x.max() < 100 else t
 
 
 def _sentence_starts(work: Path) -> dict[int, float]:
@@ -283,6 +306,7 @@ def insert(video: Path, work: Path, plan: dict, lib: Path, catalog: Path, out: P
         if t is None:
             continue
         t = _seam_cut(video, t, Path(tempfile.mkdtemp()), firsts.get(it["at"], ""))   # 실제 낱말 사이 틈에서 자른다 (2026-11-29)
+        t = _past_caption(video, work, t)
         if cuts_at and abs(cuts_at[-1][0] - t) < 0.01:   # 같은 자리에 적은 항목은 하나의 몽타주로 잇는다
             cuts_at[-1][1].extend(group)
         else:

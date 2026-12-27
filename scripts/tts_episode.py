@@ -27,6 +27,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script"); ap.add_argument("work")
     ap.add_argument("--takes", type=int, default=3)
+    ap.add_argument("--calm", action="store_true", help="쉼 있는 롱폼 낭독 (tts_voice.CALM)")
     a = ap.parse_args()
     os.makedirs(os.path.join(a.work, "tts"), exist_ok=True)
     lines = [l.strip() for l in open(a.script, encoding="utf-8") if l.strip()]
@@ -46,7 +47,7 @@ def main():
         nxt = None
         f = os.path.abspath(os.path.join(a.work, "tts", f"p{k:02d}.wav"))
         if not os.path.exists(f):
-            _, f0 = tts_voice.tts_best(l, f, prev, nxt, True, a.takes)
+            _, f0 = tts_voice.tts_best(l, f, prev, nxt, True, a.takes, None, a.calm)
             print(f"p{k:02d} {f0}Hz {l[:30]}", flush=True)
         order += [f"file '{f}'", f"file '{g['p']}'"]
         k += 1

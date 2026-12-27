@@ -19,6 +19,13 @@ cuts.mark_repeats = lambda w: 0  # 낭독이라 말 반복·끊김·군말이 �
 cuts.mark_restarts = lambda w: 0
 cuts.detect_drawls = lambda *a, **k: []
 cuts.detect_fillers_asr = lambda *a, **k: []
+if "--raw-voice" in sys.argv:  # 쉼 있는 낭독(tts_voice.CALM): 쉼을 숨소리로 보고 지우지 않고, 잡음 제거·압축 없이 생성된 소리 그대로 쓴다
+    sys.argv.remove("--raw-voice")  # (2026-12-27 코메닥 롱폼03: 쉼 68곳이 지워져 '음성이 이질감이 든다')
+    from autoedit import render, timeline
+    timeline.JOIN_GAP = 1.0  # 문장 사이 0.2초 자투리도 자르지 않는다
+    cuts.detect_nonspeech = lambda *a, **k: []
+    render.clean_mouth_noise = lambda speech, out: speech
+    render.enhance_voice = lambda speech, out: speech
 _init = broll._Board.__init__
 def _init_full(self, tl, assets):  # 얼굴 영상이 없으니 마지막 6.5초(구독 안내 얼굴 자리)도 자료로 덮는다
     _init(self, tl, assets); self.end = tl.duration
