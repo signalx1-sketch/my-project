@@ -6,10 +6,12 @@
 ## 롱폼 낭독은 calm 설정 (2026-12-27 사용자 선택, 코메닥 롱폼03)
 - 예전 설정(아래)으로 만든 영상을 듣고 '음성이 약간 이질감이 든다' → 쉼 많은 B로 v2 → 'A랑 B 중간 정도'로 D를 만들어 v3 → 듣고 '그냥 원래 B대로'로 **B 확정**. 중간 설정은 다시 제안하지 않는다.
 - 원인: 34초 동안 0.15초 넘는 쉼이 한 번도 없었고, 먹먹함 보정 EQ가 3~5kHz를 실제 녹음보다 6dB 키웠다. 편집기의 잡음 제거·압축·숨소리 컷도 쉼을 지웠다.
-- 설정(B): multilingual_v2, `stability 0.45, similarity_boost 0.85, style 0, speed 1.0`, 문장 사이 `<break time="0.35s" />`, **EQ 없음**. 앞뒤 문장은 주지 않는다.
-  문단마다 3번 이상 만들어 높이 140Hz에 가깝고 대본대로 읽힌 것을 고른다 (없던 말 '하여튼'이 들어간 것이 있었다).
+- 설정(B): multilingual_v2, `stability 0.45, similarity_boost 0.85, style 0, speed 1.0`, **EQ 없음**. previous_text·next_text는 주지 않는다.
+- **`<break>` 쉼 표시는 넣지 않는다 (2026-12-28).** 넣은 판(v4)은 '초반에 말투 끝이 왜 이렇게 이상해'. 문장 끝이 거의 다 푹 꺼져 갈라지고 늘어졌다.
+  `scripts/tts_sentences.py`로 문단 + 다음 문단 첫 문장을 이어서 6번 읽히고, 문장마다 말끝이 가장 나은 테이크를 골라 무음 자리에서 잇고, 쉼(0.30~0.42초)은 따로 넣는다. 초반 1분을 듣고 '훨 낫다. 이대로'로 확정.
+- 말끝을 잴 때는 문장을 무음에서 나눈 뒤 끝 0.3초만 잰다. 낱말 끝 시각으로 재면 다음 문장이 섞여 틀린 값이 나온다.
 - 문장만 고칠 때는 문단을 통째로 새로 뽑지 말고, 새로 읽힌 것에서 그 문장만 잘라 쉼 자리에서 갈아 끼운다 (앞뒤 문장은 이미 들려준 소리 그대로. 높이가 원래 문장과 가까운 것을 고른다).
-- 만들기: `python3 scripts/tts_episode.py script.txt 작업폴더 --calm`, 편집: `scripts/run_noface.py … --raw-voice`와 계획 `"cut_tuning": {"SILENCE_MIN": 1.2, "GAP_SPLIT": 1.2}`.
+- 만들기: `python3 scripts/tts_sentences.py script.txt 작업폴더` → `python3 scripts/tts_episode.py script.txt 작업폴더 --calm`(만든 문단을 raw.mp4로 묶음), 편집: `scripts/run_noface.py … --raw-voice`와 계획 `"cut_tuning": {"SILENCE_MIN": 1.2, "GAP_SPLIT": 1.2}`.
 - 신형 `eleven_v4`는 쓰지 않는다: 사용자 '내 목소리랑 많이 다르다'. 평균 음색 수치는 가장 가까웠지만 억양 폭이 17.6반음으로 실제(12.8~15.5)보다 크고 높이도 높게 나왔다. 음색 수치만으로 고르지 말고 꼭 들려주고 정한다.
 
 ## 목소리와 설정 (2026-12-03 사용자 확정, 쇼츠와 예전 편)

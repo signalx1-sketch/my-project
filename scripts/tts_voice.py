@@ -54,8 +54,8 @@ def tts_best(text, out, prev=None, nxt=None, eq=True, takes=3, speed=None, calm=
     return out, round(best[0])
 
 
-def tts(text, out, prev=None, nxt=None, eq=True, speed=None, calm=False):
-    vs = CALM if calm else dict(SETTINGS, **({"speed": speed} if speed else {}))
+def tts(text, out, prev=None, nxt=None, eq=True, speed=None, calm=False, vs=None):
+    vs = vs or CALM if calm or vs else dict(SETTINGS, **({"speed": speed} if speed else {}))
     if calm:
         text, eq = with_breaks(text), False
     body = {"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": vs}
