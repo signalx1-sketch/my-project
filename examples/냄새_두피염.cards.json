@@ -1,0 +1,475 @@
+{
+ "1": {
+  "kind": "punch",
+  "lines": [
+   [
+    "비누 잘못이"
+   ],
+   [
+    "아닙니다"
+   ]
+  ],
+  "box": "아닙니다",
+  "bg": "deliverables/냄새_두피염/card_bg/card1.jpg"
+ },
+ "2": {
+  "kind": "icontext",
+  "icon": "target",
+  "text": [
+   "기름샘이 빽빽한 곳",
+   "바로 **목 뒤**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card2.jpg"
+ },
+ "3": {
+  "kind": "icontext",
+  "icon": "stethoscope",
+  "text": [
+   "피부과에서 안 나아서 온",
+   "**난치성 환자** 이야기만 했는데"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card3.jpg"
+ },
+ "4": {
+  "kind": "punch",
+  "lines": [
+   [
+    "씻는 문제가 아니라"
+   ],
+   [
+    "피부 문제"
+   ]
+  ],
+  "box": "피부 문제",
+  "bg": "deliverables/냄새_두피염/card_bg/card4.jpg"
+ },
+ "5": {
+  "kind": "checklist",
+  "title": "오늘 이야기",
+  "items": [
+   "비누를 바꿔도 **냄새가 그대로**인 이유",
+   "목 뒤에서 **한 뼘 위**에 있는 것",
+   "씻을 냄새 vs **치료할 냄새**"
+  ]
+ },
+ "6": {
+  "kind": "part",
+  "num": 1,
+  "total": 4,
+  "title": "비누를 바꿔도 그대로",
+  "sub": "기름이 변한 냄새"
+ },
+ "7": {
+  "kind": "merge",
+  "title": "냄새가 생기는 과정",
+  "chips": [
+   "피부 기름",
+   "공기",
+   "시간"
+  ],
+  "result": "산화된 기름 냄새"
+ },
+ "8": {
+  "ko": [
+   "사람 몸에서 나는 냄새 성분",
+   "**마흔 넘은 사람에게서만** 나온 성분",
+   "2-Nonenal"
+  ]
+ },
+ "9": {
+  "kind": "icontext",
+  "icon": "droplets",
+  "text": [
+   "산화된 기름이 많을수록",
+   "이 성분도 **많다**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card9.jpg"
+ },
+ "10": {
+  "ko": [
+   "나이대별 냄새 1등은?",
+   "**중년 남성** (45~55세)",
+   "75세 이상이 오히려 가장 약했다"
+  ]
+ },
+ "11": {
+  "kind": "icontext",
+  "icon": "droplet",
+  "text": [
+   "비누는 **묻어 있는 기름**만 닦는다",
+   "내일 나올 기름은 못 닦는다"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card11.jpg"
+ },
+ "12": {
+  "kind": "punch",
+  "lines": [
+   [
+    "씻은 게 아니라"
+   ],
+   [
+    "물만 지나간 것"
+   ]
+  ],
+  "box": "물만 지나간 것"
+ },
+ "13": {
+  "kind": "icontext",
+  "icon": "check",
+  "text": [
+   "쓰던 비누 거품으로",
+   "**머리카락 나는 선**까지"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card13.jpg"
+ },
+ "14": {
+  "kind": "part",
+  "num": 2,
+  "total": 4,
+  "title": "씻고 나서 다시 묻는 자리",
+  "sub": "매일 눕는 베개"
+ },
+ "15": {
+  "kind": "timeline",
+  "title": "베개에 쌓이는 기름",
+  "nodes": [
+   [
+    "그저께",
+    "목이 닿고"
+   ],
+   [
+    "어제",
+    "또 닿고"
+   ],
+   [
+    "오늘",
+    "이미 산패"
+   ]
+  ]
+ },
+ "16": {
+  "kind": "punch",
+  "lines": [
+   [
+    "방금 씻은 목을"
+   ],
+   [
+    "거기에"
+   ],
+   [
+    "다시 댑니다"
+   ]
+  ],
+  "box": "다시 댑니다",
+  "bg": "deliverables/냄새_두피염/card_bg/card16.jpg"
+ },
+ "17": {
+  "kind": "compare2",
+  "title": "속옷과 베개 커버",
+  "left": {
+   "title": "속옷",
+   "sub": "하루면 빤다",
+   "bar": 0.12,
+   "color": "#52B788"
+  },
+  "right": {
+   "title": "베개 커버",
+   "sub": "며칠째 그대로?",
+   "bar": 0.95,
+   "color": "#E63946"
+  },
+  "mid": "vs"
+ },
+ "18": {
+  "ko": [
+   "입던 티셔츠를 순한 세제로 빨면",
+   "세균의 종류도 양도",
+   "**거의 그대로**"
+  ]
+ },
+ "19": {
+  "kind": "punch",
+  "lines": [
+   [
+    "이 냄새를"
+   ],
+   [
+    "본인만"
+   ],
+   [
+    "모릅니다"
+   ]
+  ],
+  "box": "본인만",
+  "bg": "deliverables/냄새_두피염/card_bg/card19.jpg"
+ },
+ "20": {
+  "ko": [
+   "집에 같은 향을 2주 두었더니",
+   "향을 치운 뒤에도 **2주까지**",
+   "그 냄새에 둔해져 있었다"
+  ]
+ },
+ "21": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "코가 고장 난 게 아니라",
+   "**익숙해진 것**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card21.jpg"
+ },
+ "22": {
+  "kind": "icontext",
+  "icon": "users",
+  "text": [
+   "냄새난다고 말해 주면",
+   "서운해하지 말고 **확인**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card22.jpg"
+ },
+ "23": {
+  "kind": "checklist",
+  "title": "그런데 며칠 지나니까",
+  "items": [
+   "목 뒤도 닦았다",
+   "베개 커버도 빨았다",
+   "그래도 **냄새가 또 난다**"
+  ]
+ },
+ "24": {
+  "kind": "part",
+  "num": 3,
+  "total": 4,
+  "title": "한 뼘 위, 두피",
+  "sub": "기름을 먹고 사는 균"
+ },
+ "25": {
+  "kind": "icontext",
+  "icon": "users",
+  "text": [
+   "병이 없는 사람 머리에도",
+   "**원래 사는 균**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card25.jpg"
+ },
+ "26": {
+  "kind": "timeline",
+  "title": "두피에서 벌어지는 일",
+  "nodes": [
+   [
+    "지방산",
+    "자극"
+   ],
+   [
+    "가려움·각질",
+    "예민한 분"
+   ],
+   [
+    "비듬",
+    "떨어지고"
+   ],
+   [
+    "지루성 두피염",
+    "염증까지"
+   ]
+  ]
+ },
+ "27": {
+  "ko": [
+   "비듬 있는 두피를 조사했더니",
+   "기름이 **더 많이 산화**되어 있었다"
+  ]
+ },
+ "28": {
+  "ko": [
+   "독일 전국 조사",
+   "가장 흔한 피부 증상 **4가지**",
+   "비듬 · 체취 · 뾰루지 · 두피 가려움"
+  ]
+ },
+ "29": {
+  "kind": "icons",
+  "title": "가장 흔한 피부 증상 4가지",
+  "items": [
+   [
+    "비듬",
+    "snowflake"
+   ],
+   [
+    "체취",
+    "wind"
+   ],
+   [
+    "뾰루지",
+    "target"
+   ],
+   [
+    "두피 가려움",
+    "hand"
+   ]
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card29.jpg"
+ },
+ "30": {
+  "kind": "punch",
+  "lines": [
+   [
+    "나만"
+   ],
+   [
+    "그런 게"
+   ],
+   [
+    "아닙니다"
+   ]
+  ],
+  "box": "아닙니다"
+ },
+ "31": {
+  "kind": "part",
+  "num": 4,
+  "total": 4,
+  "title": "치료할 냄새 구별법",
+  "sub": "3가지만 보세요"
+ },
+ "32": {
+  "kind": "checklist",
+  "title": "하나라도 있으면 두피 염증 신호",
+  "items": [
+   "감아도 **하루 만에** 가렵다",
+   "어깨·베개에 **각질**이 떨어진다",
+   "뒷목 머리선에 **염증**이 자꾸 난다"
+  ]
+ },
+ "33": {
+  "kind": "punch",
+  "lines": [
+   [
+    "이럴 때 많이들"
+   ],
+   [
+    "거꾸로"
+   ],
+   [
+    "하십니다"
+   ]
+  ],
+  "box": "거꾸로"
+ },
+ "34": {
+  "ko": [
+   "나일론 타월로 2주 문지른 팔",
+   "수분은 **더 빠져나가고**",
+   "보습 성분은 줄었다"
+  ]
+ },
+ "35": {
+  "kind": "punch",
+  "lines": [
+   [
+    "냄새가 아니라"
+   ],
+   [
+    "피부 장벽"
+   ],
+   [
+    "을 밀었습니다"
+   ]
+  ],
+  "box": "피부 장벽",
+  "bg": "deliverables/냄새_두피염/card_bg/card35.jpg"
+ },
+ "36": {
+  "kind": "icontext",
+  "icon": "shower-head",
+  "text": [
+   "두피가 안 좋으니",
+   "**머리를 덜 감아라?**"
+  ],
+  "tone": "red",
+  "bg": "deliverables/냄새_두피염/card_bg/card36.jpg"
+ },
+ "37": {
+  "ko": [
+   "두피에 병이 없는 아시아인 조사",
+   "**주 5~6회** 감을 때",
+   "두피와 머릿결 만족도가 가장 높았다"
+  ]
+ },
+ "38": {
+  "kind": "punch",
+  "lines": [
+   [
+    "냄새 때문에"
+   ],
+   [
+    "안 감는다?"
+   ],
+   [
+    "적절하지 않습니다"
+   ]
+  ],
+  "box": "안 감는다?",
+  "bg": "deliverables/냄새_두피염/card_bg/card38.jpg"
+ },
+ "39": {
+  "kind": "icontext",
+  "icon": "stethoscope",
+  "text": [
+   "자주 감아서 생긴 게 아니라",
+   "**두피를 치료**해야 하는 증상"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card39.jpg"
+ },
+ "40": {
+  "kind": "icontext",
+  "icon": "repeat",
+  "text": [
+   "지루성 두피염은 **만성**",
+   "자꾸 재발한다"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card40.jpg"
+ },
+ "41": {
+  "kind": "icons",
+  "title": "이러면 치료를 서두르세요",
+  "items": [
+   [
+    "뒷목 뾰루지 염증",
+    "flame"
+   ],
+   [
+    "머리카락 빠짐",
+    "trending-down"
+   ]
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card41.jpg"
+ },
+ "42": {
+  "kind": "icontext",
+  "icon": "hospital",
+  "text": [
+   "집 앞 피부과에서도",
+   "**얼마든지 나을 수 있다**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card42.jpg"
+ },
+ "43": {
+  "kind": "icontext",
+  "icon": "clock",
+  "text": [
+   "오늘 밤에는",
+   "**딱 하나만**"
+  ],
+  "bg": "deliverables/냄새_두피염/card_bg/card43.jpg"
+ },
+ "44": {
+  "kind": "checklist",
+  "title": "비누 말고 진료 볼 때",
+  "items": [
+   "잘 닦고 빨아도 **금방 돌아온다**",
+   "세 가지 중 **하나라도** 해당된다"
+  ]
+ }
+}
