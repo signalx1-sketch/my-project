@@ -36,7 +36,7 @@ C = [
     (42.5, ic("stethoscope", "피부과에서 안 나아서 온", "**난치성 환자** 이야기만 했는데"), "영상_진료실_손으로_설명하는_남성.mp4"),
     (67.9, pu("피부 문제", "씻는 문제가 아니라", "피부 문제"), None),
     (72.5, {"kind": "checklist", "title": "오늘 이야기", "items": ["비누를 바꿔도 **냄새가 그대로**인 이유", "목 뒤에서 **한 뼘 위**에 있는 것", "씻을 냄새 vs **치료할 냄새**"]}, None),
-    (94.0, {"kind": "part", "num": 1, "total": 4, "title": "비누를 바꿔도 그대로", "sub": "기름이 변한 냄새"}, None),
+    (94.0, {"kind": "part", "num": 1, "total": 4, "title": "비누의 한계", "sub": "바꿔도 그대로인 이유"}, None),
     (109.0, {"kind": "merge", "title": "냄새가 생기는 과정", "chips": ["피부 기름", "공기", "시간"], "result": "산화된 기름 냄새"}, None),
     (117.4, pp("Haze S et al. · J Invest Dermatol 2001", "2-Nonenal newly found in human body odor tends to increase with aging",
                "2-Nonenal ... was detected only in older subjects (40 y or older)", "사람 몸에서 나는 냄새 성분", "**마흔 넘은 사람에게서만** 나온 성분", "2-Nonenal"), None),
@@ -44,22 +44,22 @@ C = [
     (134.4, pp("Mitro S et al. · PLoS One 2012", "The smell of age: perception and discrimination of body odors of different ages",
                "body odors from the Old-age group were rated as less intense and less unpleasant than body odors originating from Young and Middle-age donors",
                "나이대별 냄새 1등은?", "**중년 남성** (45~55세)", "75세 이상이 오히려 가장 약했다"), None),
-    (143.2, ic("droplet", "비누는 **묻어 있는 기름**만 닦는다", "내일 나올 기름은 못 닦는다"), AI + "영상_세면대_비누_바디워시_여러개_맡아보는_남성_minimax.mp4"),
+    (143.2, ic("droplet", "**묻은 기름**만 닦는다", "내일 나올 기름은 못 닦는다"), AI + "영상_세면대_비누_바디워시_여러개_맡아보는_남성_minimax.mp4"),
     (158.6, pu("물만 지나간 것", "씻은 게 아니라", "물만 지나간 것"), None),
     (167.6, ic("check", "쓰던 비누 거품으로", "**머리카락 나는 선**까지"), AI + "영상_샤워_샴푸거품_두피마사지_머리감는_남성_minimax.mp4"),
     (176.0, {"kind": "part", "num": 2, "total": 4, "title": "씻고 나서 다시 묻는 자리", "sub": "매일 눕는 베개"}, None),
     (186.0, {"kind": "timeline", "title": "베개에 쌓이는 기름", "nodes": [["그저께", "목이 닿고"], ["어제", "또 닿고"], ["오늘", "이미 산패"]]}, None),
-    (194.6, pu("다시 댑니다", "방금 씻은 목을", "거기에", "다시 댑니다"), None),
-    (198.0, {"kind": "compare2", "title": "속옷과 베개 커버", "left": {"title": "속옷", "sub": "하루면 빤다", "bar": 0.12, "color": "#52B788"},
+    (194.2, pu("다시 댑니다", "방금 씻은 목을", "거기에", "다시 댑니다"), None),
+    (198.7, {"kind": "compare2", "title": "속옷과 베개 커버", "left": {"title": "속옷", "sub": "하루면 빤다", "bar": 0.12, "color": "#52B788"},
              "right": {"title": "베개 커버", "sub": "며칠째 그대로?", "bar": 0.95, "color": "#E63946"}, "mid": "vs"}, None),
-    (209.7, pp("Sterndorff EB et al. · Environ Res 2020", "The T-shirt microbiome is distinct between individuals and shaped by washing and fabric type",
+    (210.1, pp("Sterndorff EB et al. · Environ Res 2020", "The T-shirt microbiome is distinct between individuals and shaped by washing and fabric type",
                "washing in mild detergent had only minor effects on the composition and biomass of the microbial community",
                "입던 티셔츠를 순한 세제로 빨면", "세균의 종류도 양도", "**거의 그대로**"), None),
     (224.9, pu("본인만", "이 냄새를", "본인만", "모릅니다"), None),
     (234.9, pp("Dalton P, Wysocki CJ · Percept Psychophys 1996", "The nature and duration of adaptation following long-term odor exposure",
                "For most individuals, reduced sensitivity to the test odorant was still evident up to 2 weeks following the last exposure",
-               "집에 같은 향을 2주 두었더니", "향을 치운 뒤에도 **2주까지**", "그 냄새에 둔해져 있었다"), None),
-    (243.1, ic("repeat", "코가 고장 난 게 아니라", "**익숙해진 것**"), AI + "영상_거실_디퓨저_향_맡아보고_갸웃하는_여성_minimax.mp4"),
+               "집에 같은 향을 2주 두었더니", "향을 치운 뒤에도 **2주까지**", "코가 **익숙해져** 있었다"), None),
+    (246.05, ic("users", "같이 사는 사람이", "**나보다 먼저 안다**"), AI + "영상_거실_디퓨저_향_맡아보고_갸웃하는_여성_minimax.mp4"),
     (252.2, ic("users", "냄새난다고 말해 주면", "서운해하지 말고 **확인**"), AI + "영상_소파_남편옆_코막고_고개돌리는_아내_minimax.mp4"),
     (257.4, {"kind": "checklist", "title": "그런데 며칠 지나니까", "items": ["목 뒤도 닦았다", "베개 커버도 빨았다", "그래도 **냄새가 또 난다**"]}, None),
     (262.7, {"kind": "part", "num": 3, "total": 4, "title": "한 뼘 위, 두피", "sub": "기름을 먹고 사는 균"}, None),
@@ -72,14 +72,14 @@ C = [
                "Dandruff, body odour, pimples, and an itchy scalp were the 4 most common skin symptoms",
                "독일 전국 조사", "가장 흔한 피부 증상 **4가지**", "비듬 · 체취 · 뾰루지 · 두피 가려움"), None),
     (324.0, {"kind": "icons", "title": "가장 흔한 피부 증상 4가지", "items": [["비듬", "snowflake"], ["체취", "wind"], ["뾰루지", "target"], ["두피 가려움", "hand"]]}, None),
-    (328.6, pu("아닙니다", "나만", "그런 게", "아닙니다"), None),
-    (332.3, {"kind": "part", "num": 4, "total": 4, "title": "치료할 냄새 구별법", "sub": "3가지만 보세요"}, None),
+    (327.9, pu("아닙니다", "나만", "그런 게", "아닙니다"), None),
+    (332.3, {"kind": "part", "num": 4, "total": 4, "title": "냄새 구별법", "sub": "치료할 냄새인지 3가지만"}, None),
     (349.1, {"kind": "checklist", "title": "하나라도 있으면 두피 염증 신호", "items": ["감아도 **하루 만에** 가렵다", "어깨·베개에 **각질**이 떨어진다", "뒷목 머리선에 **염증**이 자꾸 난다"]}, None),
     (356.0, pu("거꾸로", "이럴 때 많이들", "거꾸로", "하십니다"), None),
     (367.1, pp("Wong LS et al. · Int J Dermatol 2018", "Decrease of superficial serine and lactate in the stratum corneum due to repetitive frictional trauma",
                "a significant increase in the transepidermal water loss (TEWL) and a decrease in NMF",
                "나일론 타월로 2주 문지른 팔", "수분은 **더 빠져나가고**", "보습 성분은 줄었다"), None),
-    (379.2, pu("피부 장벽", "냄새가 아니라", "피부 장벽", "을 밀었습니다"), None),
+    (379.2, pu("피부 장벽을", "냄새가 아니라", "피부 장벽을", "밀었습니다"), None),
     (396.0, ic("shower-head", "두피가 안 좋으니", "**머리를 덜 감아라?**", tone="red"), AI + "영상_현관거울_안감은_머리_긁고_모자쓰는_남성_minimax.mp4"),
     (403.6, pp("Punyani S et al. · Skin Appendage Disord 2021", "The Impact of Shampoo Wash Frequency on Scalp and Hair Conditions",
                "overall satisfaction with hair and scalp condition was achieved when washing 5-6 times per week",
@@ -103,8 +103,7 @@ BROLL = [
     (55.9, A("엘리베이터_셔츠깃_냄새맡고_머쓱한_중년남성")),
     (80.5, "영상_돋보기로_두피_비듬_관찰.mp4"),
     (89.5, A("베개커버_목닿는자리_누런얼룩_짚는_손")),
-    (97.2, A("깎은_사과_갈변_타임랩스")),
-    (101.7, "영상_피부_위_피지_기름_방울_클로즈업.mp4"),
+    (97.9, A("깎은_사과_갈변_타임랩스")),
     (148.6, A("마트_샴푸_두개_비교하는_여성")),
     (153.6, A("샤워_샴푸거품_두피마사지_머리감는_남성")),
     (162.4, A("샤워실_비누거품_목뒤_닦는_남성_뒷모습")),
@@ -116,19 +115,22 @@ BROLL = [
     (279.4, A("3D_두피_말라세지아_기름분해_붉어짐_각질")),
     (305.4, A("욕실_수도꼭지_틀어둔채_바닥만_닦는_남성")),
     (337.5, "영상_두피_각질_비듬_긁는_여성.mp4"),
-    (342.4, A("사무실_재킷어깨_비듬_터는_남성")),
-    (345.8, A("뒷목_머리카락선_염증_더듬는_남성")),
+    (341.4, A("사무실_재킷어깨_비듬_터는_남성")),
+    (383.2, A("뒷목_머리카락선_염증_더듬는_남성")),
     (361.0, A("때수건_팔_빡빡_밀어_붉어지는")),
-    (375.6, "영상_현미경_두피_손상된_피부장벽_각질.mp4"),
+    (375.2, "영상_현미경_두피_손상된_피부장벽_각질.mp4"),
     (387.6, A("현관거울_안감은_머리_긁고_모자쓰는_남성")),
-    (415.7, "영상_샤워_머리_감는_여성.mp4"),
+    (412.4, "영상_샤워_머리_감는_여성.mp4"),
     (426.3, "영상_두피_모발_비듬_현미경_클로즈업.mp4"),
     (444.6, "영상_욕실_샴푸_세안제_크림_나란히_세우는_여성.mp4"),
-    (467.0, A("세탁실_건조기_베개커버_꺼내는_여성")),
-    (470.2, A("침실_베개에_새커버_씌우는_여성")),
+    (468.4, A("침실_베개에_새커버_씌우는_여성")),
     (473.4, A("협탁_새베개옆_달력에_표시하는_손")),
     (487.6, A("진료실_두피확대경_검사받는_남성")),
 ]
+# 자료가 바로 뒤에 오는 카드의 최대 길이 (출력 초). 없으면 카드가 다음 카드까지 6초씩 차지해 자료가 밀려난다.
+SLIDE_MAX = {f"{k:02d}": v for k, v in {
+    1: 3.05, 2: 4.2, 3: 5.0, 5: 5.9, 6: 3.1, 9: 4.6, 11: 4.3, 12: 3.0, 13: 3.2, 14: 3.4, 17: 5.4, 18: 6.3, 19: 3.0, 21: 4.2,
+    24: 3.7, 25: 4.5, 27: 6.2, 31: 4.2, 33: 3.8, 34: 6.4, 35: 3.0, 37: 7.0, 38: 4.0, 40: 4.1, 41: 4.9, 43: 3.2, 44: 5.8}.items()}
 HOOK_AT = 306.1   # '목을 아무리 닦아도 바로 위에서 냄새가 계속 만들어지고 있는 거죠'
 PARTS = (94.0, 176.0, 262.7, 332.3, 464.3)
 
@@ -140,6 +142,8 @@ FIX = {
     "목뒤": "목 뒤", "밀어버린": "밀어 버린", "고장난": "고장 난", "피부질환": "피부 질환",
 }
 # 군말 '좀' 4곳: 소리 골짜기에서 자르고 다시 인식해 앞뒤 말이 그대로인 것만 (나머지는 골짜기가 없거나 앞말이 상해서 둠)
+# 자동 '끈 모음' 컷이 소리 한가운데(바닥+17~34dB)를 자르던 곳: 자르지 않는다
+KEEP_HOLES = [[133.1, 133.4], [229.0, 229.4], [287.8, 288.2], [423.2, 423.6], [453.5, 453.9]]
 CUT = [[310.08, 310.40], [397.31, 397.55], [452.97, 453.13], [501.88, 502.05]]
 
 AUTO_BG_KINDS = ("icontext", "punch", "icons", "iconlist")
@@ -226,13 +230,13 @@ def main(work, pptx):
     part = [find(sents, words, t)[0] for t in PARTS]
     plan = {
         "title": "매일 씻는데 왜 냄새가 나죠? 비누부터 바꾸지 마세요", "hooks": [{"from": hook, "to": hook}],
-        "keywords": [], "skip": [], "cut": CUT,
+        "keywords": [], "skip": [], "cut": CUT, "keep_holes": KEEP_HOLES,
         "chapters": [{"from": 0, "label": "씻어도 나는 냄새"}, {"from": part[0], "label": "비누"}, {"from": part[1], "label": "베개"},
                      {"from": part[2], "label": "두피"}, {"from": part[3], "label": "구별법"}, {"from": part[4], "label": "오늘 밤 할 일"}],
         "progress": {"labels": ["비누", "베개", "두피", "구별법"], "chapters": [1, 2, 3, 4]},
         "hook_text": "매일 씻는데\n**왜 냄새가 날까?**",
         "speed": [{"from": 0, "to": len(sents) - 1, "rate": 1.25}], "pip": True,
-        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [], "sub_drop": [], "interviews": [], "slide_max": {},
+        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [], "sub_drop": [], "interviews": [], "slide_max": SLIDE_MAX,
     }
     broll = []
     for t, f in BROLL:

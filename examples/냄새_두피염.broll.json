@@ -50,15 +50,8 @@
  },
  {
   "at": 15,
-  "offset": 1.28,
+  "offset": 1.78,
   "asset": "자료-ai클립/영상_깎은_사과_갈변_타임랩스_minimax.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 16,
-  "offset": 2.1,
-  "asset": "영상_피부_위_피지_기름_방울_클로즈업.mp4",
   "mode": "full",
   "keep": true
  },
@@ -141,14 +134,14 @@
  },
  {
   "at": 70,
-  "offset": 10.08,
+  "offset": 9.06,
   "asset": "자료-ai클립/영상_사무실_재킷어깨_비듬_터는_남성_minimax.mp4",
   "mode": "full",
   "keep": true
  },
  {
-  "at": 70,
-  "offset": 13.42,
+  "at": 77,
+  "offset": 0.78,
   "asset": "자료-ai클립/영상_뒷목_머리카락선_염증_더듬는_남성_minimax.mp4",
   "mode": "full",
   "keep": true
@@ -175,8 +168,8 @@
   "keep": true
  },
  {
-  "at": 82,
-  "offset": 0.0,
+  "at": 81,
+  "offset": 2.82,
   "asset": "영상_샤워_머리_감는_여성.mp4",
   "mode": "full",
   "keep": true
@@ -197,14 +190,7 @@
  },
  {
   "at": 93,
-  "offset": 2.77,
-  "asset": "자료-ai클립/영상_세탁실_건조기_베개커버_꺼내는_여성_minimax.mp4",
-  "mode": "full",
-  "keep": true
- },
- {
-  "at": 93,
-  "offset": 6.01,
+  "offset": 4.23,
   "asset": "자료-ai클립/영상_침실_베개에_새커버_씌우는_여성_minimax.mp4",
   "mode": "full",
   "keep": true

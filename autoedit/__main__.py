@@ -112,6 +112,12 @@ def main():
             return (a + DRAWL_KEEP, b) if b - a - DRAWL_KEEP >= 0.15 else None
         return (a, b)
     drawls = [d for d in (_soft(a, b) for a, b in drawls) if d]
+    # 계획 "keep_holes": [[원본 시작, 끝], …] 여기 걸친 자동 컷(끈 모음·숨소리·무음)은 자르지 않는다. 소리 한가운데가 잘리는 곳 (2026-12-29)
+    kh = [tuple(x) for x in plan.get("keep_holes", [])]
+
+    def _free(hs):
+        return [h for h in hs if not any(h[0] < b and a < h[1] for a, b in kh)]
+    drawls, nonspeech, silences = _free(drawls), _free(nonspeech), _free(silences)
     if drawls:
         print(f"  군말/끈 모음 {len(drawls)}곳 {sum(b - a for a, b in drawls):.1f}초 잘라냄")
     # 계획에 직접 적은 잘라낼 구간 (말이 씹혀서 다시 한 곳 등). 원본 기준 [시작, 끝] 초
