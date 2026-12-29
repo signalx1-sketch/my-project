@@ -532,6 +532,7 @@ def render(src: Path, tl: Timeline, ass: str, sfx_events: list[tuple[float, str]
         audio = filt + ";" + audio
     if pip_wins:
         idx = inputs.count("-i")
+        face_mask(video, work)  # --no-beauty면 보정 단계에서 안 만들어져 여기서 만든다 (2026-12-29)
         args, filt, base = pip_filters(video, work, pip_wins, idx, base)
         inputs += args
         audio = filt + ";" + audio
