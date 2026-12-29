@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -175,6 +175,29 @@ def frame_tier(bg, b, t, ev):
     return im
 
 
+def make_intro(b, work):
+    """첫 1~2초: 물건·피부 접사 사진을 꽉 채우고 큰 노란 글자 (말하는 얼굴 대신)."""
+    it = b["intro"]
+    im = Image.open(work / it["img"]).convert("RGB")
+    k = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)))
+    im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
+    sh = Image.new("L", (W, H), 0)
+    ds = ImageDraw.Draw(sh)
+    for y in range(H):
+        ds.line([(0, y), (W, y)], fill=int(200 * max(0, 1 - abs(y - it.get("y", 700)) / 620)))
+    im = Image.composite(Image.new("RGB", (W, H), (8, 10, 24)), im, sh)
+    d = ImageDraw.Draw(im)
+    y = it.get("y", 700) - len(it["lines"]) * 95
+    for i, line in enumerate(it["lines"]):
+        f = fit_font(line, 190, 1000)
+        w = d.textlength(line, font=f)
+        col = YEL if i != it.get("white", -1) else (255, 255, 255)
+        d.text((W / 2 - w / 2, y), line, font=f, fill=col, stroke_width=12, stroke_fill=(0, 0, 0))
+        y += f.size * 1.12
+    return im
+
+
 def main():
     work = Path(sys.argv[1]).resolve()
     b = json.loads((work / "build.json").read_text(encoding="utf-8"))
@@ -208,12 +231,16 @@ def main():
         fx.append(("whoosh", ev["banner"] - .2))
     draw = {"bins": frame_bins, "versus": frame_versus, "tier": frame_tier}[mode]
     bg = base(b)
+    intro = make_intro(b, work) if b.get("intro") else None
+    idur = b.get("intro", {}).get("dur", 1.6)
 
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
                            "-pix_fmt", "yuv420p", str(work / "panel.mp4")], stdin=subprocess.PIPE)
     for k in range(round(total * FPS)):
-        ff.stdin.write(draw(bg, b, k / FPS, ev).tobytes())
+        t = k / FPS
+        fr = intro if intro is not None and t < idur else draw(bg, b, t, ev)
+        ff.stdin.write(fr.tobytes())
     ff.stdin.close()
     ff.wait()
 
