@@ -5254,6 +5254,156 @@
   "drive_id": "1sgDKl8c6CAAnXzYBvIFWsNRdbbRlkzen"
  },
  {
+  "file": "자료-ai클립/영상_매장_크림통_집었다_내려놓는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "밝은 화장품 매장, 40대 여성이 라벨 없는 크림 통을 집어 살펴봄 (고르기·망설임)",
+  "tags": [
+   "person",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1vwdApi5icsYbmhCgoTaYsr9iZNhWVMYu"
+ },
+ {
+  "file": "자료-ai클립/영상_연구실_비커_물에_금색방울_떨어뜨려_녹이는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "스포이트로 금색 방울을 물 비커에 떨어뜨려 퍼지는 접사 (성분을 녹인 물, 희석)",
+  "tags": [
+   "science",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "12v8pSeNk9zZDmm2LV5UqbPtcmszRdwtq"
+ },
+ {
+  "file": "자료-ai클립/영상_공방_크림에_오일_섞어_통에_담는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "크림에 오일을 붓고 섞어 흰 통에 담는 장갑 낀 손 (크림 만드는 과정)",
+  "tags": [
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1nG8kzeucOd93yBP7rGDuHYLa05MuuUhM"
+ },
+ {
+  "file": "자료-ai클립/영상_상담실_씁쓸하게_웃다_고개숙이는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "상담실에서 웃다가 고개를 숙이는 40대 여성, 앞에 가운 뒷모습 (웃으며 하는 속상한 얘기)",
+  "tags": [
+   "person"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "12MzwJ2AlCb50K2K5VnBirlw9lIPj4pkt"
+ },
+ {
+  "file": "자료-ai클립/영상_창가화장대_크림_듬뿍_바르며_편안한_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "창가 화장대에서 크림을 듬뿍 바르며 미소 짓는 40대 여성",
+  "tags": [
+   "person",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1UIsXUdU_nqf8QWA3brLVH6aI95fgzUoG"
+ },
+ {
+  "file": "자료-ai클립/영상_화장대_크림통_뒤집어_휴대폰으로_찍는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "크림 통을 뒤집어 바닥을 휴대폰으로 찍는 40대 여성 뒷모습 (성분표 확인)",
+  "tags": [
+   "person",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1uZWfunF2X7TwHq5P9bZfUy3JF4B9RSZJ"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은화장대_크림통_옆_숟가락에_쌀알_놓는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "크림 통 옆 숟가락에 쌀알 몇 알을 놓는 손 접사 (아주 적은 함량)",
+  "tags": [
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1osBiKiQaJ5JpdrUStlwhc_sDUOdYDCYK"
+ },
+ {
+  "file": "자료-ai클립/영상_소파_휴대폰_결제_망설이는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "소파에서 휴대폰을 보며 살까 말까 망설이는 40대 여성",
+  "tags": [
+   "person"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1Nd0y9Tq0uSGU8YK6OdDVZCQYWwcMAs48"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_거울_볼_들어보며_체념하는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "욕실 거울 앞에서 볼을 만져 보며 체념하는 40대 여성 (발라도 그대로)",
+  "tags": [
+   "person"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1-zCK7kMIo1rdtfk7MEozpYYKeUL6IEYE"
+ },
+ {
+  "file": "자료-ai클립/영상_3D_콜라겐_분자_피부표면에_얹힌채_못들어감_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "3D 큰 콜라겐 분자가 피부 표면에 얹혀 못 들어가는 단면",
+  "tags": [
+   "science"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "14hyM1lnK3gmN5NbnbWTFy2JiP37o3NnM"
+ },
+ {
+  "file": "자료-ai클립/영상_연구실_흰크림_비커에_젓는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "장갑 낀 손이 비커의 흰 크림을 젓고 떠올리는 접사",
+  "tags": [
+   "science",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1oAQZ_SPK9KxSSVZEc-RlUzTT4_J3YgwA"
+ },
+ {
+  "file": "자료-ai클립/영상_밝은욕실_크림통_바닥_면봉으로_긁는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "면봉으로 크림 통 바닥을 긁어 볼에 찍는 40대 여성 (아껴 쓰기)",
+  "tags": [
+   "person",
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "11kNRVfG3TcgoPOVI79vctxp2ugWMtS4m"
+ },
+ {
   "file": "자료-ai클립/영상_3D_두피_말라세지아_기름분해_붉어짐_각질_minimax.mp4",
   "source": "vidiq_minimax",
   "desc": "3D 두피 말라세지아 기름분해 붉어짐 각질",
