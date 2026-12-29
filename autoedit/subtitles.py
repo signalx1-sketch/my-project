@@ -397,7 +397,15 @@ def build_ass(words: list[dict], tl: Timeline, plan: dict, channel: str,
         sfx.append((0.0, "whoosh"))
     if bumper:
         b0, b1 = bumper.out_start, bumper.out_start + bumper.dur
-        title = esc(plan.get("title") or "")
+        raw = (plan.get("title") or "").strip()
+        if len(raw) > 16 and "\n" not in raw:
+            # 110pt 글자는 한 줄 16자쯤까지만 들어간다. 길면 가운데 가까운 띄어쓰기(문장부호 뒤 우선)에서 두 줄로 (2026-12-29: 25자 제목이 양옆으로 잘림)
+            sp = [i for i, ch in enumerate(raw) if ch == " "]
+            if sp:
+                k = min(sp, key=lambda i: abs(i - len(raw) / 2) - (4 if raw[i - 1] in "?!,." else 0))
+                raw = raw[:k] + "\n" + raw[k + 1:]
+        two = "\n" in raw
+        title = ("{\\pos(960,470)}" if two else "") + esc(raw).replace("\n", "\\N") if raw else ""
         pop_in = "{\\fad(60,120)\\fscx70\\fscy70\\t(0,160,\\fscx100\\fscy100)}"
         if title:
             add(3, b0, b1, "Big", pop_in + title)

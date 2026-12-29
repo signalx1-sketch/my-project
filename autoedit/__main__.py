@@ -146,7 +146,7 @@ def main():
     n_snap = timeline.snap_quiet(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES)
     if n_snap:
         print(f"  소리 한가운데 이음매를 단어 사이로 옮김 {n_snap}곳")
-    n_tail = timeline.extend_tails(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES, nonspeech)
+    n_tail = timeline.extend_tails(tl, env, hop, float(np.percentile(env, 10)), cuts.HARD_HOLES, nonspeech, words)
     if n_tail:
         print(f"  말끝 여운 되살림 {n_tail}곳")
     n_join = timeline.close_small_gaps(tl, cuts.HARD_HOLES)

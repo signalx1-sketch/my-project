@@ -191,7 +191,8 @@ def close_small_gaps(tl: "Timeline", hard_holes: list) -> int:
     return n
 
 
-def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list, nonspeech: list) -> int:
+def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: list, nonspeech: list,
+                 words: list | None = None) -> int:
     """말끝 여운 살리기 (2026-12-12 사용자: '말끝이 조금 잘린 것들이 있다').
     인식기 단어 끝 시각이 이르고 무음 기준(-42dB)보다 작은 '-요/-다' 꼬리는 무음으로 잘렸다.
     클립 끝 뒤 소리가 바닥 잡음+8dB 위로 남아 있다가 TAIL_MAX 안에 잦아들면 그만큼 늘린다.
@@ -218,6 +219,9 @@ def extend_tails(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: l
         for a, z in list(hard_holes) + list(nonspeech):
             if a >= b - 0.01:
                 limit = min(limit, a)
+        if c.kind == "hook" and not (i + 1 < len(tl.clips) and tl.clips[i + 1].kind == "hook"):
+            # 훅 끝은 바로 뒤 문장 첫말('이런 얘기를')까지 딸려 오지 않게 한다 (2026-12-29)
+            limit = min([limit] + [w["s"] for w in words or [] if w["s"] >= b - 0.05])
         k = int(round(b / hop))
         t = b
         decayed = False
@@ -276,6 +280,9 @@ def snap_quiet(tl: "Timeline", env, hop: float, floor_db: float, hard_holes: lis
                 if a >= b - 0.01:
                     lim = min(lim, a + 0.12)
             k0, k1 = max(0, int(round(b / hop))), min(len(env), int(round(lim / hop)))
+            if c.kind == "hook" and not (nxt is not None and nxt.kind == "hook"):
+                # 훅의 맨 끝은 앞으로 가면 다음 문장 첫말('이런 얘기를')이 딸려 온다: 바로 앞 골짜기에서 끊는다 (2026-12-29)
+                k0, k1 = max(0, int(round((b - 0.2) / hop))), min(len(env), int(round((b + 0.03) / hop)))
             k = k0 + int(np.argmin(env[k0:k1])) if k1 > k0 + 1 else -1
             if k >= 0 and env[k] < lvl(b) - SNAP_DROP:
                 c.src_end = snap(k * hop + 0.02)
