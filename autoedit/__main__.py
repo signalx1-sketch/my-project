@@ -243,7 +243,11 @@ def main():
             if pl.mode == "slide":
                 pl.card = card_kind.get(int(pl.asset.id.split("/")[-1]), "")
         if not args.no_transitions:
-            broll.assign_transitions(placements, cut_at=tuple(c.out_start + c.dur for c in tl.clips if c.kind == "hook"))
+            # 훅 끝과 인터뷰가 끼어드는 자리에서 끝나는 자료는 컷으로 (와이프 사이로 얼굴이 비친다, 2026-12-30)
+            iv_at = {i["at"] for i in (json.loads(args.plan.read_text(encoding="utf-8")) if args.plan else {}).get("interviews") or [] if isinstance(i.get("at"), int)} if args.interviews else set()
+            seams = [c.to_out(s.start) for s in sentences if s.idx in iv_at
+                     for c in tl.clips if c.kind == "body" and c.src_start <= s.start < c.src_end]
+            broll.assign_transitions(placements, cut_at=tuple([c.out_start + c.dur for c in tl.clips if c.kind == "hook"] + seams))
             tr = [x for pl in placements for x in (pl.tin, pl.tout) if x]
             print("  화면 전환: " + ", ".join(f"{k} {tr.count(k)}" for k in sorted(set(tr))))
         cnt = {m: [p for p in placements if p.mode == m] for m in ("slide", "full", "side")}

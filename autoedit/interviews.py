@@ -171,9 +171,10 @@ def _clip_ass(clip: dict, words: list[dict], ass_path: Path):
     if clip.get("source"):  # 석학 인용 출처 (오른쪽 위)
         ev.append(f"Dialogue: 2,{subtitles.ts(0)},{subtitles.ts(dur)},IvSrc,,0,0,0,,{subtitles.esc('출처: ' + clip['source'])}")
     for i, ln in enumerate(lines):
-        text = " ".join(w.text for w in ln).strip()
+        text = re.sub(r"(\d) %", r"\1%", " ".join(w.text for w in ln).strip())
         nxt = lines[i + 1][0].s if i + 1 < len(lines) else dur
         end = min(dur, nxt, ln[-1].e + 0.25)  # 다음 줄과 겹쳐 두 줄이 뜨지 않게
+        clip.setdefault("srt_lines", []).append((max(0.0, ln[0].s), end, text.rstrip(".,")))   # 유튜브 자막도 화면과 같은 줄로
         ev.append(f"Dialogue: 1,{subtitles.ts(max(0, ln[0].s))},{subtitles.ts(end)},Cap,,0,0,0,,"
                   f"{cap_pos}{subtitles.esc(text.rstrip('.,'))}")
     ass_path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
@@ -375,7 +376,7 @@ def _write_srt(work: Path, cuts_at: list, real_dur: dict, srt: Path) -> None:
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     ivs = []   # (본편 시각, 이 자리에 들어간 클립들 [(길이, 글)])
     for i, (t, group) in enumerate(cuts_at):
-        ivs.append((t, [(real_dur.get((i, j), c["end"] - c["start"]), c.get("text", ""), c.get("subs") or [])
+        ivs.append((t, [(real_dur.get((i, j), c["end"] - c["start"]), c.get("text", ""), c.get("subs") or c.get("srt_lines") or [])
                         for j, c in enumerate(group)]))
     def out_t(x):   # 본편 시각 → 최종 시각 (그 앞에 들어간 인터뷰 길이만큼 밀림)
         return x + sum(sum(d for d, _, _ in g) for t, g in ivs if t <= x + 1e-6)
