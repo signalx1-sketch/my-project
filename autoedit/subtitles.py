@@ -150,8 +150,18 @@ NO_BREAK_BEFORE = ("거", "것", "게", "데", "때", "수", "줄", "적", "분�
                    "없고", "없는", "없이", "없어", "된", "될", "하면", "봐")
 
 
+# 새 말을 여는 이음말: 앞이 끝말('-다/-죠/-니까')이면 줄을 바꾼다 ('똑같습니다 / 게다가', '쓰니까 / 그런데', 2026-12-30)
+OPENERS = {"게다가", "그런데", "근데", "그래서", "그러면", "그러면은", "그럼", "그리고", "그러니까", "하지만"}
+
+
+def _starts_sentence(word: str) -> bool:
+    return word.strip(",.?!") in OPENERS
+
+
 def _leans(word: str) -> bool:
     """앞말에 기대는 말인가 (한 글자 의존명사는 짧은 어절일 때만: '수란트라'는 아님)."""
+    if _starts_sentence(word):   # '게다가'가 '게'로 시작해 앞 문장에 붙었다 (2026-12-30)
+        return False
     return any(word.startswith(x) and (len(x) > 1 or len(word) <= 3) for x in NO_BREAK_BEFORE)
 GOOD_BREAK = (",", "다", "라", "까", "고", "서", "면", "며", "데", "는", "은", "도", "를", "을", "에", "게", "지만", "니까", "요", "죠")
 
@@ -199,7 +209,12 @@ def _pos_gaps(texts: list[str]) -> list[int] | None:
             continue
         last, first = a[-1], b[0]
         # '곳이 / 아니라'(VCN), '처음에 / 볼 때'(짧은 관형형 어절은 앞말과 붙인다, 2026-12-11)
-        if first == "VCN" or (b[-1] == "ETM" and len(texts[i + 1]) <= 2):
+        nx = texts[i + 1]
+        if last == "JKO" and nx[:1] in "하해한할했":
+            gaps.append(400)  # '조사를 / 해 보니까'
+        elif last == "EC" and texts[i].endswith("서") and nx[:1] in "오온왔":
+            gaps.append(400)  # '안 나아서 / 오시는'
+        elif first == "VCN" or (b[-1] == "ETM" and len(texts[i + 1]) <= 2):
             gaps.append(400)
         elif last in ("ETM", "MM") or first in ("NNB", "VX") or last == "XPN":
             gaps.append(700)
@@ -279,6 +294,8 @@ def _balanced(seg: list[OutWord], max_chars: int, max_words: int) -> list[list[O
 def _line_end(prev: str, nxt: str) -> bool:
     """자막 줄을 끊을 문장 끝인가. '다'로 끝나도 '전보다', '해마다', '긁다 깨는'(뒤에 꾸미는 말)은
     문장 끝이 아니다 (2026-12-11 환절기: '전보다'·'해마다'·'긁다'만 한 줄로 나옴)."""
+    if _starts_sentence(nxt) and prev.rstrip(",").endswith(("니까", "니다", "죠", "요")) and not _starts_sentence(prev):
+        return True
     if not _ends_sentence(prev):
         return False
     if prev.endswith((".", "?", "!")):

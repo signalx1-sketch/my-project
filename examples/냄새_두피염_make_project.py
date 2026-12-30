@@ -1,7 +1,8 @@
 """냄새·두피염 편: "매일 씻는데 왜 냄새가 나죠?" 비누부터 바꾸지 마세요 (원장님 촬영 가편, 2026-12-28) 프로젝트.
 
 대본: 드라이브 '냄새 두피염' v3. 전 구간 1.25배속, 가편에 필터가 들어 있어 --no-beauty.
-환자 인터뷰와 해외 전문가 인용은 넣지 않는다 (사용자 지시가 있을 때만).
+v3부터 환자 인터뷰를 넣는다 (2026-12-30 사용자). 해외 전문가 인용은 넣지 않는다.
+짧은 판은 TRIM=1.
 원장님이 말로 답하지 않은 '1등이 의외'의 답(중년 남성)은 Mitro 2012 논문 카드로 화면에 보여 준다.
 C·BROLL의 첫 값은 원본 초(가편 시각). 그 초에 시작하는 낱말에 맞춰 띄운다.
 
@@ -41,7 +42,7 @@ C = [
     (117.4, pp("Haze S et al. · J Invest Dermatol 2001", "2-Nonenal newly found in human body odor tends to increase with aging",
                "2-Nonenal ... was detected only in older subjects (40 y or older)", "사람 몸에서 나는 냄새 성분", "**마흔 넘은 사람에게서만** 나온 성분", "2-Nonenal"), None),
     (125.4, ic("droplets", "산화된 기름이 많을수록", "이 성분도 **많다**"), "영상_피부_피지_모공_클로즈업.mp4"),
-    (134.4, pp("Mitro S et al. · PLoS One 2012", "The smell of age: perception and discrimination of body odors of different ages",
+    (136.4, pp("Mitro S et al. · PLoS One 2012", "The smell of age: perception and discrimination of body odors of different ages",
                "body odors from the Old-age group were rated as less intense and less unpleasant than body odors originating from Young and Middle-age donors",
                "나이대별 냄새 1등은?", "**중년 남성** (45~55세)", "75세 이상이 오히려 가장 약했다"), None),
     (143.2, ic("droplet", "**묻은 기름**만 닦는다", "내일 나올 기름은 못 닦는다"), AI + "영상_세면대_비누_바디워시_여러개_맡아보는_남성_minimax.mp4"),
@@ -68,7 +69,7 @@ C = [
     (292.7, pp("Jourdain R et al. · Arch Dermatol Res 2016", "Exploration of scalp surface lipids reveals squalene peroxide as a potential actor in dandruff condition",
                "Squalene, a major sebum component, was significantly more peroxidized in dandruff-affected scalps",
                "비듬 있는 두피를 조사했더니", "기름이 **더 많이 산화**되어 있었다"), None),
-    (315.8, pp("Reich H et al. · Acta Derm Venereol 2022", "Prevalence and Increase over Time of Twelve Self-reported Skin Symptoms",
+    (318.2, pp("Reich H et al. · Acta Derm Venereol 2022", "Prevalence and Increase over Time of Twelve Self-reported Skin Symptoms",
                "Dandruff, body odour, pimples, and an itchy scalp were the 4 most common skin symptoms",
                "독일 전국 조사", "가장 흔한 피부 증상 **4가지**", "비듬 · 체취 · 뾰루지 · 두피 가려움"), None),
     (324.0, {"kind": "icons", "title": "가장 흔한 피부 증상 4가지", "items": [["비듬", "snowflake"], ["체취", "wind"], ["뾰루지", "target"], ["두피 가려움", "hand"]]}, None),
@@ -100,6 +101,10 @@ BROLL = [
     (12.3, A("소파_남편옆_코막고_고개돌리는_아내")),
     (18.6, A("침실_말없이_베개커버_벗겨_얼룩보는_여성")),
     (27.4, A("3D_피지샘_기름_나와_갈색으로_산화")),
+    (36.1, "영상_욕실_티슈로_뒷목_기름_찍어내는_남성_뒤.mp4"),
+    (131.2, A("연구실_유리병_천조각_냄새맡는_여성연구원")),
+    (241.9, "영상_3D_코속_후각섬모_향기에_둔해짐_뒤.mp4"),
+    (313.6, "영상_휴게실_동료에게_못다가가고_뒷목만지는_남성_뒤.mp4"),
     (55.9, A("엘리베이터_셔츠깃_냄새맡고_머쓱한_중년남성")),
     (80.5, "영상_돋보기로_두피_비듬_관찰_날짜뺌.mp4"),
     (89.5, A("베개커버_목닿는자리_누런얼룩_짚는_손")),
@@ -142,6 +147,24 @@ FIX = {
     "묻어있는": "묻어 있는", "빨아봤더니": "빨아 봤더니", "해주시는": "해 주시는", "해주실": "해 주실", "냄새난다고": "냄새난다고", "냄새 난다고": "냄새난다고",
     "목뒤": "목 뒤", "밀어버린": "밀어 버린", "고장난": "고장 난", "피부질환": "피부 질환", "닦아주는": "닦아 주는", "체크를 해보는": "체크를 해 보는",
 }
+
+
+
+def INTERVIEWS(sents):
+    """두피염 환자 인터뷰는 없다 (48편 확인, 2026-12-30). 가장 가까운 '얼굴' 지루성 피부염 환자 두 분을 이름표에 얼굴이라고 밝히고
+    치료를 말하는 뒷부분에만 넣는다. 아래 자막·강조 글씨는 keep_h로 잘라낸다."""
+    at = lambda k: next(i for i, _, t in sents if k in t)
+    b, r = "yt_bGKZDQ6Cs1I.mp4", "yt_rwNtMRZnhJo.mp4"
+    return [
+        {"at": at("뒷목 뾰루지가"), "clips": [
+            {"video": b, "start": 71.55, "end": 80.98, "keep_h": 760, "label": "28세 · 얼굴 지루성 피부염 10년",
+             "text": "얼굴에 좀 따갑고 가려운 증상이 제일 심했었어요"},
+            {"video": b, "start": 278.2, "end": 281.15, "keep_h": 760, "label": "28세 · 얼굴 지루성 피부염 · 치료 한 달째",
+             "fix": {"50 %": "50%", "좋아하시는": "좋아진"}, "text": "저는 한 50% 좋아진 것 같아요"}]},
+        {"at": at("집 앞에 피부과"), "clips": [
+            {"video": r, "start": 234.25, "end": 242.25, "keep_h": 650, "label": "23세 · 얼굴 지루성 피부염·홍조",
+             "text": "한 달쯤부터 갑자기 확 좋아지더니 계속 계단식으로"}]}]
+
 
 AUTO_BG_KINDS = ("icontext", "punch", "icons", "iconlist")
 
@@ -205,7 +228,9 @@ def make_pptx(path):
 
 
 def main(work, pptx):
+    """TRIM=1이면 앞부분 채널 이야기('냄새 얘기는 저희 채널에서 처음이죠 … 거일 수도 있지만')를 뺀다 (v3 짧은 판)."""
     global C, BROLL
+    trim = os.environ.get("TRIM") == "1"
     sents, words = load(work)
     # v2(2026-12-30): scripts/precut.py가 쉼·군말·끄는 말과 1.25배속을 이미 소리에 입힌 새 원본을 쓴다.
     # 아래 시각은 전부 가편 초라서 timemap으로 새 시각으로 옮기고, 편집기는 더 자르지 않는다
@@ -237,19 +262,23 @@ def main(work, pptx):
         slide_at[str(no)] = [sent, off] if off else sent
     hook = find(sents, words, M(HOOK_AT))[0]
     part = [find(sents, words, M(t))[0] for t in PARTS]
+    first, last = (next(i for i, _, t in sents if k in t) for k in ("저희 채널에서 처음", "영크크"))
+    slide_max = {**SLIDE_MAX, "02": 3.0}
     plan = {
         "title": "매일 씻는데 왜 냄새가 나죠? 비누부터 바꾸지 마세요", "hooks": [{"from": hook, "to": hook}],
-        "keywords": [], "skip": [], "cut": [], "cut_tuning": {"GAP_SPLIT": 99, "SILENCE_MIN": 99},
+        "keywords": [], "skip": [{"from": first, "to": last}] if trim else [], "cut": [], "cut_tuning": {"GAP_SPLIT": 99, "SILENCE_MIN": 99},
         "chapters": [{"from": 0, "label": "씻어도 나는 냄새"}, {"from": part[0], "label": "비누"}, {"from": part[1], "label": "베개"},
                      {"from": part[2], "label": "두피"}, {"from": part[3], "label": "구별법"}, {"from": part[4], "label": "오늘 밤 할 일"}],
         "progress": {"labels": ["비누", "베개", "두피", "구별법"], "chapters": [1, 2, 3, 4]},
         "hook_text": "매일 씻는데\n**왜 냄새가 날까?**",
         "speed": [], "pip": True,
-        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [], "sub_drop": [], "interviews": [], "slide_max": SLIDE_MAX,
+        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [3] if trim else [], "sub_drop": [], "interviews": INTERVIEWS(sents), "slide_max": slide_max,
     }
     broll = []
     for t, f in BROLL:
         sent, off = find(sents, words, t)
+        if trim and first <= sent <= last:
+            continue
         broll.append({"at": sent, "offset": off, "asset": f, "mode": "full", "keep": True})
     broll.append({"hook": 0, "offset": 2.3, "len": 3.0, "asset": A("거실_목뒤_문지르고_손끝냄새_맡는_남성"), "mode": "full"})
     for name, obj in (("cards", cards), ("plan", plan), ("broll", broll)):
