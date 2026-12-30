@@ -7,12 +7,7 @@
   }
  ],
  "keywords": [],
- "skip": [
-  {
-   "from": 7,
-   "to": 8
-  }
- ],
+ "skip": [],
  "cut": [],
  "cut_tuning": {
   "GAP_SPLIT": 99,
@@ -213,9 +208,7 @@
   ]
  },
  "slide_skip": [],
- "slide_hide": [
-  3
- ],
+ "slide_hide": [],
  "sub_drop": [],
  "interviews": [
   {
