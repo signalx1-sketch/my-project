@@ -263,7 +263,7 @@ def main(work, pptx):
     hook = find(sents, words, M(HOOK_AT))[0]
     part = [find(sents, words, M(t))[0] for t in PARTS]
     first, last = (next(i for i, _, t in sents if k in t) for k in ("저희 채널에서 처음", "영크크"))
-    slide_max = {**SLIDE_MAX, "02": 3.0}
+    slide_max = {**SLIDE_MAX, "02": 3.0, "20": 4.4}
     plan = {
         "title": "매일 씻는데 왜 냄새가 나죠? 비누부터 바꾸지 마세요", "hooks": [{"from": hook, "to": hook}],
         "keywords": [], "skip": [{"from": first, "to": last}] if trim else [], "cut": [], "cut_tuning": {"GAP_SPLIT": 99, "SILENCE_MIN": 99},

@@ -165,6 +165,27 @@ TAIL_REST = 0.05  # 조용한 데서 끝난 클립 뒤에 남기는 길이
 JOIN_GAP = 0.10   # 클립 사이 틈이 이보다 짧으면 자르지 않고 잇는다
 
 
+def trim_skips(tl: "Timeline", sentences: list, skips: list) -> int:
+    """계획 skip으로 뺀 문장의 첫·끝소리가 앞뒤 클립 여유분에 묻어 들어오지 않게 한다
+    (2026-12-30 냄새·두피염 짧은 판: '냄새 / 있지만' 자투리가 소리와 자막에 남았다)."""
+    n, out = 0, {i for sk in skips for i in range(sk["from"], sk["to"] + 1)}
+    for x in (x for x in sentences if x.idx in out):
+        for c in tl.clips:
+            if c.kind != "body":
+                continue
+            if c.src_start < x.start < c.src_end <= x.end:
+                c.src_end = max(c.src_start + 1 / FPS, int((x.start - 0.05) * FPS) / FPS)
+                n += 1
+            elif x.start <= c.src_start < x.end < c.src_end:
+                c.src_start = -int(-x.end * FPS // 1) / FPS
+                n += 1
+    t = 0.0
+    for c in tl.clips:
+        c.out_start = snap(t)
+        t += c.dur
+    return n
+
+
 def close_small_gaps(tl: "Timeline", hard_holes: list) -> int:
     """낱말 사이 0.03~0.1초짜리 틈은 잘라 봐야 길이는 안 줄고, 말 한가운데에 페이드만 생겨 말끝이 먹힌다
     (2026-12-26 모낭염 재발편 '똑같죠 / 근데', '올라오거든요' 7곳). 계획 컷·군말 구간이 아니면 그대로 잇는다."""
