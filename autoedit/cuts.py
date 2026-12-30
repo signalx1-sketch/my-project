@@ -42,8 +42,15 @@ def is_filler(w: str) -> bool:
 ENDINGS = ("다", "요", "죠", "까", "니다", "네")
 
 
+NOT_END = {"다", "아까", "거기다", "갖다", "같다", "여기다"}   # '-다·-까'로 끝나지만 문장 끝이 아닌 말
+
+
 def _ends_sentence(w: str) -> bool:
     # 한국어 음성 인식은 문장부호를 자주 빼먹어서 종결어미로도 문장을 끊는다
+    b = _bare(w)
+    if not w.endswith((".", "?", "!")) and (b in NOT_END or (
+            b.endswith("니까") and (len(b) < 3 or (ord(b[-3]) - 0xAC00) % 28 != 17))):
+        return False   # '-니까'는 이어 주는 말 ('-습니까/-입니까'는 끝). '아까' 한 낱말만 0.2초 떴다 사라졌다 (2026-12-30)
     return w.endswith((".", "?", "!")) or _bare(w).endswith(ENDINGS)
 
 
@@ -63,7 +70,7 @@ def split_sentences(words: list[dict], max_gap: float = 0.7) -> list[Sentence]:
         if cur and w["s"] - words[cur[-1]]["e"] > max_gap:
             flush()
         cur.append(i)
-        if _ends_sentence(w["w"]) and len(cur) >= 3:
+        if _ends_sentence(w["w"]) and (len(cur) >= 3 or (len(cur) == 2 and w["w"].endswith("."))):
             flush()
     flush()
     return sentences

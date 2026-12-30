@@ -135,16 +135,13 @@ HOOK_AT = 306.1   # '목을 아무리 닦아도 바로 위에서 냄새가 계�
 PARTS = (94.0, 176.0, 262.7, 332.3, 464.3)
 
 FIX = {
+    "엄마나 아빠": "엄마 아빠",
     "안 나서 오시는": "안 나아서 오시는", "늘크크": "늙크크", "내세가 또": "냄새가 또", "난성이고": "만성이고", "추습이": "수습이", "일관 건조": "일광 건조",
     "채취,": "체취,", "이틀 있는": "이틀 입는", "댓글 안에": "댓글란에", "닦은데도": "닦았는데도", "노말 플로라": "normal flora", "해보아야죠": "해 봐야죠",
     "해보려고": "해 보려고", "바꿔보고": "바꿔 보고", "밀어보고": "밀어 보고", "맡아보기": "맡아 보기", "재봤더니": "재 봤더니", "해봐야": "해 봐야",
     "묻어있는": "묻어 있는", "빨아봤더니": "빨아 봤더니", "해주시는": "해 주시는", "해주실": "해 주실", "냄새난다고": "냄새난다고", "냄새 난다고": "냄새난다고",
     "목뒤": "목 뒤", "밀어버린": "밀어 버린", "고장난": "고장 난", "피부질환": "피부 질환", "닦아주는": "닦아 주는", "체크를 해보는": "체크를 해 보는",
 }
-# 군말 '그러니까' 1곳(훅 첫말), '좀' 4곳: 소리 골짜기에서 자르고 다시 인식해 앞뒤 말이 그대로인 것만 (나머지는 골짜기가 없거나 앞말이 상해서 둠)
-# 자동 '끈 모음' 컷이 소리 한가운데(바닥+17~34dB)를 자르던 곳: 자르지 않는다
-KEEP_HOLES = [[133.1, 133.4], [229.0, 229.4], [287.8, 288.2], [423.2, 423.6], [453.5, 453.9]]
-CUT = [[305.60, 306.08], [310.08, 310.40], [356.22, 357.18], [397.31, 397.55], [452.97, 453.13], [501.88, 502.05]]
 
 AUTO_BG_KINDS = ("icontext", "punch", "icons", "iconlist")
 
@@ -208,7 +205,19 @@ def make_pptx(path):
 
 
 def main(work, pptx):
+    global C, BROLL
     sents, words = load(work)
+    # v2(2026-12-30): scripts/precut.py가 쉼·군말·끄는 말과 1.25배속을 이미 소리에 입힌 새 원본을 쓴다.
+    # 아래 시각은 전부 가편 초라서 timemap으로 새 시각으로 옮기고, 편집기는 더 자르지 않는다
+    tm = json.load(open(os.path.join(work, "timemap.json"), encoding="utf-8"))
+
+    def M(t):
+        for (a, x), (b, y) in zip(tm, tm[1:]):
+            if a <= t <= b:
+                return x + (y - x) * (t - a) / (b - a) if b > a else x
+        return tm[-1][1]
+    C = [(M(t), *r) for t, *r in C]
+    BROLL = [(M(t), f) for t, f in BROLL]
     make_pptx(pptx)
     cards, slide_at = {}, {}
     prev_bg = None
@@ -226,17 +235,17 @@ def main(work, pptx):
             spec["bg"] = img
         cards[str(no)] = spec
         slide_at[str(no)] = [sent, off] if off else sent
-    hook = find(sents, words, HOOK_AT)[0]
-    part = [find(sents, words, t)[0] for t in PARTS]
+    hook = find(sents, words, M(HOOK_AT))[0]
+    part = [find(sents, words, M(t))[0] for t in PARTS]
     plan = {
         "title": "매일 씻는데 왜 냄새가 나죠? 비누부터 바꾸지 마세요", "hooks": [{"from": hook, "to": hook}],
-        "keywords": [], "skip": [], "cut": CUT, "keep_holes": KEEP_HOLES,
+        "keywords": [], "skip": [], "cut": [], "cut_tuning": {"GAP_SPLIT": 99, "SILENCE_MIN": 99},
         "chapters": [{"from": 0, "label": "씻어도 나는 냄새"}, {"from": part[0], "label": "비누"}, {"from": part[1], "label": "베개"},
                      {"from": part[2], "label": "두피"}, {"from": part[3], "label": "구별법"}, {"from": part[4], "label": "오늘 밤 할 일"}],
         "progress": {"labels": ["비누", "베개", "두피", "구별법"], "chapters": [1, 2, 3, 4]},
         "hook_text": "매일 씻는데\n**왜 냄새가 날까?**",
-        "speed": [{"from": 0, "to": len(sents) - 1, "rate": 1.25}], "pip": True,
-        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [], "sub_drop": [452.95, 501.87], "interviews": [], "slide_max": SLIDE_MAX,
+        "speed": [], "pip": True,
+        "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_hide": [], "sub_drop": [], "interviews": [], "slide_max": SLIDE_MAX,
     }
     broll = []
     for t, f in BROLL:
