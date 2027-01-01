@@ -6240,5 +6240,54 @@
   "dur": 8,
   "exclude": false,
   "drive_id": "11eqHzcTS7WVugV1r8p973hJ08FMSFC5-"
+ },
+ {
+  "file": "자료-ai클립/영상_손등_크림막_위에_맺히는_물방울_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "손등 크림막 위에 맺히는 물방울",
+  "tags": [
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1ji_FuVWIcJJM03hgq4QS0YSzNmBhW8hL"
+ },
+ {
+  "file": "자료-ai클립/영상_시험실_선크림_유리판에_펴_재는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "시험실 선크림 유리판에 펴 재는 손",
+  "tags": [
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1csYHM9HqJ48jzlfPrVUQykVm9T5s3uvw"
+ },
+ {
+  "file": "자료-ai클립/영상_아침화장대_아끼던_크림_열며_미소짓는_40대_여성_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "아침화장대 아끼던 크림 열며 미소짓는 40대 여성",
+  "tags": [
+   "cosmetic",
+   "person"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1-BJx1nTYzimZCrHAIv0Ixmf47fnA9zZH"
+ },
+ {
+  "file": "자료-ai클립/영상_고급_크림통_손끝으로_조금만_찍고_닫는_손_minimax.mp4",
+  "source": "vidiq_minimax",
+  "desc": "고급 크림통 손끝으로 조금만 찍고 닫는 손",
+  "tags": [
+   "cosmetic"
+  ],
+  "mood": "중립",
+  "dur": 8,
+  "exclude": false,
+  "drive_id": "1FTXUJ5AO_aYQH8gG6BHT0mwnVUts50zg"
  }
 ]
