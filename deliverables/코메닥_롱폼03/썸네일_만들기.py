@@ -1,4 +1,4 @@
-"""롱폼03 썸네일. 배경은 생성 사진(thumb/g2.jpg), 글자는 어그로체 M. python3 썸네일_만들기.py → 썸네일_A.jpg, 썸네일_B.jpg"""
+"""롱폼03 썸네일. 배경은 생성 사진(thumb/g3.jpg), 글자는 어그로체 M. python3 썸네일_만들기.py → 썸네일_A.jpg, 썸네일_B.jpg"""
 import pathlib
 from PIL import Image, ImageDraw, ImageFont
 D = pathlib.Path(__file__).resolve().parent
@@ -7,8 +7,7 @@ S = 12
 
 
 def base():
-    im = Image.open(D / "thumb/g2.jpg").convert("RGB")
-    up = Image.new("RGB", im.size, (0, 0, 0)); up.paste(im, (0, -48)); im = up  # 숟가락이 글자 위로 오게 올림 (아래 빈 곳은 그라데이션 속)
+    im = Image.open(D / "thumb/g3.jpg").convert("RGB")
     sh = Image.new("L", im.size, 0); d = ImageDraw.Draw(sh)
     for y in range(455, 720):
         d.line([(0, y), (1280, y)], fill=int(min(235, 235 * (y - 455) / 95) + 20 * min(1, max(0, (y - 560) / 100))))
@@ -32,12 +31,15 @@ def line(d, y, parts, size):
 
 def make(name, l1, s1, l2, s2):
     im = base(); d = ImageDraw.Draw(im)
-    # 쌀알에 동그라미 (4배로 그려 줄여 가장자리를 매끈하게) + 이름표
-    k = 4; ov = Image.new("RGBA", (1280 * k, 720 * k), (0, 0, 0, 0)); o = ImageDraw.Draw(ov)
-    o.ellipse([v * k for v in (546, 354, 806, 482)], outline="white", width=17 * k)
-    o.ellipse([v * k for v in (550, 358, 802, 478)], outline="#E8262B", width=9 * k)
-    im.paste(ov := ov.resize((1280, 720), Image.LANCZOS), (0, 0), ov)
-    d.text((985, 130), "쌀알 두세 알", font=ImageFont.truetype(BOLD, 78), fill="white", stroke_width=S, stroke_fill="#111", anchor="mm")
+    # 오른쪽 확대 동그라미: 손가락 위 쌀알 + 이름표
+    k, cx, cy, r = 4, 1045, 268, 186
+    def disc(rad, fill):
+        m = Image.new("L", (1280 * k, 720 * k), 0)
+        ImageDraw.Draw(m).ellipse([(cx - rad) * k, (cy - rad) * k, (cx + rad) * k, (cy + rad) * k], fill=255)
+        im.paste(fill, (0, 0), m.resize((1280, 720), Image.LANCZOS))
+    rice = Image.new("RGB", (1280, 720)); rice.paste(Image.open(D / "thumb/rice.jpg").resize((2 * r, 2 * r), Image.LANCZOS), (cx - r, cy - r))
+    disc(r + 14, Image.new("RGB", im.size, "white")); disc(r + 10, Image.new("RGB", im.size, "#E8262B")); disc(r, rice)
+    d.text((cx, 62), "쌀알 두세 알", font=ImageFont.truetype(BOLD, 70), fill="white", stroke_width=S, stroke_fill="#111", anchor="mm")
     line(d, 492, l1, s1); line(d, 594, l2, s2)
     im.save(D / f"썸네일_{name}.jpg", quality=93)
 
