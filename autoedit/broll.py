@@ -447,7 +447,7 @@ def place(plan_broll: list[dict], sentences: list[Sentence], assets: list[Asset]
         if item.get("filler") or item.get("mode", "full") != "full" or not a or a.id in bd.used:
             continue
         t = out_t(item)
-        if t is None or bd.recent_family(a):
+        if t is None or bd.recent_family(a) and not item.get("keep"):  # 계획에서 꼭 넣으라고 한 자료는 이름이 비슷해도 넣는다
             continue
         fit = fit_full(a, t, float(item.get("len", FULL_SEC)))  # "len": 이 자료만 길이 지정 (2026-11-25)
         if fit:

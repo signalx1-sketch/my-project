@@ -4,9 +4,12 @@
 사용법: python examples/코메닥_롱폼04_make_project.py 작업/work 작업/slides.pptx
 → 작업/slides.pptx + examples/코메닥_롱폼04.{cards,plan,broll}.json
 """
+import difflib
 import importlib.util
 import json
 import os
+import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +18,7 @@ _s = importlib.util.spec_from_file_location("kmd03", os.path.join(HERE, "코메�
 k3 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(k3)
 base = k3.base
+cuts = k3.cuts
 
 EP = "deliverables/코메닥_롱폼04/"
 NAME = "코메닥_롱폼04"
@@ -25,7 +29,7 @@ CARD = {"kind": "punch", "lines": [["많이 바르는 건", "싸게"], ["조금 
 # (대본 구절, 그 안의 낱말, 카드, 배경 영상)
 C = [
     ("이십만 원짜리라면", None, {"kind": "compare2", "left": {"title": "8천 원", "sub": "20만 원짜리, 하루에", "bar": 0.95, "color": "#ff8a7a"},
-                          "right": {"title": "2백 원", "sub": "5천 원짜리, 하루에", "bar": 0.05}, "mid": "vs", "caption": "50g 한 통을 25일에 쓸 때"}, None),
+                          "right": {"title": "200원", "sub": "5천 원짜리, 하루에", "bar": 0.05}, "mid": "vs", "caption": "50g 한 통을 25일에 쓸 때"}, None),
     ("그래서 한 줄입니다", None, CARD, N("매장_화장품매대_앞_휴대폰_보며_망설이는_여성")),
     ("고르는 건 두 가지만", "향이", {"kind": "checklist", "items": ["**향이 없는** 것", "발랐을 때 **안 따가운** 것"], "caption": "촉촉한 크림 고르기"}, None),
     ("그런데 사람들이 실제로", None, {"paper": ["Petersen B, Wulf HC · Photodermatol Photoimmunol Photomed 2014",
@@ -52,7 +56,6 @@ BROLL = [
     ("촉촉한 걸로만", "이십만", N("밝은욕실_크림_아껴_점찍어_바르는_40대_여성")),
     ("그렇다고 다이소에서", None, N("매장_크림통_집었다_내려놓는_40대_여성")),
     ("누구는 다이소", "사지", N("소파_휴대폰_검색하며_읽는_여성")),
-    ("외울 건", None, N("스튜디오_고급_유리_크림통_회전")),
     # 나한테만 아까운 돈
     ("아이 선크림은", None, N("공원_아이에게_선크림_발라주는_엄마")),
     ("부모님 댁에는", None, N("부모님께_보낼_크림_택배상자에_담는_손")),
@@ -68,14 +71,14 @@ BROLL = [
     ("궁상맞은", None, N("밝은욕실_거울_볼_들어보며_체념하는_40대_여성")),
     # 아낄 수밖에 없었던 이유
     ("그런데요", None, N("밝은책상_노트북_영상보며_턱괴고_보는_여성")),
-    ("얼굴하고 목까지", None, N("검지_한마디_길이로_크림_짜기_접사")),
+    ("얼굴하고 목까지", None, L("욕실_손에_크림_덜어_미소짓는_여성")),
+    ("얼굴하고 목까지", "검지", N("검지_한마디_길이로_크림_짜기_접사")),
     ("아침저녁이면", None, N("밝은욕실_목까지_크림_듬뿍_바르는_여성")),
     ("바닥이 보여요", None, N("크림통_점점_비어가는_타임랩스")),
     ("매일 점심", None, N("식당_점심_한상_차려지는_식탁")),
     ("저라도 아껴", None, L("화장대_라벨없는_화장품_뒤집어보는_여성")),
     ("한 달이면 없어질", None, L("벽달력_날짜에_동그라미_치는_여성")),
     ("크림이 나빠서도", None, N("창가거울_턱선_목_칙칙한톤_만지는_여성")),
-    ("모자랐던", None, N("크림통_점점_비어가는_타임랩스")),
     ("같은 오십", None, N("매대_거의_빈_줄에서_튜브_집는_손")),
     ("목까지 내려갈", None, N("밝은욕실_목까지_크림_듬뿍_바르는_여성")),
     ("손등에도", None, N("손등에_남은_크림_문지르는_손")),
@@ -84,6 +87,7 @@ BROLL = [
     ("크림만 스무", None, N("매장_화장품매대_앞_휴대폰_보며_망설이는_여성")),
     ("휴대폰으로 후기를", "누구는", N("소파_휴대폰_검색하며_읽는_여성")),
     ("서 있다가", "결국", N("매대_거의_빈_줄에서_튜브_집는_손")),
+    ("남들이 많이", None, N("화장대_크림통_뒤집어_휴대폰으로_찍는_40대_여성")),
     ("집에 오면 그런", None, N("서랍속_쓰다만_화장품_뒤적이는_손")),
     ("싸게 산 것 같은데", None, L("욕실_샴푸_세안제_크림_나란히_세우는_여성")),
     ("꼼꼼하지 않아서", None, N("밝은창가_화장품병_상자에_정리하는_걱정스러운_여성")),
@@ -91,6 +95,7 @@ BROLL = [
     ("매대 앞에서 딱", None, L("화장대_화장품_고르는_여성")),
     # 많이 바르는 것
     ("먼저 많이 바르는", None, N("손바닥에_크림_듬뿍_짜서_펴는_손")),
+    ("수분크림, 바디로션", "그냥", L("팔에_로션_바르는_홍조_여성")),
     ("이 크림들이", None, L("피부_위_젤_크림_방울_클로즈업")),
     ("그 일을 하는 재료는", None, N("연구실_흰크림_비커에_젓는_손")),
     ("저도 만들어", None, N("공방_크림에_오일_섞어_통에_담는_손")),
@@ -109,14 +114,15 @@ BROLL = [
     ("마스크팩도", None, N("거실소파_마스크팩_붙이고_쉬는_여성")),
     ("기미를 빼", None, L("깨끗한피부_현관문_나서며_웃는_여성")),
     ("중요한 날", None, N("거실소파_마스크팩_붙이고_쉬는_여성")),
+    ("그건 천 원으로도", None, L("깨끗한피부_창가_머그컵_미소_여성")),
     # 이름을 안 알려 드리는 이유
     ("그래서 제품 이름은", None, N("연구실_흰크림_비커에_젓는_손")),
-    ("제가 좋다고", None, L("볼에_크림_바르는_여성_거울")),
     ("저는 이름 말고", None, L("화장대_라벨없는_화장품_뒤집어보는_여성")),
     # 선크림
     ("제일 헷갈리는", None, N("창가_선크림_두_손가락에_길게_짜기")),
-    ("지난여름에", "유튜버가", N("밝은책상_노트북_영상보며_턱괴고_보는_여성")),
-    ("지난여름에", "다이소는", L("햇빛_자외선_일광화상_얼굴_가리는_여성")),
+    ("한 유튜버가", None, N("밝은책상_노트북_영상보며_턱괴고_보는_여성")),
+    ("한 유튜버가", "다이소는", L("햇빛_자외선_일광화상_얼굴_가리는_여성")),
+    ("문제가 된 여덟", "문제가", N("화장대_크림통_뒤집어_휴대폰으로_찍는_40대_여성")),
     ("그 뉴스를", None, N("식탁_선크림_내려놓으며_휴대폰_보는_여성")),
     ("아이 얼굴에도", None, N("공원_아이에게_선크림_발라주는_엄마")),
     ("그런데 저는 그 숫자", None, L("거울_앞_튜브_크림_짜는_여성_미소")),
@@ -133,14 +139,17 @@ BROLL = [
     ("레티놀은 까다로워요", None, N("창가_투명병_세럼_갈색으로_변함_불투명튜브")),
     ("통에는 똑같이", None, L("흰_연고통_성분표_읽고_노란통과_비교")),
     ("그러니까 이건", None, L("화장대_화장품_고르는_여성")),
+    ("그럼 무조건", None, N("스튜디오_고급_유리_크림통_회전")),
     ("욕실에 두지", None, N("창가_투명병_세럼_갈색으로_변함_불투명튜브")),
     ("이건 아껴서", None, L("벽달력_날짜에_동그라미_치는_여성")),
     ("저녁에, 얼굴", None, N("손끝에_콩알만큼_레티놀크림_짜기_접사")),
     ("재미있죠", None, N("저녁화장대_선물크림_꺼내_듬뿍_바르는_여성")),
+    ("콩알만큼은, 원래", None, L("욕실_손에_크림_덜어_미소짓는_여성")),
     ("붉고 따가운", None, L("손거울_보며_볼_만지는_홍조_여성")),
     # 앰플
     ("그럼 앰플은", None, N("화장대_앰플병_여러개_손바닥에_덜기")),
-    ("이 앰플이", None, L("볼에_세럼_바르는_여성_미소")),
+    ("똑같이 물어보시면", None, L("볼에_세럼_바르는_여성_미소")),
+    ("촉촉하게, 수분", "크림이", L("크림_통_들고_볼에_바르는_여성")),
     ("그럼 따로", None, N("화장대_앰플병_여러개_손바닥에_덜기")),
     ("크림 바르기 전에", None, L("볼에_세럼_바르는_여성_미소")),
     ("그리고 다 비우기", None, N("서랍속_쓰다만_화장품_뒤적이는_손")),
@@ -155,10 +164,11 @@ BROLL = [
     ("마지막으로", None, N("작은_크림통_치우고_큰통_하나_남기는_손")),
     ("눈에 바르는 크림", None, L("욕실_샴푸_세안제_크림_나란히_세우는_여성")),
     ("눈가에 작은", None, N("밝은창가_화장품병_상자에_정리하는_걱정스러운_여성")),
-    ("얼굴에 바르던", None, L("거울_앞_머리_만지는_여성")),
-    ("목은 그동안", None, N("창가화장대_크림_듬뿍_바르며_편안한_40대_여성")),
+    ("얼굴에 바르던", None, N("창가화장대_크림_듬뿍_바르며_편안한_40대_여성")),
     # 순서
+    ("이제 순서만", None, L("식탁_휴대폰_메모앱_입력하는_여성_2")),
     ("너무 짧죠", None, N("소파_휴대폰_결제_망설이는_40대_여성")),
+    ("그런데 피곤한", None, N("밤_부엌_설거지_마치고_어깨푸는_여성")),
     ("설거지", None, N("밤_부엌_설거지_마치고_어깨푸는_여성")),
     ("두 개는", None, L("거울_앞_튜브_크림_짜는_여성_미소")),
     # 마무리
@@ -166,20 +176,70 @@ BROLL = [
     ("냄새나 색이", None, N("오래된_크림_냄새_맡고_아쉬워하는_여성")),
     ("멀쩡하면", None, N("창가화장대_크림_듬뿍_바르며_편안한_40대_여성")),
     ("좋은 날 쓰려고 아껴", None, N("밝은화장대_크림_향_맡는_여성")),
-    ("비싼 걸 못 써서", None, N("밤_부엌_설거지_마치고_어깨푸는_여성")),
+    ("비싼 걸 못 써서", None, L("창가거울_볼_만지며_안도_미소_여성")),
     ("이 영상은", None, N("부모님께_보낼_크림_택배상자에_담는_손")),
     ("구독해 두시면", None, N("공방_크림에_오일_섞어_통에_담는_손")),
 ]
 INTERVIEWS = [
     {"at": "그래서 제품 이름은", "clips": [{"video": "yt_UJ_cLU-55sE.mp4", "start": 534.45, "end": 541.82, "label": "20대 · 지루성 피부염 6년", "keep_h": 890}]},
 ]
-MERGE, FIX = [], {}
+MERGE, FIX = [("네", "곳에서")], {}
 CHAPTERS = [(None, "다이소, 사도 되는 것"), ("아이 선크림은", "나한테만 아까운 돈"), ("그런데요", "아낄 수밖에 없었던 이유"), ("그래서 싼 걸", "매대 앞에서"),
             ("먼저 많이 바르는", "많이 바르는 것: 크림"), ("씻어 내는 것도", "금방 씻어 내는 것"), ("제일 헷갈리는", "선크림"), ("이제 조금 바르는", "돈 쓸 곳: 레티놀"),
             ("그럼 앰플은", "앰플과 약국"), ("마지막으로", "안 사도 되는 것"), ("이제 순서만", "바르는 순서"), ("정리해 드릴게요", "이제 내 차례")]
 
+# 자막에 보일 숫자. 화면 맞추기(BROLL·C의 구절)는 대본 글자로 하고, 끝에 words.json만 바꾼다
+SHOW = [("이십만", "20만"), ("오십 그램이", "50g이"), ("오십 그램", "50g"), ("일 그램쯤", "1g쯤"), ("이 그램이고요.", "2g이고요."), ("이십오 일이면", "25일이면"), ("팔천", "8천"), ("오천", "5천"), ("이백", "200"),
+        ("이십 분,", "20분,"), ("십 분을", "10분을"), ("일 분도", "1분도"), ("오만", "5만"), ("오분의 일에서", "5분의 1에서"), ("팔십 퍼센트가", "80%가"), ("천 원짜리", "천 원짜리")]
+
+
+def script_words(work):
+    """받아쓰기 시각에 대본 낱말을 입힌다 (words.asr.json → words.json). 자막이 대본과 글자까지 같아진다."""
+    n = lambda t: re.sub(r"[^가-힣0-9]", "", t)  # noqa: E731
+    lines = open(os.path.join(EP, "대본.txt"), encoding="utf-8").read().split("\n")
+    P = " ".join(x for x in lines if x and x[0] != "#").split()
+    W = json.load(open(os.path.join(work, "words.asr.json"), encoding="utf-8"))
+    out = []
+    for o, a, b, c, d in difflib.SequenceMatcher(None, [n(x) for x in P], [n(x["w"]) for x in W], False).get_opcodes():
+        if o == "equal":
+            out += [{**W[c + i], "w": P[a + i]} for i in range(b - a)]
+        elif b > a:
+            s, e = (W[c]["s"], W[d - 1]["e"]) if d > c else (W[c]["s"] - .3, W[c]["s"])
+            L = [len(n(x)) for x in P[a:b]]
+            for i in range(b - a):
+                out.append({"w": P[a + i], "s": round(s + (e - s) * sum(L[:i]) / sum(L), 2), "e": round(s + (e - s) * sum(L[:i + 1]) / sum(L), 2)})
+    json.dump(out, open(os.path.join(work, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def show_numbers(work):
+    p = os.path.join(work, "words.json")
+    w = json.load(open(p, encoding="utf-8"))
+    for a, b in SHOW:
+        k, i = len(a.split()), 0
+        while i < len(w):
+            if " ".join(x["w"] for x in w[i:i + k]) == a:
+                B = b.split()
+                w[i:i + k] = [{"w": t, "s": w[i + j]["s"], "e": w[i + k - 1]["e"] if j == len(B) - 1 else w[i + j]["e"]} for j, t in enumerate(B)]
+            i += 1
+    json.dump(w, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def length(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.expanduser("~/lib/" + f)], capture_output=True, text=True, check=True).stdout)
+
+
+def second_half(f, d, ln):
+    """두 번째 쓸 때는 필요한 길이를 남기고 되도록 뒤에서 잘라 다른 컷으로 쓴다."""
+    ss = max(0, round(min(3, d - ln - .5), 1))
+    out = f"파생컷/{os.path.basename(f)[:-4]}_뒤{ss}.mp4"
+    dst = os.path.expanduser("~/lib/" + out)
+    if not os.path.exists(dst):
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(ss), "-i", os.path.expanduser("~/lib/" + f), "-an", "-c:v", "libx264", "-crf", "16", dst], check=True)
+    return out
+
 
 def main(work, pptx):
+    script_words(work)
     base.fill_short_gaps(work)
     k3.MERGE = MERGE
     k3.merge_words(work)
@@ -205,21 +265,43 @@ def main(work, pptx):
         "fix": FIX, "slide_at": slide_at, "slide_skip": [], "slide_max": papers, "slide_hide": [], "pip": False,
         "cut_tuning": {"SILENCE_MIN": 1.2, "GAP_SPLIT": 1.2},  # 낭독의 쉼을 자르지 않는다
     }
-    broll, count = [], {}
+    t0 = {x[0]: x[1] for x in sents}
+    ev = [(t0[v[0]] + v[1] if isinstance(v, list) else t0[v], f"카드{k}") for k, v in slide_at.items()]
+    rows = []
     for anchor, key, f in BROLL:
         sent, off = base.find(sents, words, anchor, key)
-        assert os.path.exists(os.path.expanduser("~/lib/" + f)), f
+        rows.append((t0[sent] + off, sent, off, f))
+    rows.sort()
+    T = sorted([[r[0], r] for r in rows] + [[e[0], None] for e in ev] + [[words[-1]["e"], None]], key=lambda x: x[0])
+    for _ in range(20):  # 3초가 안 되는 화면은 앞뒤 화면에서 시간을 빌린다 (편집기는 3초보다 짧은 화면을 뺀다)
+        for i in range(1, len(T) - 1):
+            need = 3.35 - (T[i + 1][0] - T[i][0])
+            if T[i][1] and need > .01:
+                a = min(need, max(0, T[i][0] - T[i - 1][0] - 3.35))
+                T[i][0] -= a
+                if T[i + 1][1]:
+                    T[i + 1][0] += min(need - a, max(0, T[i + 2][0] - T[i + 1][0] - 3.35))
+    rows = [(x[0], x[1][1], x[1][2] + x[0] - x[1][0], x[1][3]) for x in T if x[1]]
+    ev = sorted(ev + [(r[0], r[3]) for r in rows]) + [(words[-1]["e"], "끝")]
+    broll, count = [], {}
+    for t, sent, off, f in rows:
         count[f] = count.get(f, 0) + 1
         assert count[f] < 3, f"세 번 쓰임: {f}"
-        broll.append({"at": sent, "offset": off, "asset": k3.second_half(f) if count[f] == 2 else f, "mode": "full", "keep": True})
-    t0 = {s[0]: s[1] for s in sents}
-    t = sorted([(t0[b["at"]] + b["offset"], b["asset"]) for b in broll] + [(t0[v[0]] + v[1] if isinstance(v, list) else t0[v], f"카드{k}") for k, v in slide_at.items()])
-    for (a, x), (b, y) in zip(t, t[1:]):
-        if b - a > 6.5 and "카드" not in x or b - a < 2:
-            print(f"  간격 {a:.1f}→{b:.1f} ({b - a:.1f}초) {x} → {y}")
+        nxt = next(x for x in ev if x[0] > t + .01 or x[0] == t and x[1] != f)
+        d = length(f)
+        ln = min(nxt[0] - t, 6.5)  # 다음 화면까지의 길이를 적는다. 안 적으면 4.5초씩 깔려 뒤 클립이 밀리고 빠진다
+        if nxt[0] - t > min(6.5, d - .2) or nxt[0] - t < 3.05:
+            print(f"  간격 {t:.1f}→{nxt[0]:.1f} ({nxt[0] - t:.1f}초, 클립 {d:.1f}초) {f} → {nxt[1]}")
+        if off < 0:  # 앞 문장에서 시작하면 그 문장 번호로 적는다
+            sent = max((x for x in sents if x[1] <= t), key=lambda x: x[1])[0]
+            off = t - t0[sent]
+        broll.append({"at": sent, "offset": round(off, 2), "asset": second_half(f, d, ln) if count[f] == 2 else f, "mode": "full", "keep": True, "len": round(ln, 2)})
     for name, obj in (("cards", cards), ("plan", plan), ("broll", broll)):
         with open(f"examples/{NAME}.{name}.json", "w", encoding="utf-8") as fp:
             json.dump(obj, fp, ensure_ascii=False, indent=1)
+    show_numbers(work)
+    k = cuts.split_sentences(json.load(open(os.path.join(work, "words.json"), encoding="utf-8")))
+    assert [round(x.start, 1) for x in k] == [x[1] for x in sents], "숫자를 바꾸고 문장 번호가 달라짐"
     print(len(cards), "cards,", len(broll), "broll, slides", slide_at)
 
 

@@ -46,7 +46,10 @@ def cut(a):
     ref, res, i, a0 = np.percentile(db, 85), [], 0, 0
     for s in S:
         last = norm(s.split()[-1])
-        j = next((j for j in range(i, len(ws)) if norm(ws[j][0]).endswith(last[-3:]) and j - i >= int(len(s.split()) * .45)), None)
+        c = sum(norm(w).endswith(last[-3:]) for w in s.split()) - 1  # 끝 낱말이 문장 안에 또 나오면 그만큼 건너뛴다 ('~건가, ~건가')
+        m = [j for j in range(i, min(len(ws), i + len(s.split()) * 2)) if norm(ws[j][0]).endswith(last[-3:])]
+        m = [j for j in m[c:] if j - i >= int(len(s.split()) * .45)] or [j for j in range(i, len(ws)) if norm(ws[j][0]).endswith(last[-3:]) and j - i >= int(len(s.split()) * .45)]
+        j = m[0] if m else None
         if j is None:
             break
         nx = ws[j + 1][1] if j + 1 < len(ws) else len(y) / 16000
